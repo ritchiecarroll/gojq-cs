@@ -11,9 +11,9 @@ internal static (slice<@string>, error) parseFlags(slice<@string> args, any opts
     var rest = new slice<@string>(0, len(args));
     var val = reflect.ValueOf(opts).Elem();
     var typ = val.Type();
-    var longToValue = new map<@string, reflectꓸValue>{};
+    var longToValue = new map<@string, reflect.Value>{};
     var longToPositional = new map<@string, EmptyStruct>{};
-    var shortToValue = new map<@string, reflectꓸValue>{};
+    var shortToValue = new map<@string, reflect.Value>{};
     foreach (var i in range(val.NumField())) {
         {
             var (flag, ok) = typ.Field(i).Tag.Lookup("long"); if (ok) {
@@ -30,11 +30,11 @@ internal static (slice<@string>, error) parseFlags(slice<@string> args, any opts
         }
     }
     var mapKeys = new map<@string, EmptyStruct>{};
-    reflectꓸValue positionalVal = new(nil);
+    reflect.Value positionalVal = new(nil);
     bool optsDone = default;
     for (nint i = 0; i < len(args); i++) {
         @string arg = args[i];
-        reflectꓸValue valΔ1 = new(nil);
+        reflect.Value valΔ1 = new(nil);
         bool ok = default;
         @string shortopts = default;
         switch (ᐧ) {
@@ -50,7 +50,7 @@ internal static (slice<@string>, error) parseFlags(slice<@string> args, any opts
             (valΔ1, ok) = longToValue[arg[2..], ꟷ]; if (!ok) {
                 nint j = strings.IndexByte(arg, (byte)'='); if (j >= 0) {
                     (valΔ1, ok) = longToValue[arg.slice(2, j), ꟷ]; if (ok) {
-                        if (valΔ1.Kind() == reflect.ΔBool) {
+                        if (valΔ1.Kind() == reflect.Bool) {
                             return (default, fmt.Errorf("boolean flag `%s' cannot have an argument"u8, arg.slice(0, j)));
                         }
                         args[i] = arg.slice(j + 1);
@@ -69,7 +69,7 @@ internal static (slice<@string>, error) parseFlags(slice<@string> args, any opts
             for (nint iΔ2 = 1; iΔ2 < len(arg); iΔ2++) {
                 @string opt = arg.slice(iΔ2, iΔ2 + 1);
                 (valΔ1, ok) = shortToValue[opt, ꟷ]; if (ok) {
-                    if (valΔ1.Kind() != reflect.ΔBool) {
+                    if (valΔ1.Kind() != reflect.Bool) {
                         break;
                     }
                 } else if (!("A"u8 <= opt && opt <= "Z"u8 || "a"u8 <= opt && opt <= "z"u8)) {
@@ -94,19 +94,19 @@ internal static (slice<@string>, error) parseFlags(slice<@string> args, any opts
         }
 S:
         switch (valΔ1.Kind()) {
-        case var ᴛ when ᴛ == reflect.ΔBool: {
+        case var ᴛ when ᴛ == reflect.Bool: {
             valΔ1.SetBool(true);
             break;
         }
-        case var ᴛ when ᴛ == reflect.ΔString: {
+        case var ᴛ when ᴛ == reflect.String: {
             i++; if (i >= len(args)) {
                 return (default, fmt.Errorf("expected argument for flag `%s'"u8, arg));
             }
             valΔ1.SetString(args[i]);
             break;
         }
-        case var ᴛ when ᴛ == reflect.ΔPointer: {
-            if (valΔ1.Type().Elem().Kind() == reflect.ΔInt) {
+        case var ᴛ when ᴛ == reflect.Pointer: {
+            if (valΔ1.Type().Elem().Kind() == reflect.Int) {
                 i++; if (i >= len(args)) {
                     return (default, fmt.Errorf("expected argument for flag `%s'"u8, arg));
                 }
@@ -119,7 +119,7 @@ S:
             }
             break;
         }
-        case var ᴛ when ᴛ == reflect.ΔSlice: {
+        case var ᴛ when ᴛ == reflect.Slice: {
             var (_, okΔ3) = longToPositional[arg[2..], ꟷ]; if (okΔ3) {
                 if (positionalVal.IsValid()) {
                     while (positionalVal.Len() > valΔ1.Len()) {
@@ -157,7 +157,7 @@ L:
             (valΔ1, ok) = shortToValue[opt, ꟷ]; if (!ok) {
                 return (default, fmt.Errorf("unknown flag `%s'"u8, opt));
             }
-            if (valΔ1.Kind() != reflect.ΔBool && len(shortopts) > 1) {
+            if (valΔ1.Kind() != reflect.Bool && len(shortopts) > 1) {
                 if (shortopts[1] == '=') {
                     args[i] = shortopts[2..];
                 } else {

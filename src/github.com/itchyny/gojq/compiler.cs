@@ -9,6 +9,8 @@ using strings = strings_package;
 using sync = sync_package;
 using ꓸꓸꓸany = Span<any>;
 using ꓸꓸꓸжcode = Span<ж<gojq_package.code>>;
+using gojq = gojq_package;
+using static gojq_package;
 
 partial class gojq_package {
 
@@ -32,6 +34,8 @@ partial struct Code {
     internal slice<codeinfo> codeinfos;
 }
 
+} partial class gojqᴛCode {
+
 public static Iter Run(this ж<Code> Ꮡc, any v, params ꓸꓸꓸany valuesʗp) {
     var values = valuesʗp.sslice();
 
@@ -49,6 +53,8 @@ public static Iter RunWithContext(this ж<Code> Ꮡc, context.Context ctx, any v
     }
     return newEnv(ctx).execute(Ꮡc, v, values.ꓸꓸꓸ);
 }
+
+} partial class gojq_package {
 
 partial struct scopeinfo {
     internal slice<ж<varinfo>> variables;
@@ -124,6 +130,8 @@ public static (ж<Code>, error) Compile(ж<Query> q, params Span<Action<ж<compi
     )), default);
 }
 
+} partial class gojqᴛcompiler {
+
 internal static error compile(this ж<compiler> Ꮡc, ж<Query> Ꮡq) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var q = ref Ꮡq.DerefOrNull();
@@ -142,6 +150,8 @@ internal static error compile(this ж<compiler> Ꮡc, ж<Query> Ꮡq) {
     return default;
 }
 
+} partial class gojq_package {
+
 internal partial interface compileImport_type /*dyn*/ {
     (any, error) LoadJSONWithMeta(@string _Δp0, map<@string, any> _Δp1);
 }
@@ -157,6 +167,8 @@ internal partial interface compileImport_typeᴛ2 /*dyn*/ {
 internal partial interface compileImport_typeᴛ3 /*dyn*/ {
     (ж<Query>, error) LoadModule(@string _);
 }
+
+} partial class gojqᴛcompiler {
 
 internal static error compileImport(this ж<compiler> Ꮡc, ж<Import> Ꮡi) {
     ref var c = ref Ꮡc.DerefOrNull();
@@ -346,10 +358,14 @@ internal static Action newScopeDepth(this ref compiler c) {
     };
 }
 
+} partial class gojq_package {
+
 internal partial struct compileFuncDef_varIndex /*dyn*/ {
     internal @string name;
     internal array<nint> index = new(2);
 }
+
+} partial class gojqᴛcompiler {
 
 internal static error compileFuncDef(this ж<compiler> Ꮡc, ж<FuncDef> Ꮡe, bool Δbuiltin) {
     GoFrame ᒐ = default;
@@ -538,9 +554,8 @@ internal static error compileQueryUpdate(this ж<compiler> Ꮡc, ж<Query> Ꮡl,
     ref var c = ref Ꮡc.DerefOrNull();
     ref var l = ref Ꮡl.DerefOrNull();
 
-    var exprᴛ1 = op;
     var matchᴛ1 = false;
-    if (exprᴛ1 == OpAssign) { matchᴛ1 = true;
+    if (op == OpAssign) { matchᴛ1 = true;
         var xs = l.toIndices(default); if (xs != nil) {
             ref var v = ref heap<array<nint>>(c.newVariable(), out var Ꮡv);
             c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
@@ -555,7 +570,7 @@ internal static error compileQueryUpdate(this ж<compiler> Ꮡc, ж<Query> Ꮡl,
         }
         fallthrough = true;
     }
-    if (fallthrough || !matchᴛ1 && exprᴛ1 == OpModify) {
+    if (fallthrough || !matchᴛ1 && op == OpModify) {
         return Ꮡc.compileFunc(
             Ꮡ(new Func(
                 Name: op.getFunc(),
@@ -922,9 +937,13 @@ internal static error compileBreak(this ref compiler c, @string label) {
     return default;
 }
 
+} partial class gojq_package {
+
 internal static Func<any, slice<any>, any> funcBreak(@string label) {
     return (any v, slice<any> _) => Ꮡ(new breakError(label, v));
 }
+
+} partial class gojqᴛcompiler {
 
 internal static error compileTerm(this ж<compiler> Ꮡc, ж<Term> Ꮡe) {
     GoFrame ᒐ = default;
@@ -1385,10 +1404,14 @@ internal static void compileLast(this ж<compiler> Ꮡc) {
     finally { ᒐ.Run(); }
 }
 
+} partial class gojq_package {
+
 internal partial struct funcBuiltins_funcNameArity /*dyn*/ {
     internal @string name;
     internal nint arity;
 }
+
+} partial class gojqᴛcompiler {
 
 internal static any funcBuiltins(this ref compiler c, any _Δp1, slice<any> _Δp2) {
     slice<ж<funcBuiltins_funcNameArity>> xs = default;
@@ -1474,6 +1497,8 @@ internal static any funcModulemeta(this ref compiler c, any v, slice<any> _) {
     return meta;
 }
 
+} partial class gojq_package {
+
 internal partial struct listModuleDefs_funcNameArity /*dyn*/ {
     internal @string name;
     internal nint arity;
@@ -1483,7 +1508,7 @@ internal static slice<any> listModuleDefs(ref Query q) {
     slice<ж<listModuleDefs_funcNameArity>> xs = default;
     foreach (var (_, fd) in range(q.FuncDefs)) {
         if (fd.Name[0] != '_') {
-            xs = builtin.append(xs, Ꮡ(new listModuleDefs_funcNameArity(fd.Name, len(fd.Args))));
+            xs = append(xs, Ꮡ(new listModuleDefs_funcNameArity(fd.Name, len(fd.Args))));
         }
     }
     var xsʗ1 = xs;
@@ -1516,8 +1541,10 @@ internal static slice<any> listModuleDeps(ref Query q) {
     return deps;
 }
 
+} partial class gojqᴛcompiler {
+
 internal static any funcMatch(this ж<compiler> Ꮡc, any v, slice<any> args) {
-    return funcMatch(v, args[0], args[1], args[2], Ꮡc.ᏑregexpCache);
+    return gojq.funcMatch(v, args[0], args[1], args[2], Ꮡc.ᏑregexpCache);
 }
 
 internal static error compileObject(this ж<compiler> Ꮡc, ж<Object> Ꮡe) {
@@ -1693,12 +1720,12 @@ internal static error compileUnary(this ж<compiler> Ꮡc, ж<Unary> Ꮡe) {
 
 }
 
-internal static error compileFormat(this ж<compiler> Ꮡc, @string format, ж<ΔString> str) {
+internal static error compileFormat(this ж<compiler> Ꮡc, @string format, ж<String> str) {
     var f = formatToFunc(format);
     if (f == nil) {
         f = Ꮡ(new Func(
             Name: "format",
-            Args: [Ꮡ(new Query(Term: Ꮡ(new Term(Type: TermTypeString, Str: Ꮡ(new ΔString(Str: format[1..]))))))]
+            Args: [Ꮡ(new Query(Term: Ꮡ(new Term(Type: TermTypeString, Str: Ꮡ(new String(Str: format[1..]))))))]
         ));
     }
     if (str == nil) {
@@ -1707,37 +1734,38 @@ internal static error compileFormat(this ж<compiler> Ꮡc, @string format, ж<�
     return Ꮡc.compileString(str, f);
 }
 
+} partial class gojq_package {
+
 internal static ж<Func> formatToFunc(@string format) {
-    var exprᴛ1 = format;
     switch (ᐧ) {
-    case {} when exprᴛ1 == "@text"u8: {
+    case {} when format == "@text"u8: {
         return Ꮡ(new Func(Name: "tostring"));
     }
-    case {} when exprᴛ1 == "@json"u8: {
+    case {} when format == "@json"u8: {
         return Ꮡ(new Func(Name: "tojson"));
     }
-    case {} when exprᴛ1 == "@html"u8: {
+    case {} when format == "@html"u8: {
         return Ꮡ(new Func(Name: "_tohtml"));
     }
-    case {} when exprᴛ1 == "@uri"u8: {
+    case {} when format == "@uri"u8: {
         return Ꮡ(new Func(Name: "_touri"));
     }
-    case {} when exprᴛ1 == "@urid"u8: {
+    case {} when format == "@urid"u8: {
         return Ꮡ(new Func(Name: "_tourid"));
     }
-    case {} when exprᴛ1 == "@csv"u8: {
+    case {} when format == "@csv"u8: {
         return Ꮡ(new Func(Name: "_tocsv"));
     }
-    case {} when exprᴛ1 == "@tsv"u8: {
+    case {} when format == "@tsv"u8: {
         return Ꮡ(new Func(Name: "_totsv"));
     }
-    case {} when exprᴛ1 == "@sh"u8: {
+    case {} when format == "@sh"u8: {
         return Ꮡ(new Func(Name: "_tosh"));
     }
-    case {} when exprᴛ1 == "@base64"u8: {
+    case {} when format == "@base64"u8: {
         return Ꮡ(new Func(Name: "_tobase64"));
     }
-    case {} when exprᴛ1 == "@base64d"u8: {
+    case {} when format == "@base64d"u8: {
         return Ꮡ(new Func(Name: "_tobase64d"));
     }
     default: {
@@ -1746,7 +1774,9 @@ internal static ж<Func> formatToFunc(@string format) {
 
 }
 
-internal static error compileString(this ж<compiler> Ꮡc, ж<ΔString> Ꮡs, ж<Func> Ꮡf) {
+} partial class gojqᴛcompiler {
+
+internal static error compileString(this ж<compiler> Ꮡc, ж<String> Ꮡs, ж<Func> Ꮡf) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var s = ref Ꮡs.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
@@ -1808,13 +1838,12 @@ internal static error compileCall(this ж<compiler> Ꮡc, @string name, slice<ж
 
     var fn = internalFuncs[name];
     nint indexing = default;
-    var exprᴛ1 = name;
     switch (ᐧ) {
-    case {} when exprᴛ1 == "_index"u8 || exprᴛ1 == "_slice"u8: {
+    case {} when name == "_index"u8 || name == "_slice"u8: {
         indexing = 1;
         break;
     }
-    case {} when exprᴛ1 == "getpath"u8: {
+    case {} when name == "getpath"u8: {
         indexing = 0;
         break;
     }
@@ -2029,4 +2058,4 @@ internal static void optimizeCodeOps(this ref compiler c) {
     }
 }
 
-} // end gojq_package
+} // end gojqᴛcompiler

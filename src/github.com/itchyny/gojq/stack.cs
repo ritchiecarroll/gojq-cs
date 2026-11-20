@@ -1,5 +1,7 @@
 namespace go.github.com.itchyny;
 
+using static gojq_package;
+
 partial class gojq_package {
 
 partial struct stack {
@@ -17,13 +19,15 @@ internal static ж<stack> newStack() {
     return Ꮡ(new stack(index: -1, limit: -1));
 }
 
+} partial class gojqᴛstack {
+
 internal static void push(this ref stack s, any v) {
     var b = new block(v, s.index);
     s.index = max(s.index, s.limit) + 1;
     if (s.index < len(s.data)) {
         s.data[s.index] = b;
     } else {
-        s.data = builtin.append(s.data, b);
+        s.data = append(s.data, b);
     }
 }
 
@@ -56,4 +60,4 @@ internal static void restore(this ref stack s, nint index, nint limit) {
     (s.index, s.limit) = (index, limit);
 }
 
-} // end gojq_package
+} // end gojqᴛstack

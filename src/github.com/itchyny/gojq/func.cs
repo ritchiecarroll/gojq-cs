@@ -26,6 +26,7 @@ using go.github.com.itchyny.timefmt_go;
 using go.math;
 using go.unicode;
 using net;
+using static gojq_package;
 
 partial class gojq_package {
 
@@ -42,9 +43,13 @@ partial struct function {
     internal Func<any, slice<any>, any> callback;
 }
 
+} partial class gojqᴛfunction {
+
 internal static bool accept(this function fn, nint cnt) {
     return (fn.argcount & (((nint)1).Lsh((int64)(cnt)))) != 0;
 }
+
+} partial class gojq_package {
 
 internal static map<@string, function> internalFuncs;
 
@@ -288,11 +293,11 @@ internal static any funcAbs(any v) {
     case float64 vΔ1: {
         return math.Abs(vΔ1);
     }
-    case ж<bigꓸInt> vΔ1: {
+    case ж<big.Int> vΔ1: {
         if (vΔ1.Sign() >= 0) {
             return vΔ1.OrTypedNil();
         }
-        return @new<bigꓸInt>().Abs(vΔ1).OrTypedNil();
+        return @new<big.Int>().Abs(vΔ1).OrTypedNil();
     }
     case json.Number vΔ1: {
         if (!strings.HasPrefix(vΔ1.String(), "-")) {
@@ -320,11 +325,11 @@ internal static any funcLength(any v) {
     case float64 vΔ1: {
         return math.Abs(vΔ1);
     }
-    case ж<bigꓸInt> vΔ1: {
+    case ж<big.Int> vΔ1: {
         if (vΔ1.Sign() >= 0) {
             return vΔ1.OrTypedNil();
         }
-        return @new<bigꓸInt>().Abs(vΔ1).OrTypedNil();
+        return @new<big.Int>().Abs(vΔ1).OrTypedNil();
     }
     case json.Number vΔ1: {
         if (!strings.HasPrefix(vΔ1.String(), "-")) {
@@ -469,7 +474,7 @@ internal static any add(iter.Seq<any> xs) {
                 break;
             }
             case slice<any> w: {
-                v = builtin.appendꓸꓸꓸ(w, xΔ1);
+                v = appendꓸꓸꓸ(w, xΔ1);
                 continue;
                 break;
             }}
@@ -514,12 +519,11 @@ internal static any funcToBoolean(any v) {
     }
     case @string vΔ1ᴛ1: {
         ref var vΔ1 = ref heap(vΔ1ᴛ1, out var ᏑvΔ1);
-        var exprᴛ1 = vΔ1;
         switch (ᐧ) {
-        case {} when exprᴛ1 == "true"u8: {
+        case {} when vΔ1 == "true"u8: {
             return true;
         }
-        case {} when exprᴛ1 == "false"u8: {
+        case {} when vΔ1 == "false"u8: {
             return false;
         }
         default: {
@@ -538,7 +542,7 @@ internal static any funcToNumber(any v) {
     switch (v.type()) {
     case nint _:
     case float64 _:
-    case ж<bigꓸInt> _:
+    case ж<big.Int> _:
     case json.Number _: {
         var vΔ1 = v;
         return vΔ1;
@@ -587,7 +591,7 @@ internal static any funcContains(any v, any x) {
     return binopTypeSwitch(v, x,
         any (nint l, nint r) => l == r,
         any (float64 l, float64 r) => l == r,
-        any (ж<bigꓸInt> l, ж<bigꓸInt> r) => l.Cmp(r) == 0,
+        any (ж<big.Int> l, ж<big.Int> r) => l.Cmp(r) == 0,
         any (@string l, @string r) => strings.Contains(l, r),
         any (slice<any> l, slice<any> r) => {
 R:
@@ -637,7 +641,7 @@ internal static any indices(slice<any> vs, slice<any> xs) {
     }
     foreach (var i in range(len(vs) - len(xs) + 1)) {
         if (Compare(vs.slice(i, i + len(xs)), xs) == 0) {
-            rs = builtin.append(rs, (any)(i));
+            rs = append(rs, (any)(i));
         }
     }
     return rs;
@@ -864,7 +868,7 @@ internal static any funcJoin(any v, any x) {
             case bool _:
             case nint _:
             case float64 _:
-            case ж<bigꓸInt> _:
+            case ж<big.Int> _:
             case json.Number _: {
                 var w = vΔ1;
                 vΔ1 = jsonMarshal(w);
@@ -1095,7 +1099,7 @@ internal static any funcIndex2(any _Δp0, any v, any x) {
     }
     case nint _:
     case float64 _:
-    case ж<bigꓸInt> _:
+    case ж<big.Int> _:
     case json.Number _: {
         var xΔ1 = x;
         var (i, _) = toInt(xΔ1);
@@ -1301,7 +1305,7 @@ internal static slice<any> flatten(slice<any> xs, slice<any> vs, float64 depth) 
         var (vsΔ1, ok) = v._<slice<any>>(ᐧ); if (ok && depth != 0D) {
             xs = flatten(xs, vsΔ1, depth - 1D);
         } else {
-            xs = builtin.append(xs, v);
+            xs = append(xs, v);
         }
     }
     return xs;
@@ -1310,6 +1314,8 @@ internal static slice<any> flatten(slice<any> xs, slice<any> vs, float64 depth) 
 partial struct rangeIter {
     internal any value, end, step;
 }
+
+} partial class gojqᴛrangeIter {
 
 internal static (any, bool) Next(this ref rangeIter iter) {
     if (Compare(iter.step, (nint)0) * Compare(iter.value, iter.end) >= 0) {
@@ -1320,12 +1326,14 @@ internal static (any, bool) Next(this ref rangeIter iter) {
     return (v, true);
 }
 
+} partial class gojq_package {
+
 internal static any funcRange(any _, slice<any> xs) {
     foreach (var (_, x) in range(xs)) {
         switch (x.type()) {
         case nint _:
         case float64 _:
-        case ж<bigꓸInt> _:
+        case ж<big.Int> _:
         case json.Number _: {
             break;
         }
@@ -1455,9 +1463,9 @@ internal static any funcGroupBy(any v, any x) {
     any last = default;
     foreach (var (i, r) in range(items)) {
         if (i == 0 || Compare(last, r.key) != 0) {
-            (rs, last) = (builtin.append(rs, (any)(slice<any>([r.value]))), r.key);
+            (rs, last) = (append(rs, (any)(slice<any>([r.value]))), r.key);
         } else {
-            rs[len(rs) - 1] = builtin.append(rs[len(rs) - 1]._<slice<any>>(), r.value);
+            rs[len(rs) - 1] = append(rs[len(rs) - 1]._<slice<any>>(), r.value);
         }
     }
     return rs;
@@ -1480,7 +1488,7 @@ internal static any uniqueBy(@string name, any v, any x) {
     any last = default;
     foreach (var (i, r) in range(items)) {
         if (i == 0 || Compare(last, r.key) != 0) {
-            (rs, last) = (builtin.append(rs, r.value), r.key);
+            (rs, last) = (append(rs, r.value), r.key);
         }
     }
     return rs;
@@ -1604,6 +1612,8 @@ internal static any funcAllocator(any _Δp0, slice<any> _Δp1) {
     return new allocator(new map<uintptr, EmptyStruct>{});
 }
 
+} partial class gojqᴛallocator {
+
 internal static bool allocated(this allocator a, any v) {
     var (_, ok) = a[reflect.ValueOf(v).Pointer(), ꟷ];
     return ok;
@@ -1624,6 +1634,8 @@ internal static slice<any> makeArray(this allocator a, nint l, nint c) {
     }
     return v;
 }
+
+} partial class gojq_package {
 
 internal static any funcSetpath(any v, any p, any n) {
     return setpath(v, p, n, default);
@@ -1701,7 +1713,7 @@ internal static (any, error) update(any v, slice<any> path, any n, allocator a) 
     }
     case nint _:
     case float64 _:
-    case ж<bigꓸInt> _:
+    case ж<big.Int> _:
     case json.Number _: {
         var p = path[0];
         var (i, _) = toInt(p);
@@ -1999,19 +2011,19 @@ internal static any funcBsearch(any v, any t) {
 
 internal static any funcGmtime(any v) {
     var (vΔ1, ok) = toFloat(v); if (ok) {
-        return epochToArray(vΔ1, time.ΔUTC);
+        return epochToArray(vΔ1, time.UTC);
     }
     return Ꮡ(new func0TypeError("gmtime", v));
 }
 
 internal static any funcLocaltime(any v) {
     var (vΔ1, ok) = toFloat(v); if (ok) {
-        return epochToArray(vΔ1, time.ΔLocal);
+        return epochToArray(vΔ1, time.Local);
     }
     return Ꮡ(new func0TypeError("localtime", v));
 }
 
-internal static slice<any> epochToArray(float64 v, ж<timeꓸLocation> loc) {
+internal static slice<any> epochToArray(float64 v, ж<time.Location> loc) {
     var t = time.Unix((int64)v, (int64)((v - math.Floor(v)) * 1e9D)).In(loc);
     return slice<any>([
         t.Year(),
@@ -2030,7 +2042,7 @@ internal static any funcMktime(any v) {
     if (!ok) {
         return Ꮡ(new func0TypeError("mktime", v));
     }
-    var (t, err) = arrayToTime(a, time.ΔUTC);
+    var (t, err) = arrayToTime(a, time.UTC);
     if (err != nil) {
         return Ꮡ(new func0WrapError("mktime", v, err));
     }
@@ -2043,7 +2055,7 @@ internal static float64 timeToEpoch(time.Time t) {
 
 internal static any funcStrftime(any v, any x) {
     var (w, okΔ1) = toFloat(v); if (okΔ1) {
-        v = epochToArray(w, time.ΔUTC);
+        v = epochToArray(w, time.UTC);
     }
     var (a, ok) = v._<slice<any>>(ᐧ);
     if (!ok) {
@@ -2053,7 +2065,7 @@ internal static any funcStrftime(any v, any x) {
     if (!ok) {
         return Ꮡ(new func1TypeError("strftime", v, x));
     }
-    var (t, err) = arrayToTime(a, time.ΔUTC);
+    var (t, err) = arrayToTime(a, time.UTC);
     if (err != nil) {
         return Ꮡ(new func1WrapError("strftime", v, x, err));
     }
@@ -2062,7 +2074,7 @@ internal static any funcStrftime(any v, any x) {
 
 internal static any funcStrflocaltime(any v, any x) {
     var (w, okΔ1) = toFloat(v); if (okΔ1) {
-        v = epochToArray(w, time.ΔLocal);
+        v = epochToArray(w, time.Local);
     }
     var (a, ok) = v._<slice<any>>(ᐧ);
     if (!ok) {
@@ -2072,7 +2084,7 @@ internal static any funcStrflocaltime(any v, any x) {
     if (!ok) {
         return Ꮡ(new func1TypeError("strflocaltime", v, x));
     }
-    var (t, err) = arrayToTime(a, time.ΔLocal);
+    var (t, err) = arrayToTime(a, time.Local);
     if (err != nil) {
         return Ꮡ(new func1WrapError("strflocaltime", v, x, err));
     }
@@ -2095,10 +2107,10 @@ internal static any funcStrptime(any v, any x) {
     if (t.Equal(new time.Time())) {
         return Ꮡ(new func1TypeError("strptime", v, x));
     }
-    return epochToArray(timeToEpoch(t), time.ΔUTC);
+    return epochToArray(timeToEpoch(t), time.UTC);
 }
 
-internal static (time.Time, error) arrayToTime(slice<any> a, ж<timeꓸLocation> loc) {
+internal static (time.Time, error) arrayToTime(slice<any> a, ж<time.Location> loc) {
     time.Time t = default;
     ref var year = ref heap(new nint(), out var Ꮡyear);
     ref var month = ref heap(new nint(), out var Ꮡmonth);
@@ -2129,7 +2141,7 @@ internal static (time.Time, error) arrayToTime(slice<any> a, ж<timeꓸLocation>
             return (t, new timeArrayErrorжerror(Ꮡ(new timeArrayError())));
         }
     }
-    return (time.Date(year, (timeꓸMonth)(month + 1), day,
+    return (time.Date(year, (time.Month)(month + 1), day,
         hour, minute, second, nanosecond, loc), default);
 }
 
@@ -2276,7 +2288,7 @@ internal static (nint, bool) toInt(any x) {
     case float64 xΔ1: {
         return (floatToInt(xΔ1), true);
     }
-    case ж<bigꓸInt> xΔ1: {
+    case ж<big.Int> xΔ1: {
         if (xΔ1.IsInt64()) {
             var i = xΔ1.Int64(); if (math.MinInt <= i && i <= math.MaxInt) {
                 return ((nint)i, true);
@@ -2321,7 +2333,7 @@ internal static (float64, bool) toFloat(any x) {
     case float64 xΔ1: {
         return (xΔ1, true);
     }
-    case ж<bigꓸInt> xΔ1: {
+    case ж<big.Int> xΔ1: {
         return (bigToFloat(xΔ1), true);
     }
     case json.Number xΔ1: {
@@ -2334,7 +2346,7 @@ internal static (float64, bool) toFloat(any x) {
     }}
 }
 
-internal static float64 bigToFloat(ж<bigꓸInt> Ꮡx) {
+internal static float64 bigToFloat(ж<big.Int> Ꮡx) {
     ref var x = ref Ꮡx.DerefOrNull();
 
     if (x.IsInt64()) {
@@ -2357,7 +2369,7 @@ internal static any parseNumber(json.Number v) {
             return f;
         }
     }
-    var (bi, ok) = @new<bigꓸInt>().SetString(v.String(), 10); if (ok) {
+    var (bi, ok) = @new<big.Int>().SetString(v.String(), 10); if (ok) {
         return bi.OrTypedNil();
     }
     if (strings.HasPrefix(v.String(), "-")) {

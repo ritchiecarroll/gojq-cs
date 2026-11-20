@@ -11,6 +11,7 @@ using gojq = go.github.com.itchyny.gojq_package;
 using encoding;
 using go.github.com.itchyny;
 using go.github.com.itchyny.go_yaml;
+using static cli_package;
 
 partial class cli_package {
 
@@ -29,6 +30,8 @@ internal static ж<inputReader> newInputReader(io.Reader r) {
     ref var buf = ref heap(new bytes.Buffer(), out var Ꮡbuf);
     return Ꮡ(new inputReader(io.TeeReader(r, new bytes_BufferжWriter(Ꮡbuf)), default, Ꮡbuf));
 }
+
+} partial class cliᴛinputReader {
 
 internal static @string getContents(this ж<inputReader> Ꮡir, ж<int64> Ꮡoffset, ж<nint> Ꮡline) {
     GoFrame ᒐ = default;
@@ -71,6 +74,8 @@ internal static @string getContents(this ж<inputReader> Ꮡir, ж<int64> Ꮡoff
     finally { ᒐ.Run(); }
 }
 
+} partial class cli_package {
+
 partial interface inputIter :
     gojq.Iter,
     io.Closer
@@ -100,6 +105,8 @@ internal static inputIter newJSONInputIter(io.Reader r, @string fname) {
     };
     return new jsonInputIterжinputIter(Ꮡ(new jsonInputIter(next: next, ir: ir, fname: fname)));
 }
+
+} partial class cliᴛjsonInputIter {
 
 internal static (any, bool) Next(this ж<jsonInputIter> Ꮡi) {
     ref var i = ref Ꮡi.DerefOrNull();
@@ -144,6 +151,8 @@ internal static @string Name(this ref jsonInputIter i) {
     return i.fname;
 }
 
+} partial class cli_package {
+
 internal static inputIter newStreamInputIter(io.Reader r, @string fname) {
     var ir = newInputReader(r);
     var dec = json.NewDecoder(new inputReaderжReader(ir));
@@ -158,6 +167,8 @@ partial struct nullInputIter {
 internal static inputIter newNullInputIter() {
     return new nullInputIterжinputIter(Ꮡ(new nullInputIter()));
 }
+
+} partial class cliᴛnullInputIter {
 
 internal static (any, bool) Next(this ref nullInputIter i) {
     if (i.err != nil) {
@@ -176,6 +187,8 @@ internal static @string Name(this ref nullInputIter _) {
     return "";
 }
 
+} partial class cli_package {
+
 partial struct filesInputIter {
     internal Func<io.Reader, @string, inputIter> newIter;
     internal slice<@string> fnames;
@@ -188,6 +201,8 @@ partial struct filesInputIter {
 internal static inputIter newFilesInputIter(Func<io.Reader, @string, inputIter> newIter, slice<@string> fnames, io.Reader stdin) {
     return new filesInputIterжinputIter(Ꮡ(new filesInputIter(newIter: newIter, fnames: fnames, stdin: stdin)));
 }
+
+} partial class cliᴛfilesInputIter {
 
 internal static (any, bool) Next(this ref filesInputIter i) {
     if (i.err != nil) {
@@ -251,6 +266,8 @@ internal static @string Name(this ref filesInputIter i) {
     return "";
 }
 
+} partial class cli_package {
+
 partial struct rawInputIter {
     internal ж<bufio.Reader> r;
     internal @string fname;
@@ -260,6 +277,8 @@ partial struct rawInputIter {
 internal static inputIter newRawInputIter(io.Reader r, @string fname) {
     return new rawInputIterжinputIter(Ꮡ(new rawInputIter(r: bufio.NewReader(r), fname: fname)));
 }
+
+} partial class cliᴛrawInputIter {
 
 internal static (any, bool) Next(this ref rawInputIter i) {
     if (i.err != nil) {
@@ -287,6 +306,8 @@ internal static @string Name(this ref rawInputIter i) {
     return i.fname;
 }
 
+} partial class cli_package {
+
 partial struct yamlInputIter {
     internal ж<yaml.Decoder> dec;
     internal ж<inputReader> ir;
@@ -299,6 +320,8 @@ internal static inputIter newYAMLInputIter(io.Reader r, @string fname) {
     var dec = yaml.NewDecoder(new inputReaderжReader(ir));
     return new yamlInputIterжinputIter(Ꮡ(new yamlInputIter(dec: dec, ir: ir, fname: fname)));
 }
+
+} partial class cliᴛyamlInputIter {
 
 internal static (any, bool) Next(this ref yamlInputIter i) {
     if (i.err != nil) {
@@ -325,6 +348,8 @@ internal static @string Name(this ref yamlInputIter i) {
     return i.fname;
 }
 
+} partial class cli_package {
+
 partial struct slurpInputIter {
     internal inputIter iter;
     internal error err;
@@ -333,6 +358,8 @@ partial struct slurpInputIter {
 internal static inputIter newSlurpInputIter(inputIter iter) {
     return new slurpInputIterжinputIter(Ꮡ(new slurpInputIter(iter: iter)));
 }
+
+} partial class cliᴛslurpInputIter {
 
 internal static (any, bool) Next(this ref slurpInputIter i) {
     if (i.err != nil) {
@@ -367,6 +394,8 @@ internal static @string Name(this ref slurpInputIter i) {
     return i.iter.Name();
 }
 
+} partial class cli_package {
+
 partial struct readAllIter {
     internal io.Reader r;
     internal @string fname;
@@ -376,6 +405,8 @@ partial struct readAllIter {
 internal static inputIter newReadAllIter(io.Reader r, @string fname) {
     return new readAllIterжinputIter(Ꮡ(new readAllIter(r: r, fname: fname)));
 }
+
+} partial class cliᴛreadAllIter {
 
 internal static (any, bool) Next(this ref readAllIter i) {
     if (i.err != nil) {
@@ -398,6 +429,8 @@ internal static @string Name(this ref readAllIter i) {
     return i.fname;
 }
 
+} partial class cli_package {
+
 partial struct slurpRawInputIter {
     internal inputIter iter;
     internal error err;
@@ -406,6 +439,8 @@ partial struct slurpRawInputIter {
 internal static inputIter newSlurpRawInputIter(inputIter iter) {
     return new slurpRawInputIterжinputIter(Ꮡ(new slurpRawInputIter(iter: iter)));
 }
+
+} partial class cliᴛslurpRawInputIter {
 
 internal static (any, bool) Next(this ref slurpRawInputIter i) {
     var vsᴷ = new stackAppend<@string>();
@@ -442,4 +477,4 @@ internal static @string Name(this ref slurpRawInputIter i) {
     return i.iter.Name();
 }
 
-} // end cli_package
+} // end cliᴛslurpRawInputIter

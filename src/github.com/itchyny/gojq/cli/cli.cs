@@ -10,6 +10,7 @@ using isatty = go.github.com.mattn.go_isatty.isatty_package;
 using gojq = go.github.com.itchyny.gojq_package;
 using go.github.com.itchyny;
 using go.github.com.mattn.go_isatty;
+using static cli_package;
 
 partial class cli_package {
 
@@ -85,6 +86,8 @@ internal partial interface run_typeᴛ1 /*dyn*/ {
     nint ExitCode();
 }
 
+} partial class cliᴛcli {
+
 internal static nint run(this ж<cli> Ꮡcli, slice<@string> args) {
     ref var cli = ref Ꮡcli.DerefOrNull();
 
@@ -100,6 +103,8 @@ internal static nint run(this ж<cli> Ꮡcli, slice<@string> args) {
     return exitCodeOK;
 }
 
+} partial class cli_package {
+
 internal partial interface runInternal_type /*dyn*/ {
     uintptr Fd();
 }
@@ -111,6 +116,8 @@ internal partial interface runInternal_typeᴛ1 /*dyn*/ {
 internal partial interface runInternal_typeᴛ2 /*dyn*/ {
     (@string, @string, error) JSONParseError();
 }
+
+} partial class cliᴛcli {
 
 internal static error /*err*/ runInternal(this ж<cli> Ꮡcli, slice<@string> args) {
     heap<error>(out var Ꮡerr);
@@ -307,6 +314,8 @@ Usage:
     ᒐdone: return Ꮡerr.ValueSlot;
 }
 
+} partial class cli_package {
+
 internal static (any, error) slurpFile(@string name) {
     GoFrame ᒐ = default;
     try {
@@ -323,6 +332,8 @@ internal static (any, error) slurpFile(@string name) {
     catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
     finally { ᒐ.Run(); }
 }
+
+} partial class cliᴛcli {
 
 internal static inputIter /*iter*/ createInputIter(this ж<cli> Ꮡcli, slice<@string> args) {
     inputIter iter = default;
@@ -495,4 +506,4 @@ internal static any funcStderr(this ref cli cli, any v, slice<any> _) {
     return v;
 }
 
-} // end cli_package
+} // end cliᴛcli

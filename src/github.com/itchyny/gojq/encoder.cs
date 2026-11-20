@@ -13,6 +13,7 @@ using utf8 = go.unicode.utf8_package;
 using encoding;
 using go.math;
 using go.unicode;
+using static gojq_package;
 
 partial class gojq_package {
 
@@ -44,6 +45,8 @@ partial struct encoder {
     internal array<byte> buf = new(64);
 }
 
+} partial class gojqᴛencoder {
+
 internal static void encode(this ref encoder e, any v) {
     switch (v.type()) {
     case null: {
@@ -66,7 +69,7 @@ internal static void encode(this ref encoder e, any v) {
         e.encodeFloat64(vΔ1);
         break;
     }
-    case ж<bigꓸInt> vΔ1: {
+    case ж<big.Int> vΔ1: {
         e.w.Write(vΔ1.Append(e.buf[..0], 10));
         break;
     }
@@ -195,10 +198,14 @@ internal static void encodeArray(this ref encoder e, slice<any> vs) {
     e.w.WriteByte((byte)']');
 }
 
+} partial class gojq_package {
+
 internal partial struct encodeObject_keyVal /*dyn*/ {
     internal @string key;
     internal any val;
 }
+
+} partial class gojqᴛencoder {
 
 internal static void encodeObject(this ref encoder e, map<@string, any> vs) {
     e.w.WriteByte((byte)'{');
@@ -221,4 +228,4 @@ internal static void encodeObject(this ref encoder e, map<@string, any> vs) {
     e.w.WriteByte((byte)'}');
 }
 
-} // end gojq_package
+} // end gojqᴛencoder

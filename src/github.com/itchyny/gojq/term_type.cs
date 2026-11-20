@@ -1,5 +1,7 @@
 namespace go.github.com.itchyny;
 
+using static gojq_package;
+
 partial class gojq_package {
 
 partial struct TermType /*num:nint*/;
@@ -24,6 +26,8 @@ public static TermType TermTypeForeach => 17;
 public static TermType TermTypeLabel => 18;
 public static TermType TermTypeBreak => 19;
 public static TermType TermTypeQuery => 20;
+
+} partial class gojqᴛTermType {
 
 public static @string /*str*/ GoString(this TermType termType) {
     @string str = default;
@@ -104,4 +108,4 @@ public static @string /*str*/ GoString(this TermType termType) {
     ᒐdone: return str;
 }
 
-} // end gojq_package
+} // end gojqᴛTermType

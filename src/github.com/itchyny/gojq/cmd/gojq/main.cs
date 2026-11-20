@@ -6,7 +6,7 @@ using github.com.itchyny.gojq;
 
 partial class main_package {
 
-internal static void Main() {
+internal static void main() {
     os.Exit(cli.Run());
 }
 

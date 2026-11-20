@@ -2,6 +2,7 @@ namespace go.github.com.itchyny;
 
 using utf8 = go.unicode.utf8_package;
 using go.unicode;
+using static gojq_package;
 
 partial class gojq_package {
 
@@ -31,7 +32,7 @@ public static @string Preview(any v) {
             var (_, size) = utf8.DecodeLastRune(bs);
             bs = bs.slice(0, len(bs) - size);
         }
-        bs = builtin.append(bs, trailing.ꓸꓸꓸ);
+        bs = append(bs, trailing.ꓸꓸꓸ);
     }
     return (@string)bs;
 }
@@ -57,6 +58,8 @@ partial struct limitedWriter {
     internal slice<byte> buf;
     internal nint off;
 }
+
+} partial class gojqᴛlimitedWriter {
 
 internal static (nint, error) Write(this ref limitedWriter w, slice<byte> bs) {
     nint n = copy(w.buf.slice(w.off), bs);
@@ -86,4 +89,4 @@ internal static slice<byte> Bytes(this ref limitedWriter w) {
     return w.buf.slice(0, w.off);
 }
 
-} // end gojq_package
+} // end gojqᴛlimitedWriter

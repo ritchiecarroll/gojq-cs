@@ -5,6 +5,7 @@ using io = io_package;
 using strings = strings_package;
 using yaml = go.github.com.itchyny.go_yaml.yaml_package;
 using go.github.com.itchyny.go_yaml;
+using static cli_package;
 
 partial class cli_package {
 
@@ -17,6 +18,8 @@ partial struct rawMarshaler {
     internal bool checkNul;
 }
 
+} partial class cliᴛrawMarshaler {
+
 internal static error marshal(this ref rawMarshaler m, any v, io.Writer w) {
     var (s, ok) = v._<@string>(ᐧ); if (ok) {
         if (m.checkNul && strings.ContainsRune(s, '\x00')) {
@@ -28,6 +31,8 @@ internal static error marshal(this ref rawMarshaler m, any v, io.Writer w) {
     return m.m.marshal(v, w);
 }
 
+} partial class cli_package {
+
 internal static ж<yamlMarshaler> yamlFormatter(ж<nint> indent) {
     return Ꮡ(new yamlMarshaler(indent));
 }
@@ -35,6 +40,8 @@ internal static ж<yamlMarshaler> yamlFormatter(ж<nint> indent) {
 partial struct yamlMarshaler {
     internal ж<nint> indent;
 }
+
+} partial class cliᴛyamlMarshaler {
 
 internal static error marshal(this ref yamlMarshaler m, any v, io.Writer w) {
     var enc = yaml.NewEncoder(w);
@@ -49,4 +56,4 @@ internal static error marshal(this ref yamlMarshaler m, any v, io.Writer w) {
     return enc.Close();
 }
 
-} // end cli_package
+} // end cliᴛyamlMarshaler

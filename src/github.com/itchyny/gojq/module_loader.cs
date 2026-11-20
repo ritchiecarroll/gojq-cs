@@ -12,6 +12,7 @@ using encoding;
 using fs = go.io.fs_package;
 using go.io;
 using path;
+using static gojq_package;
 
 partial class gojq_package {
 
@@ -21,7 +22,7 @@ public static ModuleLoader NewModuleLoader(slice<@string> paths) {
         var path = vᴛ1;
 
         path = resolvePath(path, ""); if (path != ""u8) {
-            ps = builtin.append(ps, path);
+            ps = append(ps, path);
         }
     }
     return Ꮡ(new moduleLoader(ps));
@@ -30,6 +31,8 @@ public static ModuleLoader NewModuleLoader(slice<@string> paths) {
 partial struct moduleLoader {
     internal slice<@string> paths;
 }
+
+} partial class gojqᴛmoduleLoader {
 
 internal static (slice<ж<Query>>, error) LoadInitModules(this ref moduleLoader l) {
     var qsᴷ = new stackAppend<ж<Query>>(moves: true);
@@ -60,7 +63,7 @@ internal static (slice<ж<Query>>, error) LoadInitModules(this ref moduleLoader 
         if (err != nil) {
             return (default, new queryParseErrorжerror(Ꮡ(new queryParseError(path, (@string)cnt, err))));
         }
-        qs = builtin.append(qsᴷ, qs, q);
+        qs = append(qsᴷ, qs, q);
     }
     qs = move2heap(qsᴷ, qs);
     return (qs, default);
@@ -117,7 +120,7 @@ internal static (any, error) LoadJSONWithMeta(this ж<moduleLoader> Ꮡl, @strin
                 }
                 return (default, new jsonParseErrorжerror(Ꮡ(new jsonParseError(path, (@string)cnt, errΔ1))));
             }
-            vals = builtin.append(vals, val);
+            vals = append(vals, val);
         }
         return (vals, default);
     }
@@ -130,7 +133,7 @@ internal static (@string, error) lookupModule(this ref moduleLoader l, @string n
     {
         var (path, ok) = meta["search"]._<@string>(ᐧ); if (ok) {
             path = resolvePath(path, ""); if (path != ""u8) {
-                paths = builtin.appendꓸꓸꓸ(slice<@string>([path]), paths);
+                paths = appendꓸꓸꓸ(slice<@string>([path]), paths);
             }
         }
     }
@@ -150,6 +153,8 @@ internal static (@string, error) lookupModule(this ref moduleLoader l, @string n
     }
     return ("", fmt.Errorf("module not found: %q"u8, name));
 }
+
+} partial class gojq_package {
 
 internal static (ж<Query>, error) parseModule(@string cnt, @string dir) {
     var (q, err) = Parse(cnt);

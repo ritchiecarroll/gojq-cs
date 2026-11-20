@@ -1,5 +1,7 @@
 namespace go.github.com.itchyny;
 
+using static gojq_package;
+
 partial class gojq_package {
 
 partial interface Iter {
@@ -26,14 +28,20 @@ public static Iter NewIter<T>(params Span<T> valuesʗp) {
 partial struct emptyIter {
 }
 
+} partial class gojqᴛemptyIter {
+
 internal static (any, bool) Next(this emptyIter _) {
     return (default, false);
 }
+
+} partial class gojq_package {
 
 partial struct unitIter {
     internal any value;
     internal bool done;
 }
+
+} partial class gojqᴛunitIter {
 
 internal static (any, bool) Next(this ref unitIter iter) {
     if (iter.done) {
@@ -43,7 +51,11 @@ internal static (any, bool) Next(this ref unitIter iter) {
     return (iter.value, true);
 }
 
+} partial class gojq_package {
+
 partial struct sliceIter<T> /*[]T*/;
+
+} partial class gojqᴛsliceIter {
 
 internal static (any, bool) Next<T>(this ref sliceIter<T> iter) {
     if (len(iter) == 0) {
@@ -54,4 +66,4 @@ internal static (any, bool) Next<T>(this ref sliceIter<T> iter) {
     return ((value).OrTypedNilOf(), true);
 }
 
-} // end gojq_package
+} // end gojqᴛsliceIter

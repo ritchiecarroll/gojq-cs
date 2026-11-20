@@ -5,8 +5,11 @@ using math = math_package;
 using reflect = reflect_package;
 using sort = sort_package;
 using ꓸꓸꓸany = Span<any>;
+using static gojq_package;
 
 partial class gojq_package {
+
+} partial class gojqᴛenv {
 
 internal static Iter execute(this ж<env> Ꮡenv, ж<Code> Ꮡbc, any v, params ꓸꓸꓸany varsʗp) {
     var vars = varsʗp.sslice();
@@ -104,7 +107,7 @@ loop:
             }
             case var ᴛ when ᴛ == opappend: {
                 nint i = env.index(code.v._<array<nint>>());
-                env.values[i] = builtin.append(env.values[i]._<slice<any>>(), env.pop());
+                env.values[i] = append(env.values[i]._<slice<any>>(), env.pop());
                 break;
             }
             case var ᴛ when ᴛ == opfork: {
@@ -499,7 +502,7 @@ internal static void pushfork(this ref env env, nint pc) {
     (f.stackindex, f.stacklimit) = env.stack.save();
     (f.scopeindex, f.scopelimit) = env.scopes.save();
     (f.pathindex, f.pathlimit) = env.paths.save();
-    env.forks = builtin.append(env.forks, f);
+    env.forks = append(env.forks, f);
     env.debugForks(pc, ">>>");
 }
 
@@ -526,9 +529,13 @@ internal static nint index(this ref env env, /*[2]*/ array<nint> v) {
     throw panic("env.index");
 }
 
+} partial class gojq_package {
+
 partial struct pathValue {
     internal any path, value;
 }
+
+} partial class gojqᴛenv {
 
 internal static bool pathIntact(this ref env env, any v) {
     var w = env.paths.top()._<pathValue>().value;
@@ -563,7 +570,7 @@ internal static slice<any> poppaths(this ref env env) {
         if (p.path == nil) {
             break;
         }
-        xs = builtin.append(xsᴷ, xs, p.path);
+        xs = append(xsᴷ, xs, p.path);
     }
     for ((nint i, nint j) = (0, len(xs) - 1); i < j; (i, j) = (i + 1, j - 1)) {
         (xs[i], xs[j]) = (xs[j], xs[i]);
@@ -572,4 +579,4 @@ internal static slice<any> poppaths(this ref env env) {
     return xs;
 }
 
-} // end gojq_package
+} // end gojqᴛenv

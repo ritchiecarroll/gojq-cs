@@ -7,6 +7,7 @@ using big = go.math.big_package;
 using strings = strings_package;
 using encoding;
 using go.math;
+using static gojq_package;
 
 partial class gojq_package {
 
@@ -36,6 +37,8 @@ public static Operator OpUpdateMul => 21;
 public static Operator OpUpdateDiv => 22;
 public static Operator OpUpdateMod => 23;
 public static Operator OpUpdateAlt => 24;
+
+} partial class gojqᴛOperator {
 
 public static @string String(this Operator op) {
     switch (op) {
@@ -263,7 +266,9 @@ internal static @string getFunc(this Operator op) {
 
 }
 
-internal static T binopTypeSwitch<T>(any l, any r, Func<nint, nint, T> callbackInts, Func<float64, float64, T> callbackFloats, Func<ж<bigꓸInt>, ж<bigꓸInt>, T> callbackBigInts, Func<@string, @string, T> callbackStrings, Func<slice<any>, slice<any>, T> callbackArrays, Func<map<@string, any>, map<@string, any>, T> callbackMaps, Func<any, any, T> fallback) {
+} partial class gojq_package {
+
+internal static T binopTypeSwitch<T>(any l, any r, Func<nint, nint, T> callbackInts, Func<float64, float64, T> callbackFloats, Func<ж<big.Int>, ж<big.Int>, T> callbackBigInts, Func<@string, @string, T> callbackStrings, Func<slice<any>, slice<any>, T> callbackArrays, Func<map<@string, any>, map<@string, any>, T> callbackMaps, Func<any, any, T> fallback) {
     {
         var (n, ok) = l._<json.Number>(ᐧ); if (ok) {
             l = parseNumber(n);
@@ -283,7 +288,7 @@ internal static T binopTypeSwitch<T>(any l, any r, Func<nint, nint, T> callbackI
         case float64 rΔ1: {
             return callbackFloats((float64)lΔ1, rΔ1);
         }
-        case ж<bigꓸInt> rΔ1: {
+        case ж<big.Int> rΔ1: {
             return callbackBigInts(big.NewInt((int64)lΔ1), rΔ1);
         }
         default: {
@@ -300,7 +305,7 @@ internal static T binopTypeSwitch<T>(any l, any r, Func<nint, nint, T> callbackI
         case float64 rΔ2: {
             return callbackFloats(lΔ1, rΔ2);
         }
-        case ж<bigꓸInt> rΔ2: {
+        case ж<big.Int> rΔ2: {
             return callbackFloats(lΔ1, bigToFloat(rΔ2));
         }
         default: {
@@ -309,7 +314,7 @@ internal static T binopTypeSwitch<T>(any l, any r, Func<nint, nint, T> callbackI
         }}
         break;
     }
-    case ж<bigꓸInt> lΔ1: {
+    case ж<big.Int> lΔ1: {
         switch (r.type()) {
         case nint rΔ3: {
             return callbackBigInts(lΔ1, big.NewInt((int64)rΔ3));
@@ -317,7 +322,7 @@ internal static T binopTypeSwitch<T>(any l, any r, Func<nint, nint, T> callbackI
         case float64 rΔ3: {
             return callbackFloats(bigToFloat(lΔ1), rΔ3);
         }
-        case ж<bigꓸInt> rΔ3: {
+        case ж<big.Int> rΔ3: {
             return callbackBigInts(lΔ1, rΔ3);
         }
         default: {
@@ -373,7 +378,7 @@ internal static any funcOpPlus(any v) {
     case float64 vΔ1: {
         return vΔ1;
     }
-    case ж<bigꓸInt> vΔ1: {
+    case ж<big.Int> vΔ1: {
         return vΔ1.OrTypedNil();
     }
     case json.Number vΔ1: {
@@ -387,7 +392,7 @@ internal static any funcOpPlus(any v) {
 
 internal static any negate(nint v) {
     if (v == math.MinInt) {
-        return @new<bigꓸInt>().Neg(big.NewInt((int64)v)).OrTypedNil();
+        return @new<big.Int>().Neg(big.NewInt((int64)v)).OrTypedNil();
     }
     return -v;
 }
@@ -400,8 +405,8 @@ internal static any funcOpNegate(any v) {
     case float64 vΔ1: {
         return -vΔ1;
     }
-    case ж<bigꓸInt> vΔ1: {
-        return @new<bigꓸInt>().Neg(vΔ1).OrTypedNil();
+    case ж<big.Int> vΔ1: {
+        return @new<big.Int>().Neg(vΔ1).OrTypedNil();
     }
     case json.Number vΔ1: {
         if (strings.HasPrefix(vΔ1.String(), "-")) {
@@ -425,7 +430,7 @@ internal static any funcOpAdd(any _, any l, any r) {
             return x.Add(x, y).OrTypedNil();
         },
         any (float64 lΔ2, float64 rΔ2) => lΔ2 + rΔ2,
-        any (ж<bigꓸInt> lΔ3, ж<bigꓸInt> rΔ3) => @new<bigꓸInt>().Add(lΔ3, rΔ3).OrTypedNil(),
+        any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => @new<big.Int>().Add(lΔ3, rΔ3).OrTypedNil(),
         any (@string lΔ4, @string rΔ4) => lΔ4 + rΔ4,
         any (slice<any> lΔ5, slice<any> rΔ5) => {
             if (len(lΔ5) == 0) {
@@ -472,7 +477,7 @@ internal static any funcOpSub(any _, any l, any r) {
             return x.Sub(x, y).OrTypedNil();
         },
         any (float64 lΔ2, float64 rΔ2) => lΔ2 - rΔ2,
-        any (ж<bigꓸInt> lΔ3, ж<bigꓸInt> rΔ3) => @new<bigꓸInt>().Sub(lΔ3, rΔ3).OrTypedNil(),
+        any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => @new<big.Int>().Sub(lΔ3, rΔ3).OrTypedNil(),
         any (@string lΔ4, @string rΔ4) => Ꮡ(new binopTypeError("subtract", lΔ4, rΔ4)),
         any (slice<any> lΔ5, slice<any> rΔ5) => {
             var v = new slice<any>(0, len(lΔ5));
@@ -483,7 +488,7 @@ L:
                         goto continue_L;
                     }
                 }
-                v = builtin.append(v, lΔ6);
+                v = append(v, lΔ6);
 continue_L:;
             }
 break_L:;
@@ -506,7 +511,7 @@ internal static any funcOpMul(any _, any l, any r) {
             return x.Mul(x, y).OrTypedNil();
         },
         any (float64 lΔ2, float64 rΔ2) => lΔ2 * rΔ2,
-        any (ж<bigꓸInt> lΔ3, ж<bigꓸInt> rΔ3) => @new<bigꓸInt>().Mul(lΔ3, rΔ3).OrTypedNil(),
+        any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => @new<big.Int>().Mul(lΔ3, rΔ3).OrTypedNil(),
         any (@string lΔ4, @string rΔ4) => Ꮡ(new binopTypeError("multiply", lΔ4, rΔ4)),
         any (slice<any> lΔ5, slice<any> rΔ5) => Ꮡ(new binopTypeError("multiply", lΔ5, rΔ5)),
         deepMergeObjects,
@@ -578,11 +583,11 @@ internal static any funcOpDiv(any _, any l, any r) {
             }
             return lΔ2 / rΔ2;
         },
-        any (ж<bigꓸInt> lΔ3, ж<bigꓸInt> rΔ3) => {
+        any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => {
             if (rΔ3.Sign() == 0) {
                 return Ꮡ(new zeroDivisionError(lΔ3.OrTypedNil(), rΔ3.OrTypedNil()));
             }
-            var (d, m) = @new<bigꓸInt>().DivMod(lΔ3, rΔ3, @new<bigꓸInt>());
+            var (d, m) = @new<big.Int>().DivMod(lΔ3, rΔ3, @new<big.Int>());
             if (m.Sign() == 0) {
                 return d.OrTypedNil();
             }
@@ -629,11 +634,11 @@ internal static any funcOpMod(any _, any l, any r) {
             }
             return rem(floatToInt(lΔ2), ri);
         },
-        any (ж<bigꓸInt> lΔ3, ж<bigꓸInt> rΔ3) => {
+        any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => {
             if (rΔ3.Sign() == 0) {
                 return Ꮡ(new zeroModuloError(lΔ3.OrTypedNil(), rΔ3.OrTypedNil()));
             }
-            return @new<bigꓸInt>().Rem(lΔ3, rΔ3).OrTypedNil();
+            return @new<big.Int>().Rem(lΔ3, rΔ3).OrTypedNil();
         },
         any (@string lΔ4, @string rΔ4) => Ꮡ(new binopTypeError("modulo", lΔ4, rΔ4)),
         any (slice<any> lΔ5, slice<any> rΔ5) => Ꮡ(new binopTypeError("modulo", lΔ5, rΔ5)),

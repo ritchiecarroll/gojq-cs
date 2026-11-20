@@ -10,10 +10,7 @@
 // importing type aliases at a namespace level.
 
 // <ImportedTypeAliases>
-global using bigꓸInt = go.math.big_package.ΔInt;
 global using gojqꓸModuleLoader = object;
-global using reflectꓸType = go.reflect_package.ΔType;
-global using reflectꓸValue = go.reflect_package.ΔValue;
 // </ImportedTypeAliases>
 
 using go;
@@ -93,15 +90,15 @@ using static go.github.com.itchyny.gojq.cli_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/cli.go", "cli.cs", "AFesAaKCgpSClJQADgbigoKClIIADRiClIKClIiAkoKCgpSClIKCgriAgoKCgraClISCgpSCgoKUgpSCgoKUgpSCgoKUgpSCgpSCgoKCgpSClLiCuJKCgpSCgpSCgpSUgoKCgriCgpSCgpSCkgAIEJKClLyChqKUhqKUlIKU5qKWkoKClNbSgpSClMa0tLSCgoKUuIKU5oKCgoKClICCgoKkgIKCgoKUgoKmgpSCtoKUpoKCgoKClICCpIKUlICCpIKClKaCgoKCuKaCgpSCgoKCgoKUgoKU1oKAhKSAgqSmgoSU", "129-129:1;225-229:2;248-255:3;249-254:3.1;309-315:1", "", "128=Version/1/1/11;313=newFilesInputIter/1/1/1;479=marshal/1/1/1;492=marshal/1/1/1", "266:21,316:21", "150:27,151:13,250:25,251:17,357:25,358:17")]
+[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/cli.go", "cli.cs", "AFqsAaKCgpSClJQAEgbigoKClIIADRiClIKClIiAkoKCgpSClIKCgriAgoKCgraClISCgpSCgoKUgpSCgoKUgpSCgoKUgpSCgpSCgoKCgpSClLiCuJKCgpSCgpSCgpSUgoKCgriCgpSCgpSCkgAIEJKClLyChqKUhqKUlIKUAAgGopaSgoKU9tKClIKUxrS0tIKCgpS4gpTmgoKCgoKUgIKCgqSAgoKCgpSCgqaClIK2gpSmgoKCgoKUgIKkgpSUgIKkgoKUpoKCgoK4poKClIKCgoKCgpSCgpTWgoCEpICCpKaChJQ=", "129-129:1;225-229:2;248-255:3;249-254:3.1;309-315:1", "", "135=Version/1/1/11;322=newFilesInputIter/1/1/1;490=marshal/1/1/1;503=marshal/1/1/1", "273:21,325:21", "157:27,158:13,257:25,258:17,368:25,369:17")]
 [assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/color.go", "color.cs", "AAoWgqaigrqCkpKSkpKSkqaCgoKCgoKUpqaCgriCgoKUlKY=")]
-[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/encoder.go", "encoder.cs", "ABsyhKaCgoKmgoKmgpS0gpTGtLS0tLSAgtaAguakgpSogoKClIKCgpSChIKCpqiCgpSCgoKCgoKUgpSUtLS0tLS0tIKCgrSCgpSCgoKUgoKClJSClIKCuIKCgoKClIKUgqaCgpSC9oKCgoqCgoKUloKClIKUgoKClIKmgoKUgqaCgoKClMqCgpSCgoKUyoKClIKCuIKClIKC", "197-199:1")]
-[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/error.go", "error.cs", "ABgsgqaUgoKU7oKmlILugqaC7oKmggAHEIKCgoKUgoKmuIIACBKCgoKCgpSCgqYACBKCgoKCgoKCgoKCgoK4grjCgoKCgoKUgoKCgqaCgoKClIKClJSCpoKCgoKCgpSmpoKCAAcQwoKUgoKCgoKUgoKUgqiCqqKClIKU", "", "", "89=formatLineInfo/1/1/1;115=formatLineInfo/1/1/1;144=formatLineInfo/1/1/1;231=IndexByte/2/2/1")]
+[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/encoder.go", "encoder.cs", "ABwyhMaCgoKmgoKmgpS0gpTGtLS0tLSAgtaAguakgpSogoKClIKCgpSChIKCpqiCgpSCgoKCgoKUgpSUtLS0tLS0tIKCgrSCgpSCgoKUgoKClJSClIKCuIKCgoKClIKUgqaCgpSCAAsGgoKCioKCgpSWgoKUgpSCgoKUgqaCgpSCpoKCgoKUyoKClIKCgpTKgoKUgoK4goKUgoI=", "197-199:1")]
+[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/error.go", "error.cs", "ABssgqaUgoKUAAoOgqaUggAKDoKmggAKDoKmggALEIKCgoKUgoKmuIIADBKCgoKCgpSCgqYADBKCgoKCgoKCgoKCgoK4gtjCgoKCgoKUgoKCgqaCgoKClIKClJSCpoKCgoKCgpSmpoKCAAkQwoKUgoKCgoKUgoKUgsiCqqKClIKU", "", "", "108=formatLineInfo/1/1/1;138=formatLineInfo/1/1/1;171=formatLineInfo/1/1/1;264=IndexByte/2/2/1")]
 [assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/flags.go", "flags.cs", "AAkUgoKCgoKCgoKAgoKCtoCCtoKCgoKCqsiCtIKCgoKUgoKmgtiCgoKCgpSCgqaCgsaCgpSUlIKUtIKUtIKClIKClILGgoKCppSClMaClIKUgoKC1oKCgoKUgoKUlIKUlIKmpoKCgoKCgoKClIKCgIKCgpSkgoCCgpSUgqSAgoKkgoKU")]
-[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/inputs.go", "inputs.cs", "ABYsgoKCpoKm4oKUgIKkgoKCgpSCgoKCpoKClJSCABUkgoKCgrCAkqaigpSCgoKClIKCgoKCgpKmgpSCgoKUpoKCpoKmgoKCgu6CpoKClIKmgoKmggALGIamgoKUgoKCgoKClJSCgoKUgoKUlIKUlICCpICCpLiCgoKUgpSmgoKUAAgSgqaCgpSCgoKClIKmpoKCpoIACRSCgoKmgoKUgoKCgpSClKaCgqaCAAcQgqaCgpSCgoKCgoKClIKUuIKCgoKUpoIACBKCpoKClIKCgpSmgoKmggAHEIKmooKUgoKCgoKCgpSClLiCgoKClKaC", "81-81:1", "", "52=LimitReader/1/1/1")]
-[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/marshaler.go", "marshaler.cs", "ABMogoKClIKUpoLugoKClJSClA==")]
+[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/inputs.go", "inputs.cs", "ABcsgoKCpoLG4oKUgIKkgoKCgpSCgoKCpoKClJSCABckgoKCgrCAksaigpSCgoKClIKCgoKCgpKmgpSCgoKUpoKCpoLGgoKCgu6CxoKClIKmgoKmggANGIbGgoKUgoKCgoKClJSCgoKUgoKUlIKUlICCpICCpLiCgoKUgpSmgoKUAAoSgsaCgpSCgoKClIKmpoKCpoIACxSCgoLGgoKUgoKCgpSClKaCgqaCAAkQgsaCgpSCgoKCgoKClIKUuIKCgoKUpoIAChKCxoKClIKCgpSmgoKmggAJEILGooKUgoKCgoKCgpSClLiCgoKClKaC", "81-81:1", "", "55=LimitReader/1/1/1")]
+[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/marshaler.go", "marshaler.cs", "ABYogoKClIKUxoIACA6CgoKUlIKU")]
 [assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/run.go", "run.cs", "7II=", "", "", "8=run/1/1/4")]
-[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/stream.go", "stream.cs", "AA4cggANIIKkgqSkgpS0xoKCgoKUlIKUlLS0goKUxoKCgpSCpIKClIK2pIKkpIKkgqSC7IKCgg==")]
+[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/stream.go", "stream.cs", "AA8cggAPIIKkgqSkgpS0xoKCgoKUlIKUlLS0goKUxoKCgpSCpIKClIK2pIKkpIKkgqSC7IKCgg==")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.itchyny.gojq;
@@ -177,3 +174,34 @@ public static partial class cli_package
     [GoInit] internal static void initᴛᴛimportꓸunicodeꓸutf8() => builtin.initPackage(typeof(unicode.utf8_package));
     // </ImportInitializers>
 }
+
+// A Go method is an extension method on its receiver type. The methods of one type are
+// in a class of their own beside the package class, so that a method and a package-level
+// type, constant or variable can share a name as they do in Go. Each class is declared
+// below with the type it holds the methods of; its blocks are in the converted sources,
+// in Go's declaration order.
+
+// <MethodHolders>
+[GoMethodHost(typeof(cli_package.cli)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛcli;
+[GoMethodHost(typeof(cli_package.compileError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛcompileError;
+[GoMethodHost(typeof(cli_package.emptyError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛemptyError;
+[GoMethodHost(typeof(cli_package.encoder)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛencoder;
+[GoMethodHost(typeof(cli_package.exitCodeError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛexitCodeError;
+[GoMethodHost(typeof(cli_package.filesInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛfilesInputIter;
+[GoMethodHost(typeof(cli_package.flagParseError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛflagParseError;
+[GoMethodHost(typeof(cli_package.inputReader)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛinputReader;
+[GoMethodHost(typeof(cli_package.jsonInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛjsonInputIter;
+[GoMethodHost(typeof(cli_package.jsonParseError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛjsonParseError;
+[GoMethodHost(typeof(cli_package.jsonStream)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛjsonStream;
+[GoMethodHost(typeof(cli_package.nullInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛnullInputIter;
+[GoMethodHost(typeof(cli_package.queryParseError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛqueryParseError;
+[GoMethodHost(typeof(cli_package.rawInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛrawInputIter;
+[GoMethodHost(typeof(cli_package.rawMarshaler)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛrawMarshaler;
+[GoMethodHost(typeof(cli_package.readAllIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛreadAllIter;
+[GoMethodHost(typeof(cli_package.slurpInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛslurpInputIter;
+[GoMethodHost(typeof(cli_package.slurpRawInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛslurpRawInputIter;
+[GoMethodHost(typeof(cli_package.stringScanner)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛstringScanner;
+[GoMethodHost(typeof(cli_package.yamlInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛyamlInputIter;
+[GoMethodHost(typeof(cli_package.yamlMarshaler)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛyamlMarshaler;
+[GoMethodHost(typeof(cli_package.yamlParseError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛyamlParseError;
+// </MethodHolders>

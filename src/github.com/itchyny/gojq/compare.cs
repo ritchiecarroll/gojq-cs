@@ -25,7 +25,7 @@ public static nint Compare(any l, any r) {
             }}
 
         },
-        ((Func<ж<bigꓸInt>, ж<bigꓸInt>, nint>)(big.Cmp)),
+        ((Func<ж<big.Int>, ж<big.Int>, nint>)(global::go.math.bigᴛInt.Cmp)),
         cmp.Compare<@string>,
         nint (slice<any> lΔ2, slice<any> rΔ2) => {
             foreach (var i in range(min(len(lΔ2), len(rΔ2)))) {
@@ -68,7 +68,7 @@ internal static nint typeIndex(any v) {
     }
     case nint _:
     case float64 _:
-    case ж<bigꓸInt> _:
+    case ж<big.Int> _:
     case json.Number _: {
         var vΔ1 = v;
         return 3;

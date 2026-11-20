@@ -1,5 +1,7 @@
 namespace go.github.com.itchyny;
 
+using static gojq_package;
+
 partial class gojq_package {
 
 partial struct scopeStack {
@@ -17,13 +19,15 @@ internal static ж<scopeStack> newScopeStack() {
     return Ꮡ(new scopeStack(index: -1, limit: -1));
 }
 
+} partial class gojqᴛscopeStack {
+
 internal static void push(this ref scopeStack s, scope v) {
     var b = new scopeBlock(v, s.index);
     s.index = max(s.index, s.limit) + 1;
     if (s.index < len(s.data)) {
         s.data[s.index] = b;
     } else {
-        s.data = builtin.append(s.data, b);
+        s.data = append(s.data, b);
     }
 }
 
@@ -52,4 +56,4 @@ internal static void restore(this ref scopeStack s, nint index, nint limit) {
     (s.index, s.limit) = (index, limit);
 }
 
-} // end gojq_package
+} // end gojqᴛscopeStack

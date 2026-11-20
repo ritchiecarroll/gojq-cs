@@ -13,6 +13,7 @@ using utf8 = unicode.utf8_package;
 using encoding;
 using go.math;
 using unicode;
+using static cli_package;
 
 partial class cli_package {
 
@@ -28,6 +29,8 @@ partial struct encoder {
 internal static ж<encoder> newEncoder(bool tab, nint indent) {
     return Ꮡ(new encoder(w: @new<bytes.Buffer>(), tab: tab, indent: indent));
 }
+
+} partial class cliᴛencoder {
 
 internal static error flush(this ref encoder e) {
     var (_, err) = e.@out.Write(e.w.Bytes());
@@ -62,7 +65,7 @@ internal static error encode(this ref encoder e, any v) {
         e.encodeFloat64(vΔ1);
         break;
     }
-    case ж<bigꓸInt> vΔ1: {
+    case ж<big.Int> vΔ1: {
         e.write(vΔ1.Append(e.buf[..0], 10), numberColor);
         break;
     }
@@ -220,10 +223,14 @@ internal static error encodeArray(this ref encoder e, slice<any> vs) {
     return default;
 }
 
+} partial class cli_package {
+
 internal partial struct encodeObject_keyVal /*dyn*/ {
     internal @string key;
     internal any val;
 }
+
+} partial class cliᴛencoder {
 
 internal static error encodeObject(this ref encoder e, map<@string, any> vs) {
     e.writeByte((byte)'{', objectColor);
@@ -305,4 +312,4 @@ internal static void write(this ref encoder e, slice<byte> bs, slice<byte> color
     }
 }
 
-} // end cli_package
+} // end cliᴛencoder

@@ -18,7 +18,7 @@ public static @string TypeOf(any v) {
     }
     case nint _:
     case float64 _:
-    case ж<bigꓸInt> _:
+    case ж<big.Int> _:
     case json.Number _: {
         return "number";
     }

@@ -4,6 +4,7 @@ using json = encoding.json_package;
 using utf8 = go.unicode.utf8_package;
 using encoding;
 using go.unicode;
+using static gojq_package;
 
 partial class gojq_package {
 
@@ -46,6 +47,8 @@ internal static UntypedInt eof => -1;
     ["reduce"] = tokReduce,
     ["foreach"] = tokForeach
 }; }
+
+} partial class gojqᴛlexer {
 
 internal static nint /*tokenType*/ Lex(this ж<lexer> Ꮡl, ж<yySymType> Ꮡlval) {
     nint tokenType = default;
@@ -384,10 +387,14 @@ internal static bool validVarName(this ref lexer l) {
     return isIdent(l.peek(), false) && l.scanIdent() == len(l.source);
 }
 
+} partial class gojq_package {
+
 internal static UntypedInt numberStateLead => iota;
 internal static UntypedInt numberStateFloat => 1;
 internal static UntypedInt numberStateExpLead => 2;
 internal static UntypedInt numberStateExp => 3;
+
+} partial class gojqᴛlexer {
 
 internal static nint scanNumber(this ref lexer l, nint state) {
     for (;;) {
@@ -583,6 +590,8 @@ internal static (nint, @string) scanString(this ref lexer l, nint start) {
     return (tokUnterminatedString, "");
 }
 
+} partial class gojq_package {
+
 internal static slice<byte> quoteAndEscape(@string src, bool quote, nint controls) {
     nint size = len(src) + controls * 5;
     if (quote) {
@@ -616,6 +625,8 @@ partial struct ParseError {
     internal nint tokenType;
 }
 
+} partial class gojqᴛParseError {
+
 public static @string Error(this ref ParseError err) {
     switch (err.tokenType) {
     case var ᴛ when ᴛ == eof: {
@@ -636,6 +647,8 @@ public static @string Error(this ref ParseError err) {
 
 }
 
+} partial class gojqᴛlexer {
+
 internal static void Error(this ref lexer l, @string _) {
     ref var offset = ref heap<nint>(out var Ꮡoffset);
     offset = l.offset;
@@ -646,6 +659,8 @@ internal static void Error(this ref lexer l, @string _) {
     }
     l.err = new ParseErrorжerror(Ꮡ(new ParseError(offset, token, l.tokenType)));
 }
+
+} partial class gojq_package {
 
 internal static bool isWhite(byte ch) {
     switch (ch) {

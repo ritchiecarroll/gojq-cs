@@ -1,5 +1,7 @@
 namespace go.github.com.itchyny;
 
+using static gojq_package;
+
 partial class gojq_package {
 
 partial struct code {
@@ -39,6 +41,8 @@ internal static opcode opexpbegin => 26;
 internal static opcode opexpend => 27;
 internal static opcode oppathbegin => 28;
 internal static opcode oppathend => 29;
+
+} partial class gojqᴛopcode {
 
 internal static @string String(this opcode op) {
     switch (op) {
@@ -139,4 +143,4 @@ internal static @string String(this opcode op) {
 
 }
 
-} // end gojq_package
+} // end gojqᴛopcode
