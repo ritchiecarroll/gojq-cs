@@ -12,7 +12,6 @@ using encoding;
 using fs = go.io.fs_package;
 using go.io;
 using path;
-using static gojq_package;
 
 partial class gojq_package {
 
@@ -32,9 +31,7 @@ partial struct moduleLoader {
     internal slice<@string> paths;
 }
 
-} partial class gojqᴛmoduleLoader {
-
-internal static (slice<ж<Query>>, error) LoadInitModules(this ref moduleLoader l) {
+internal static (slice<ж<Query>>, error) LoadInitModules⁔(/*this*/ ref moduleLoader l) {
     var qsᴷ = new stackAppend<ж<Query>>(moves: true);
 
     slice<ж<Query>> qs = default;
@@ -59,17 +56,18 @@ internal static (slice<ж<Query>>, error) LoadInitModules(this ref moduleLoader 
         if (err != nil) {
             return (default, err);
         }
-        (var q, err) = parseModule((@string)cnt, filepath.Dir(path));
+        var evalᴛ1 = filepath.Dir(path);
+        (var q, err) = parseModule((@string)cnt, evalᴛ1);
         if (err != nil) {
             return (default, new queryParseErrorжerror(Ꮡ(new queryParseError(path, (@string)cnt, err))));
         }
         qs = append(qsᴷ, qs, q);
     }
-    qs = move2heap(qsᴷ, qs);
+    qs = builtin.move2heap(qsᴷ, qs);
     return (qs, default);
 }
 
-internal static (ж<Query>, error) LoadModuleWithMeta(this ref moduleLoader l, @string name, map<@string, any> meta) {
+internal static (ж<Query>, error) LoadModuleWithMeta⁔(/*this*/ ref moduleLoader l, @string name, map<@string, any> meta) {
     ref var path = ref heap<@string>(out var Ꮡpath);
     (path, var err) = l.lookupModule(name, ".jq", meta);
     if (err != nil) {
@@ -79,56 +77,52 @@ internal static (ж<Query>, error) LoadModuleWithMeta(this ref moduleLoader l, @
     if (err != nil) {
         return (default, err);
     }
-    (var q, err) = parseModule((@string)cnt, filepath.Dir(path));
+    var evalᴛ1 = filepath.Dir(path);
+    (var q, err) = parseModule((@string)cnt, evalᴛ1);
     if (err != nil) {
         return (default, new queryParseErrorжerror(Ꮡ(new queryParseError(path, (@string)cnt, err))));
     }
     return (q, default);
 }
 
-internal static (any, error) LoadJSONWithMeta(this ж<moduleLoader> Ꮡl, @string name, map<@string, any> meta) {
-    GoFrame ᒐ = default;
-    try {
-        ref var l = ref Ꮡl.DerefOrNull();
+internal static (any, error) LoadJSONWithMeta⁔(/*this*/ ж<moduleLoader> Ꮡl, @string name, map<@string, any> meta) { GoFrame ᒐ = default; try {
+    ref var l = ref Ꮡl.DerefOrNull();
 
-        ref var path = ref heap<@string>(out var Ꮡpath);
-        (path, var err) = l.lookupModule(name, ".json", meta);
-        if (err != nil) {
-            return (default, err);
-        }
-        (var f, err) = os.Open(path);
-        if (err != nil) {
-            return (default, err);
-        }
-        var fʗ1 = f;
-        defer(() => fʗ1.Close(), ref ᒐ);
-        var vals = slice<any>([]);
-        var dec = json.NewDecoder(new os_FileжReader(f));
-        dec.UseNumber();
-        for (;;) {
-            ref var val = ref heap<any>(out var Ꮡval);
-            var errΔ1 = dec.Decode(Ꮡval); if (errΔ1 != nil) {
-                if (AreEqual(errΔ1, io.EOF)) {
-                    break;
-                }
-                var (_, errΔ2) = f.Seek(0, io.SeekStart); if (errΔ2 != nil) {
-                    return (default, errΔ2);
-                }
-                var (cnt, er) = io.ReadAll(new os_FileжReader(f));
-                if (er != nil) {
-                    return (default, er);
-                }
-                return (default, new jsonParseErrorжerror(Ꮡ(new jsonParseError(path, (@string)cnt, errΔ1))));
-            }
-            vals = append(vals, val);
-        }
-        return (vals, default);
+    ref var path = ref heap<@string>(out var Ꮡpath);
+    (path, var err) = l.lookupModule(name, ".json", meta);
+    if (err != nil) {
+        return (default, err);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    (var f, err) = os.Open(path);
+    if (err != nil) {
+        return (default, err);
+    }
+    var fʗ1 = f;
+    defer(() => fʗ1.Close(), ref ᒐ);
+    var vals = slice<any>([]);
+    var dec = json.NewDecoder(new os_FileжReader(f));
+    dec.UseNumber();
+    for (;;) {
+        ref var val = ref heap<any>(out var Ꮡval);
+        var errΔ1 = dec.Decode(Ꮡval); if (errΔ1 != nil) {
+            if (AreEqual(errΔ1, io.EOF)) {
+                break;
+            }
+            var (_, errΔ2) = f.Seek(0, io.SeekStart); if (errΔ2 != nil) {
+                return (default, errΔ2);
+            }
+            var (cnt, er) = io.ReadAll(new os_FileжReader(f));
+            if (er != nil) {
+                return (default, er);
+            }
+            return (default, new jsonParseErrorжerror(Ꮡ(new jsonParseError(path, (@string)cnt, errΔ1))));
+        }
+        vals = append(vals, val);
+    }
+    return (vals, default);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static (@string, error) lookupModule(this ref moduleLoader l, @string name, @string extension, map<@string, any> meta) {
+internal static (@string, error) lookupModule⁔(/*this*/ ref moduleLoader l, @string name, @string extension, map<@string, any> meta) {
     var paths = l.paths;
     {
         var (path, ok) = meta["search"]._<@string>(ᐧ); if (ok) {
@@ -153,8 +147,6 @@ internal static (@string, error) lookupModule(this ref moduleLoader l, @string n
     }
     return ("", fmt.Errorf("module not found: %q"u8, name));
 }
-
-} partial class gojq_package {
 
 internal static (ж<Query>, error) parseModule(@string cnt, @string dir) {
     var (q, err) = Parse(cnt);

@@ -4,7 +4,6 @@ using json = encoding.json_package;
 using utf8 = go.unicode.utf8_package;
 using encoding;
 using go.unicode;
-using static gojq_package;
 
 partial class gojq_package {
 
@@ -48,49 +47,72 @@ internal static UntypedInt eof => -1;
     ["foreach"] = tokForeach
 }; }
 
-} partial class gojqᴛlexer {
+internal static nint /*tokenType*/ Lex⁔(/*this*/ ж<lexer> Ꮡl, ж<yySymType> Ꮡlval) { nint tokenType = default; GoFrame ᒐ = default; try {
+    ref var l = ref Ꮡl.DerefOrNull();
+    ref var lval = ref Ꮡlval.DerefOrNull();
 
-internal static nint /*tokenType*/ Lex(this ж<lexer> Ꮡl, ж<yySymType> Ꮡlval) {
-    nint tokenType = default;
-    GoFrame ᒐ = default;
-    try {
-        ref var l = ref Ꮡl.DerefOrNull();
-        ref var lval = ref Ꮡlval.DerefOrNull();
-
-        defer(() => {
-            Ꮡl.Value.tokenType = tokenType;
-        }, ref ᒐ);
-        if (len(l.source) == l.offset) {
-            l.token = "";
-            tokenType = eof; goto ᒐdone;
+    defer([GoFunc("(*lexer).Lex.func1")] () => {
+        Ꮡl.Value.tokenType = tokenType;
+    }, ref ᒐ);
+    if (len(l.source) == l.offset) {
+        l.token = "";
+        tokenType = eof; goto ᒐdone;
+    }
+    if (l.inString) {
+        var (tok, str) = l.scanString(l.offset);
+        lval.token = str;
+        tokenType = tok; goto ᒐdone;
+    }
+    var (ch, iseof) = l.next();
+    if (iseof) {
+        l.token = "";
+        tokenType = eof; goto ᒐdone;
+    }
+    switch (ᐧ) {
+    case {} when isIdent(ch, false): {
+        nint i = l.offset - 1;
+        var (j, isModule) = l.scanIdentOrModule();
+        l.token = l.source.slice(i, j);
+        lval.token = l.token;
+        if (isModule) {
+            tokenType = tokModuleIdent; goto ᒐdone;
         }
-        if (l.inString) {
-            var (tok, str) = l.scanString(l.offset);
-            lval.token = str;
+        var (tok, ok) = keywords[l.token, ꟷ]; if (ok) {
             tokenType = tok; goto ᒐdone;
         }
-        var (ch, iseof) = l.next();
-        if (iseof) {
-            l.token = "";
-            tokenType = eof; goto ᒐdone;
+        tokenType = tokIdent; goto ᒐdone;
+    }
+    case {} when isNumber(ch): {
+        nint i = l.offset - 1;
+        nint j = l.scanNumber(numberStateLead);
+        if (j < 0) {
+            l.token = l.source.slice(i, -j);
+            tokenType = tokInvalid; goto ᒐdone;
         }
+        l.token = l.source.slice(i, j);
+        lval.token = l.token;
+        tokenType = tokNumber; goto ᒐdone;
+    }}
+
+    switch (ch) {
+    case (byte)'.': {
+        var chΔ2 = l.peek();
         switch (ᐧ) {
-        case {} when isIdent(ch, false): {
-            nint i = l.offset - 1;
-            var (j, isModule) = l.scanIdentOrModule();
-            l.token = l.source.slice(i, j);
-            lval.token = l.token;
-            if (isModule) {
-                tokenType = tokModuleIdent; goto ᒐdone;
-            }
-            var (tok, ok) = keywords[l.token, ꟷ]; if (ok) {
-                tokenType = tok; goto ᒐdone;
-            }
-            tokenType = tokIdent; goto ᒐdone;
+        case {} when chΔ2 is (byte)'.': {
+            l.offset++;
+            l.token = "..";
+            tokenType = tokRecurse; goto ᒐdone;
         }
-        case {} when isNumber(ch): {
+        case {} when isIdent(chΔ2, false): {
+            var evalᴛ1 = l.offset - 1;
+            var evalᴛ2 = l.scanIdent();
+            l.token = l.source.slice(evalᴛ1, evalᴛ2);
+            lval.token = l.token[1..];
+            tokenType = tokIndex; goto ᒐdone;
+        }
+        case {} when isNumber(chΔ2): {
             nint i = l.offset - 1;
-            nint j = l.scanNumber(numberStateLead);
+            nint j = l.scanNumber(numberStateFloat);
             if (j < 0) {
                 l.token = l.source.slice(i, -j);
                 tokenType = tokInvalid; goto ᒐdone;
@@ -98,204 +120,176 @@ internal static nint /*tokenType*/ Lex(this ж<lexer> Ꮡl, ж<yySymType> Ꮡlva
             l.token = l.source.slice(i, j);
             lval.token = l.token;
             tokenType = tokNumber; goto ᒐdone;
-        }}
-
-        switch (ch) {
-        case (byte)'.': {
-            var chΔ2 = l.peek();
-            switch (ᐧ) {
-            case {} when chΔ2 is (byte)'.': {
-                l.offset++;
-                l.token = "..";
-                tokenType = tokRecurse; goto ᒐdone;
-            }
-            case {} when isIdent(chΔ2, false): {
-                l.token = l.source.slice(l.offset - 1, l.scanIdent());
-                lval.token = l.token[1..];
-                tokenType = tokIndex; goto ᒐdone;
-            }
-            case {} when isNumber(chΔ2): {
-                nint i = l.offset - 1;
-                nint j = l.scanNumber(numberStateFloat);
-                if (j < 0) {
-                    l.token = l.source.slice(i, -j);
-                    tokenType = tokInvalid; goto ᒐdone;
-                }
-                l.token = l.source.slice(i, j);
-                lval.token = l.token;
-                tokenType = tokNumber; goto ᒐdone;
-            }
-            default: {
-                tokenType = '.'; goto ᒐdone;
-            }}
-
-            break;
-        }
-        case (byte)'$': {
-            if (isIdent(l.peek(), false)) {
-                nint i = l.offset - 1;
-                var (j, isModule) = l.scanIdentOrModule();
-                l.token = l.source.slice(i, j);
-                lval.token = l.token;
-                if (isModule) {
-                    tokenType = tokModuleVariable; goto ᒐdone;
-                }
-                tokenType = tokVariable; goto ᒐdone;
-            }
-            break;
-        }
-        case (byte)'|': {
-            if (l.peek() == '=') {
-                l.offset++;
-                l.token = "|=";
-                lval.@operator = OpModify;
-                tokenType = tokUpdateOp; goto ᒐdone;
-            }
-            break;
-        }
-        case (byte)'?': {
-            if (l.peek() == '/') {
-                l.offset++;
-                if (l.peek() == '/') {
-                    l.offset++;
-                    l.token = "?//";
-                    tokenType = tokDestAltOp; goto ᒐdone;
-                }
-                l.offset--;
-            }
-            break;
-        }
-        case (byte)'+': {
-            if (l.peek() == '=') {
-                l.offset++;
-                l.token = "+=";
-                lval.@operator = OpUpdateAdd;
-                tokenType = tokUpdateOp; goto ᒐdone;
-            }
-            break;
-        }
-        case (byte)'-': {
-            if (l.peek() == '=') {
-                l.offset++;
-                l.token = "-=";
-                lval.@operator = OpUpdateSub;
-                tokenType = tokUpdateOp; goto ᒐdone;
-            }
-            break;
-        }
-        case (byte)'*': {
-            if (l.peek() == '=') {
-                l.offset++;
-                l.token = "*=";
-                lval.@operator = OpUpdateMul;
-                tokenType = tokUpdateOp; goto ᒐdone;
-            }
-            break;
-        }
-        case (byte)'/': {
-            switch (l.peek()) {
-            case (byte)'=': {
-                l.offset++;
-                l.token = "/=";
-                lval.@operator = OpUpdateDiv;
-                tokenType = tokUpdateOp; goto ᒐdone;
-            }
-            case (byte)'/': {
-                l.offset++;
-                if (l.peek() == '=') {
-                    l.offset++;
-                    l.token = "//=";
-                    lval.@operator = OpUpdateAlt;
-                    tokenType = tokUpdateOp; goto ᒐdone;
-                }
-                l.token = "//";
-                lval.@operator = OpAlt;
-                tokenType = tokAltOp; goto ᒐdone;
-            }}
-
-            break;
-        }
-        case (byte)'%': {
-            if (l.peek() == '=') {
-                l.offset++;
-                l.token = "%=";
-                lval.@operator = OpUpdateMod;
-                tokenType = tokUpdateOp; goto ᒐdone;
-            }
-            break;
-        }
-        case (byte)'=': {
-            if (l.peek() == '=') {
-                l.offset++;
-                l.token = "==";
-                lval.@operator = OpEq;
-                tokenType = tokCompareOp; goto ᒐdone;
-            }
-            l.token = "=";
-            lval.@operator = OpAssign;
-            tokenType = tokUpdateOp; goto ᒐdone;
-        }
-        case (byte)'!': {
-            if (l.peek() == '=') {
-                l.offset++;
-                l.token = "!=";
-                lval.@operator = OpNe;
-                tokenType = tokCompareOp; goto ᒐdone;
-            }
-            break;
-        }
-        case (byte)'>': {
-            if (l.peek() == '=') {
-                l.offset++;
-                l.token = ">=";
-                lval.@operator = OpGe;
-                tokenType = tokCompareOp; goto ᒐdone;
-            }
-            l.token = ">";
-            lval.@operator = OpGt;
-            tokenType = tokCompareOp; goto ᒐdone;
-        }
-        case (byte)'<': {
-            if (l.peek() == '=') {
-                l.offset++;
-                l.token = "<=";
-                lval.@operator = OpLe;
-                tokenType = tokCompareOp; goto ᒐdone;
-            }
-            l.token = "<";
-            lval.@operator = OpLt;
-            tokenType = tokCompareOp; goto ᒐdone;
-        }
-        case (byte)'@': {
-            if (isIdent(l.peek(), true)) {
-                l.token = l.source.slice(l.offset - 1, l.scanIdent());
-                lval.token = l.token;
-                tokenType = tokFormat; goto ᒐdone;
-            }
-            break;
-        }
-        case (byte)'"': {
-            var (tok, str) = l.scanString(l.offset - 1);
-            lval.token = str;
-            tokenType = tok; goto ᒐdone;
         }
         default: {
-            if (ch >= utf8.RuneSelf) {
-                var (r, size) = utf8.DecodeRuneInString(l.source.slice(l.offset - 1));
-                l.offset += size - 1;
-                l.token = (@string)r;
-            }
-            break;
+            tokenType = '.'; goto ᒐdone;
         }}
 
-        tokenType = (nint)ch;
+        break;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return tokenType;
-}
+    case (byte)'$': {
+        if (isIdent(l.peek(), false)) {
+            nint i = l.offset - 1;
+            var (j, isModule) = l.scanIdentOrModule();
+            l.token = l.source.slice(i, j);
+            lval.token = l.token;
+            if (isModule) {
+                tokenType = tokModuleVariable; goto ᒐdone;
+            }
+            tokenType = tokVariable; goto ᒐdone;
+        }
+        break;
+    }
+    case (byte)'|': {
+        if (l.peek() == '=') {
+            l.offset++;
+            l.token = "|=";
+            lval.@operator = OpModify;
+            tokenType = tokUpdateOp; goto ᒐdone;
+        }
+        break;
+    }
+    case (byte)'?': {
+        if (l.peek() == '/') {
+            l.offset++;
+            if (l.peek() == '/') {
+                l.offset++;
+                l.token = "?//";
+                tokenType = tokDestAltOp; goto ᒐdone;
+            }
+            l.offset--;
+        }
+        break;
+    }
+    case (byte)'+': {
+        if (l.peek() == '=') {
+            l.offset++;
+            l.token = "+=";
+            lval.@operator = OpUpdateAdd;
+            tokenType = tokUpdateOp; goto ᒐdone;
+        }
+        break;
+    }
+    case (byte)'-': {
+        if (l.peek() == '=') {
+            l.offset++;
+            l.token = "-=";
+            lval.@operator = OpUpdateSub;
+            tokenType = tokUpdateOp; goto ᒐdone;
+        }
+        break;
+    }
+    case (byte)'*': {
+        if (l.peek() == '=') {
+            l.offset++;
+            l.token = "*=";
+            lval.@operator = OpUpdateMul;
+            tokenType = tokUpdateOp; goto ᒐdone;
+        }
+        break;
+    }
+    case (byte)'/': {
+        switch (l.peek()) {
+        case (byte)'=': {
+            l.offset++;
+            l.token = "/=";
+            lval.@operator = OpUpdateDiv;
+            tokenType = tokUpdateOp; goto ᒐdone;
+        }
+        case (byte)'/': {
+            l.offset++;
+            if (l.peek() == '=') {
+                l.offset++;
+                l.token = "//=";
+                lval.@operator = OpUpdateAlt;
+                tokenType = tokUpdateOp; goto ᒐdone;
+            }
+            l.token = "//";
+            lval.@operator = OpAlt;
+            tokenType = tokAltOp; goto ᒐdone;
+        }}
 
-internal static (byte, bool) next(this ref lexer l) {
+        break;
+    }
+    case (byte)'%': {
+        if (l.peek() == '=') {
+            l.offset++;
+            l.token = "%=";
+            lval.@operator = OpUpdateMod;
+            tokenType = tokUpdateOp; goto ᒐdone;
+        }
+        break;
+    }
+    case (byte)'=': {
+        if (l.peek() == '=') {
+            l.offset++;
+            l.token = "==";
+            lval.@operator = OpEq;
+            tokenType = tokCompareOp; goto ᒐdone;
+        }
+        l.token = "=";
+        lval.@operator = OpAssign;
+        tokenType = tokUpdateOp; goto ᒐdone;
+    }
+    case (byte)'!': {
+        if (l.peek() == '=') {
+            l.offset++;
+            l.token = "!=";
+            lval.@operator = OpNe;
+            tokenType = tokCompareOp; goto ᒐdone;
+        }
+        break;
+    }
+    case (byte)'>': {
+        if (l.peek() == '=') {
+            l.offset++;
+            l.token = ">=";
+            lval.@operator = OpGe;
+            tokenType = tokCompareOp; goto ᒐdone;
+        }
+        l.token = ">";
+        lval.@operator = OpGt;
+        tokenType = tokCompareOp; goto ᒐdone;
+    }
+    case (byte)'<': {
+        if (l.peek() == '=') {
+            l.offset++;
+            l.token = "<=";
+            lval.@operator = OpLe;
+            tokenType = tokCompareOp; goto ᒐdone;
+        }
+        l.token = "<";
+        lval.@operator = OpLt;
+        tokenType = tokCompareOp; goto ᒐdone;
+    }
+    case (byte)'@': {
+        if (isIdent(l.peek(), true)) {
+            var evalᴛ3 = l.offset - 1;
+            var evalᴛ4 = l.scanIdent();
+            l.token = l.source.slice(evalᴛ3, evalᴛ4);
+            lval.token = l.token;
+            tokenType = tokFormat; goto ᒐdone;
+        }
+        break;
+    }
+    case (byte)'"': {
+        var (tok, str) = l.scanString(l.offset - 1);
+        lval.token = str;
+        tokenType = tok; goto ᒐdone;
+    }
+    default: {
+        if (ch >= utf8.RuneSelf) {
+            var (r, size) = utf8.DecodeRuneInString(l.source.slice(l.offset - 1));
+            l.offset += size - 1;
+            l.token = (@string)r;
+        }
+        break;
+    }}
+
+    tokenType = (nint)ch;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return tokenType; }
+
+internal static (byte, bool) next⁔(/*this*/ ref lexer l) {
     for (;;) {
         var ch = l.source[l.offset];
         l.offset++;
@@ -311,7 +305,7 @@ internal static (byte, bool) next(this ref lexer l) {
     }
 }
 
-internal static bool skipComment(this ref lexer l) {
+internal static bool skipComment⁔(/*this*/ ref lexer l) {
     for (;;) {
         switch (l.peek()) {
         case 0: {
@@ -344,21 +338,21 @@ internal static bool skipComment(this ref lexer l) {
     }
 }
 
-internal static byte peek(this ref lexer l) {
+internal static byte peek⁔(/*this*/ ref lexer l) {
     if (len(l.source) == l.offset) {
         return 0;
     }
     return l.source[l.offset];
 }
 
-internal static nint scanIdent(this ref lexer l) {
+internal static nint scanIdent⁔(/*this*/ ref lexer l) {
     while (isIdent(l.peek(), true)) {
         l.offset++;
     }
     return l.offset;
 }
 
-internal static (nint, bool) scanIdentOrModule(this ref lexer l) {
+internal static (nint, bool) scanIdentOrModule⁔(/*this*/ ref lexer l) {
     nint index = l.scanIdent();
     bool isModule = default;
     if (l.peek() == ':') {
@@ -379,7 +373,7 @@ internal static (nint, bool) scanIdentOrModule(this ref lexer l) {
     return (index, isModule);
 }
 
-internal static bool validVarName(this ref lexer l) {
+internal static bool validVarName⁔(/*this*/ ref lexer l) {
     if (l.peek() != '$') {
         return false;
     }
@@ -387,16 +381,12 @@ internal static bool validVarName(this ref lexer l) {
     return isIdent(l.peek(), false) && l.scanIdent() == len(l.source);
 }
 
-} partial class gojq_package {
-
 internal static UntypedInt numberStateLead => iota;
 internal static UntypedInt numberStateFloat => 1;
 internal static UntypedInt numberStateExpLead => 2;
 internal static UntypedInt numberStateExp => 3;
 
-} partial class gojqᴛlexer {
-
-internal static nint scanNumber(this ref lexer l, nint state) {
+internal static nint scanNumber⁔(/*this*/ ref lexer l, nint state) {
     for (;;) {
         switch (state) {
         case var ᴛ when ᴛ == numberStateLead || ᴛ == numberStateFloat: {
@@ -462,7 +452,7 @@ internal static nint scanNumber(this ref lexer l, nint state) {
     }
 }
 
-internal static bool validNumber(this ref lexer l) {
+internal static bool validNumber⁔(/*this*/ ref lexer l) {
     var ch = l.peek();
     switch (ch) {
     case (byte)'+' or (byte)'-': {
@@ -480,10 +470,10 @@ internal static bool validNumber(this ref lexer l) {
     return isNumber(ch) && l.scanNumber(state) == len(l.source);
 }
 
-internal static (nint, @string) scanString(this ref lexer l, nint start) {
+internal static (nint, @string) scanString⁔(/*this*/ ref lexer l, nint start) {
     bool decode = default;
     nint controls = default;
-    (@string, error) unquote(@string srcʗp, bool quote) {
+    [GoFunc("(*lexer).scanString.func1")] (@string, error) unquote(@string srcʗp, bool quote) {
         ref var src = ref heap(srcʗp, out var Ꮡsrc);
         if (!decode) {
             if (quote) {
@@ -590,8 +580,6 @@ internal static (nint, @string) scanString(this ref lexer l, nint start) {
     return (tokUnterminatedString, "");
 }
 
-} partial class gojq_package {
-
 internal static slice<byte> quoteAndEscape(@string src, bool quote, nint controls) {
     nint size = len(src) + controls * 5;
     if (quote) {
@@ -625,9 +613,7 @@ partial struct ParseError {
     internal nint tokenType;
 }
 
-} partial class gojqᴛParseError {
-
-public static @string Error(this ref ParseError err) {
+internal static @string Error⁔(/*this*/ ref ParseError err) {
     switch (err.tokenType) {
     case var ᴛ when ᴛ == eof: {
         return "unexpected EOF";
@@ -647,9 +633,7 @@ public static @string Error(this ref ParseError err) {
 
 }
 
-} partial class gojqᴛlexer {
-
-internal static void Error(this ref lexer l, @string _) {
+internal static void Error⁔(/*this*/ ref lexer l, @string _) {
     ref var offset = ref heap<nint>(out var Ꮡoffset);
     offset = l.offset;
     ref var token = ref heap<@string>(out var Ꮡtoken);
@@ -659,8 +643,6 @@ internal static void Error(this ref lexer l, @string _) {
     }
     l.err = new ParseErrorжerror(Ꮡ(new ParseError(offset, token, l.tokenType)));
 }
-
-} partial class gojq_package {
 
 internal static bool isWhite(byte ch) {
     switch (ch) {

@@ -13,7 +13,6 @@ using utf8 = unicode.utf8_package;
 using encoding;
 using go.math;
 using unicode;
-using static cli_package;
 
 partial class cli_package {
 
@@ -30,20 +29,19 @@ internal static ж<encoder> newEncoder(bool tab, nint indent) {
     return Ꮡ(new encoder(w: @new<bytes.Buffer>(), tab: tab, indent: indent));
 }
 
-} partial class cliᴛencoder {
-
-internal static error flush(this ref encoder e) {
-    var (_, err) = e.@out.Write(e.w.Bytes());
+internal static partial error flush⁔(/*this*/ ref encoder e) {
+    var evalᴛ1 = e.w.Bytes();
+    var (_, err) = e.@out.Write(evalᴛ1);
     e.w.Reset();
     return err;
 }
 
-internal static error marshal(this ref encoder e, any v, io.Writer w) {
+internal static error marshal⁔(/*this*/ ref encoder e, any v, io.Writer w) {
     e.@out = w;
     return cmp.Or(e.encode(v), e.flush());
 }
 
-internal static error encode(this ref encoder e, any v) {
+internal static error encode⁔(/*this*/ ref encoder e, any v) {
     switch (v.type()) {
     case null: {
         e.write(slice<byte>("null"u8), nullColor);
@@ -104,7 +102,7 @@ internal static error encode(this ref encoder e, any v) {
     return default;
 }
 
-internal static void encodeFloat64(this ref encoder e, float64 f) {
+internal static void encodeFloat64⁔(/*this*/ ref encoder e, float64 f) {
     if (math.IsNaN(f)) {
         e.write(slice<byte>("null"u8), nullColor);
         return;
@@ -124,7 +122,7 @@ internal static void encodeFloat64(this ref encoder e, float64 f) {
     e.write(buf, numberColor);
 }
 
-internal static void encodeString(this ref encoder e, @string s, slice<byte> color) {
+internal static void encodeString⁔(/*this*/ ref encoder e, @string s, slice<byte> color) {
     if (color != nil) {
         setColor(e.w, color);
     }
@@ -201,7 +199,7 @@ internal static void encodeString(this ref encoder e, @string s, slice<byte> col
     }
 }
 
-internal static error encodeArray(this ref encoder e, slice<any> vs) {
+internal static error encodeArray⁔(/*this*/ ref encoder e, slice<any> vs) {
     e.writeByte((byte)'[', arrayColor);
     e.depth += e.indent;
     foreach (var (i, v) in range(vs)) {
@@ -223,16 +221,12 @@ internal static error encodeArray(this ref encoder e, slice<any> vs) {
     return default;
 }
 
-} partial class cli_package {
-
 internal partial struct encodeObject_keyVal /*dyn*/ {
     internal @string key;
     internal any val;
 }
 
-} partial class cliᴛencoder {
-
-internal static error encodeObject(this ref encoder e, map<@string, any> vs) {
+internal static error encodeObject⁔(/*this*/ ref encoder e, map<@string, any> vs) {
     e.writeByte((byte)'{', objectColor);
     e.depth += e.indent;
     var kvs = new slice<encodeObject_keyVal>(len(vs));
@@ -242,7 +236,7 @@ internal static error encodeObject(this ref encoder e, map<@string, any> vs) {
         i++;
     }
     var kvsʗ1 = kvs;
-    sort.Slice(kvs, (nint iΔ1, nint j) => kvsʗ1[iΔ1].key < kvsʗ1[j].key);
+    sort.Slice(kvs, [GoFunc("(*encoder).encodeObject.func1")] (nint iΔ1, nint j) => kvsʗ1[iΔ1].key < kvsʗ1[j].key);
     foreach (var (iΔ2, kv) in range(kvs)) {
         if (iΔ2 > 0) {
             e.writeByte((byte)',', objectColor);
@@ -267,7 +261,7 @@ internal static error encodeObject(this ref encoder e, map<@string, any> vs) {
     return default;
 }
 
-internal static void writeIndent(this ref encoder e) {
+internal static void writeIndent⁔(/*this*/ ref encoder e) {
     e.w.WriteByte((byte)'\n');
     nint n = e.depth; if (n > 0) {
         if (e.tab) {
@@ -278,7 +272,7 @@ internal static void writeIndent(this ref encoder e) {
     }
 }
 
-internal static void writeIndentInternal(this ref encoder e, nint n, @string spaces) {
+internal static void writeIndentInternal⁔(/*this*/ ref encoder e, nint n, @string spaces) {
     nint l = len(spaces); if (n <= l) {
         e.w.WriteString(spaces.slice(0, n));
     } else {
@@ -287,12 +281,14 @@ internal static void writeIndentInternal(this ref encoder e, nint n, @string spa
             if (n < l) {
                 l = n;
             }
-            e.w.Write(e.w.Bytes().slice(e.w.Len() - l));
+            var evalᴛ1 = e.w.Bytes();
+            var evalᴛ2 = e.w.Len();
+            e.w.Write(evalᴛ1.slice(evalᴛ2 - l));
         }
     }
 }
 
-internal static void writeByte(this ref encoder e, byte b, slice<byte> color) {
+internal static void writeByte⁔(/*this*/ ref encoder e, byte b, slice<byte> color) {
     if (color == nil) {
         e.w.WriteByte(b);
     } else {
@@ -302,7 +298,7 @@ internal static void writeByte(this ref encoder e, byte b, slice<byte> color) {
     }
 }
 
-internal static void write(this ref encoder e, slice<byte> bs, slice<byte> color) {
+internal static void write⁔(/*this*/ ref encoder e, slice<byte> bs, slice<byte> color) {
     if (color == nil) {
         e.w.Write(bs);
     } else {
@@ -312,4 +308,4 @@ internal static void write(this ref encoder e, slice<byte> bs, slice<byte> color
     }
 }
 
-} // end cliᴛencoder
+} // end cli_package

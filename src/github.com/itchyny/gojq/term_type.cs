@@ -1,7 +1,5 @@
 namespace go.github.com.itchyny;
 
-using static gojq_package;
-
 partial class gojq_package {
 
 partial struct TermType /*num:nint*/;
@@ -27,85 +25,76 @@ public static TermType TermTypeLabel => 18;
 public static TermType TermTypeBreak => 19;
 public static TermType TermTypeQuery => 20;
 
-} partial class gojqᴛTermType {
-
-public static @string /*str*/ GoString(this TermType termType) {
-    @string str = default;
-    GoFrame ᒐ = default;
-    try {
-        defer(() => {
-            str = "gojq."u8 + str;
-        }, ref ᒐ);
-        switch (termType) {
-        case var ᴛ when ᴛ == TermTypeIdentity: {
-            str = "TermTypeIdentity"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeRecurse: {
-            str = "TermTypeRecurse"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeNull: {
-            str = "TermTypeNull"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeTrue: {
-            str = "TermTypeTrue"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeFalse: {
-            str = "TermTypeFalse"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeIndex: {
-            str = "TermTypeIndex"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeFunc: {
-            str = "TermTypeFunc"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeObject: {
-            str = "TermTypeObject"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeArray: {
-            str = "TermTypeArray"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeNumber: {
-            str = "TermTypeNumber"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeUnary: {
-            str = "TermTypeUnary"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeFormat: {
-            str = "TermTypeFormat"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeString: {
-            str = "TermTypeString"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeIf: {
-            str = "TermTypeIf"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeTry: {
-            str = "TermTypeTry"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeReduce: {
-            str = "TermTypeReduce"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeForeach: {
-            str = "TermTypeForeach"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeLabel: {
-            str = "TermTypeLabel"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeBreak: {
-            str = "TermTypeBreak"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == TermTypeQuery: {
-            str = "TermTypeQuery"; goto ᒐdone;
-        }
-        default: {
-            throw panic(termType);
-            break;
-        }}
-
+internal static @string /*str*/ GoString⁔(/*this*/ TermType termType) { @string str = default; GoFrame ᒐ = default; try {
+    defer([GoFunc("TermType.GoString.func1")] () => {
+        str = "gojq."u8 + str;
+    }, ref ᒐ);
+    switch (termType) {
+    case var ᴛ when ᴛ == TermTypeIdentity: {
+        str = "TermTypeIdentity"; goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return str;
-}
+    case var ᴛ when ᴛ == TermTypeRecurse: {
+        str = "TermTypeRecurse"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeNull: {
+        str = "TermTypeNull"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeTrue: {
+        str = "TermTypeTrue"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeFalse: {
+        str = "TermTypeFalse"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeIndex: {
+        str = "TermTypeIndex"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeFunc: {
+        str = "TermTypeFunc"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeObject: {
+        str = "TermTypeObject"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeArray: {
+        str = "TermTypeArray"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeNumber: {
+        str = "TermTypeNumber"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeUnary: {
+        str = "TermTypeUnary"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeFormat: {
+        str = "TermTypeFormat"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeString: {
+        str = "TermTypeString"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeIf: {
+        str = "TermTypeIf"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeTry: {
+        str = "TermTypeTry"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeReduce: {
+        str = "TermTypeReduce"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeForeach: {
+        str = "TermTypeForeach"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeLabel: {
+        str = "TermTypeLabel"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeBreak: {
+        str = "TermTypeBreak"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == TermTypeQuery: {
+        str = "TermTypeQuery"; goto ᒐdone;
+    }
+    default: {
+        throw panic(termType);
+        break;
+    }}
 
-} // end gojqᴛTermType
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return str; }
+
+} // end gojq_package

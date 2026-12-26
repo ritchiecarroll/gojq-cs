@@ -2,7 +2,6 @@ namespace go.github.com.itchyny;
 
 using utf8 = go.unicode.utf8_package;
 using go.unicode;
-using static gojq_package;
 
 partial class gojq_package {
 
@@ -37,31 +36,22 @@ public static @string Preview(any v) {
     return (@string)bs;
 }
 
-internal static slice<byte> /*bs*/ jsonLimitedMarshal(any v, nint n) {
-    slice<byte> bs = default;
-    GoFrame ᒐ = default;
-    try {
-        var w = Ꮡ(new limitedWriter(buf: new slice<byte>(n)));
-        var wʗ1 = w;
-        defer(() => {
-            _ = recover();
-            bs = wʗ1.Bytes();
-        }, ref ᒐ);
-        (Ꮡ(new encoder(w: new limitedWriterжencoder_w(w)))).encode(v);
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    return bs;
-}
+internal static slice<byte> /*bs*/ jsonLimitedMarshal(any v, nint n) { slice<byte> bs = default; GoFrame ᒐ = default; try {
+    var w = Ꮡ(new limitedWriter(buf: new slice<byte>(n)));
+    var wʗ1 = w;
+    defer([GoFunc("jsonLimitedMarshal.func1")] () => {
+        _ = recover();
+        bs = wʗ1.Bytes();
+    }, ref ᒐ);
+    (Ꮡ(new encoder(w: new limitedWriterжencoder_w(w)))).encode(v);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } return bs; }
 
 partial struct limitedWriter {
     internal slice<byte> buf;
     internal nint off;
 }
 
-} partial class gojqᴛlimitedWriter {
-
-internal static (nint, error) Write(this ref limitedWriter w, slice<byte> bs) {
+internal static (nint, error) Write⁔(/*this*/ ref limitedWriter w, slice<byte> bs) {
     nint n = copy(w.buf.slice(w.off), bs);
     w.off += n; if (w.off == len(w.buf)) {
         throw panic(new EmptyStruct());
@@ -69,7 +59,7 @@ internal static (nint, error) Write(this ref limitedWriter w, slice<byte> bs) {
     return (n, default);
 }
 
-internal static error WriteByte(this ref limitedWriter w, byte b) {
+internal static error WriteByte⁔(/*this*/ ref limitedWriter w, byte b) {
     w.buf[w.off] = b;
     w.off++; if (w.off == len(w.buf)) {
         throw panic(new EmptyStruct());
@@ -77,7 +67,7 @@ internal static error WriteByte(this ref limitedWriter w, byte b) {
     return default;
 }
 
-internal static (nint, error) WriteString(this ref limitedWriter w, @string s) {
+internal static (nint, error) WriteString⁔(/*this*/ ref limitedWriter w, @string s) {
     nint n = copy(w.buf.slice(w.off), s);
     w.off += n; if (w.off == len(w.buf)) {
         throw panic(new EmptyStruct());
@@ -85,8 +75,8 @@ internal static (nint, error) WriteString(this ref limitedWriter w, @string s) {
     return (n, default);
 }
 
-internal static slice<byte> Bytes(this ref limitedWriter w) {
+internal static slice<byte> Bytes⁔(/*this*/ ref limitedWriter w) {
     return w.buf.slice(0, w.off);
 }
 
-} // end gojqᴛlimitedWriter
+} // end gojq_package

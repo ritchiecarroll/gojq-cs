@@ -12,7 +12,7 @@ partial class gojq_package {
 public static nint Compare(any l, any r) {
     return binopTypeSwitch<nint>(l, r,
         cmp.Compare<nint>,
-        nint (float64 lΔ1, float64 rΔ1) => {
+        [GoFunc("Compare.func1")] nint (float64 lΔ1, float64 rΔ1) => {
             switch (ᐧ) {
             case {} when lt(lΔ1, rΔ1): {
                 return -1;
@@ -27,7 +27,7 @@ public static nint Compare(any l, any r) {
         },
         ((Func<ж<big.Int>, ж<big.Int>, nint>)(global::go.math.bigᴛInt.Cmp)),
         cmp.Compare<@string>,
-        nint (slice<any> lΔ2, slice<any> rΔ2) => {
+        [GoFunc("Compare.func2")] nint (slice<any> lΔ2, slice<any> rΔ2) => {
             foreach (var i in range(min(len(lΔ2), len(rΔ2)))) {
                 nint cmpΔ1 = Compare(lΔ2[i], rΔ2[i]); if (cmpΔ1 != 0) {
                     return cmpΔ1;
@@ -35,7 +35,7 @@ public static nint Compare(any l, any r) {
             }
             return cmp.Compare(len(lΔ2), len(rΔ2));
         },
-        nint (map<@string, any> lΔ3, map<@string, any> rΔ3) => {
+        [GoFunc("Compare.func3")] nint (map<@string, any> lΔ3, map<@string, any> rΔ3) => {
             var (lk, rk) = (funcKeys(lΔ3), funcKeys(rΔ3));
             nint cmpΔ2 = Compare(lk, rk); if (cmpΔ2 != 0) {
                 return cmpΔ2;
@@ -47,7 +47,7 @@ public static nint Compare(any l, any r) {
             }
             return 0;
         },
-        nint (any lΔ4, any rΔ4) => cmp.Compare(typeIndex(lΔ4), typeIndex(rΔ4)));
+        [GoFunc("Compare.func4")] nint (any lΔ4, any rΔ4) => cmp.Compare(typeIndex(lΔ4), typeIndex(rΔ4)));
 }
 
 internal static bool lt(float64 l, float64 r) {

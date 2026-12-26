@@ -3,7 +3,6 @@ namespace go.github.com.itchyny.gojq;
 using json = encoding.json_package;
 using io = io_package;
 using encoding;
-using static cli_package;
 
 partial class cli_package {
 
@@ -28,9 +27,7 @@ internal static UntypedInt jsonStateObjectValue => 7;
 internal static UntypedInt jsonStateObjectEnd => 8;
 internal static UntypedInt jsonStateObjectEmptyEnd => 9;
 
-} partial class cliᴛjsonStream {
-
-internal static (any, error) next(this ref jsonStream s) {
+internal static (any, error) next⁔(/*this*/ ref jsonStream s) {
     var exprᴛ1 = s.states[len(s.states) - 1];
     var matchᴛ1 = false;
     if (exprᴛ1 == jsonStateArrayEnd || exprᴛ1 == jsonStateObjectEnd) {
@@ -127,10 +124,10 @@ internal static (any, error) next(this ref jsonStream s) {
     }
 }
 
-internal static slice<any> copyPath(this ref jsonStream s) {
+internal static slice<any> copyPath⁔(/*this*/ ref jsonStream s) {
     var path = new slice<any>(len(s.path));
     copy(path, s.path);
     return path;
 }
 
-} // end cliᴛjsonStream
+} // end cli_package

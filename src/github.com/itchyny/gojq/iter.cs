@@ -1,14 +1,12 @@
 namespace go.github.com.itchyny;
 
-using static gojq_package;
-
 partial class gojq_package {
 
 partial interface Iter {
     (any, bool) Next();
 }
 
-public static Iter NewIter<T>(params Span<T> valuesʗp) {
+public static Iter NewIter<T>(params variadic<T> valuesʗp) {
     var values = valuesʗp.slice();
 
     switch (len(values)) {
@@ -16,7 +14,7 @@ public static Iter NewIter<T>(params Span<T> valuesʗp) {
         return new emptyIter();
     }
     case 1: {
-        return new unitIterжIter(Ꮡ(new unitIter(value: (values[0]).OrTypedNilOf())));
+        return new unitIterжIter(Ꮡ(new unitIter(value: (values[0].ΔCopy()).OrTypedNilOf())));
     }
     default: {
         ref var iter = ref heap<sliceIter<T>>((sliceIter<T>)values, out var Ꮡiter);
@@ -28,22 +26,16 @@ public static Iter NewIter<T>(params Span<T> valuesʗp) {
 partial struct emptyIter {
 }
 
-} partial class gojqᴛemptyIter {
-
-internal static (any, bool) Next(this emptyIter _) {
+internal static (any, bool) Next⁔(/*this*/ emptyIter _) {
     return (default, false);
 }
-
-} partial class gojq_package {
 
 partial struct unitIter {
     internal any value;
     internal bool done;
 }
 
-} partial class gojqᴛunitIter {
-
-internal static (any, bool) Next(this ref unitIter iter) {
+internal static (any, bool) Next⁔(/*this*/ ref unitIter iter) {
     if (iter.done) {
         return (default, false);
     }
@@ -51,19 +43,15 @@ internal static (any, bool) Next(this ref unitIter iter) {
     return (iter.value, true);
 }
 
-} partial class gojq_package {
-
 partial struct sliceIter<T> /*[]T*/;
 
-} partial class gojqᴛsliceIter {
-
-internal static (any, bool) Next<T>(this ref sliceIter<T> iter) {
+internal static (any, bool) Next⁔<T>(/*this*/ ref sliceIter<T> iter) {
     if (len(iter) == 0) {
         return (default, false);
     }
-    var value = (iter)[0];
+    var value = (iter)[0].ΔCopy();
     iter = (iter)[1..];
     return ((value).OrTypedNilOf(), true);
 }
 
-} // end gojqᴛsliceIter
+} // end gojq_package

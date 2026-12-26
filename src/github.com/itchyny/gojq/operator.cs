@@ -7,7 +7,6 @@ using big = go.math.big_package;
 using strings = strings_package;
 using encoding;
 using go.math;
-using static gojq_package;
 
 partial class gojq_package {
 
@@ -38,9 +37,7 @@ public static Operator OpUpdateDiv => 22;
 public static Operator OpUpdateMod => 23;
 public static Operator OpUpdateAlt => 24;
 
-} partial class gojqᴛOperator {
-
-public static @string String(this Operator op) {
+internal static @string String⁔(/*this*/ Operator op) {
     switch (op) {
     case var ᴛ when ᴛ == OpPipe: {
         return "|";
@@ -121,101 +118,94 @@ public static @string String(this Operator op) {
 
 }
 
-public static @string /*str*/ GoString(this Operator op) {
-    @string str = default;
-    GoFrame ᒐ = default;
-    try {
-        defer(() => {
-            str = "gojq."u8 + str;
-        }, ref ᒐ);
-        switch (op) {
-        case var ᴛ when ᴛ == ((Operator)0): {
-            str = "Operator(0)"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpPipe: {
-            str = "OpPipe"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpComma: {
-            str = "OpComma"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpAdd: {
-            str = "OpAdd"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpSub: {
-            str = "OpSub"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpMul: {
-            str = "OpMul"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpDiv: {
-            str = "OpDiv"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpMod: {
-            str = "OpMod"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpEq: {
-            str = "OpEq"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpNe: {
-            str = "OpNe"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpGt: {
-            str = "OpGt"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpLt: {
-            str = "OpLt"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpGe: {
-            str = "OpGe"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpLe: {
-            str = "OpLe"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpAnd: {
-            str = "OpAnd"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpOr: {
-            str = "OpOr"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpAlt: {
-            str = "OpAlt"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpAssign: {
-            str = "OpAssign"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpModify: {
-            str = "OpModify"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpUpdateAdd: {
-            str = "OpUpdateAdd"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpUpdateSub: {
-            str = "OpUpdateSub"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpUpdateMul: {
-            str = "OpUpdateMul"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpUpdateDiv: {
-            str = "OpUpdateDiv"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpUpdateMod: {
-            str = "OpUpdateMod"; goto ᒐdone;
-        }
-        case var ᴛ when ᴛ == OpUpdateAlt: {
-            str = "OpUpdateAlt"; goto ᒐdone;
-        }
-        default: {
-            throw panic(op);
-            break;
-        }}
-
+internal static @string /*str*/ GoString⁔(/*this*/ Operator op) { @string str = default; GoFrame ᒐ = default; try {
+    defer([GoFunc("Operator.GoString.func1")] () => {
+        str = "gojq."u8 + str;
+    }, ref ᒐ);
+    switch (op) {
+    case var ᴛ when ᴛ == ((Operator)0): {
+        str = "Operator(0)"; goto ᒐdone;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-    ᒐdone: return str;
-}
+    case var ᴛ when ᴛ == OpPipe: {
+        str = "OpPipe"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpComma: {
+        str = "OpComma"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpAdd: {
+        str = "OpAdd"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpSub: {
+        str = "OpSub"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpMul: {
+        str = "OpMul"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpDiv: {
+        str = "OpDiv"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpMod: {
+        str = "OpMod"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpEq: {
+        str = "OpEq"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpNe: {
+        str = "OpNe"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpGt: {
+        str = "OpGt"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpLt: {
+        str = "OpLt"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpGe: {
+        str = "OpGe"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpLe: {
+        str = "OpLe"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpAnd: {
+        str = "OpAnd"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpOr: {
+        str = "OpOr"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpAlt: {
+        str = "OpAlt"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpAssign: {
+        str = "OpAssign"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpModify: {
+        str = "OpModify"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpUpdateAdd: {
+        str = "OpUpdateAdd"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpUpdateSub: {
+        str = "OpUpdateSub"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpUpdateMul: {
+        str = "OpUpdateMul"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpUpdateDiv: {
+        str = "OpUpdateDiv"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpUpdateMod: {
+        str = "OpUpdateMod"; goto ᒐdone;
+    }
+    case var ᴛ when ᴛ == OpUpdateAlt: {
+        str = "OpUpdateAlt"; goto ᒐdone;
+    }
+    default: {
+        throw panic(op);
+        break;
+    }}
 
-internal static @string getFunc(this Operator op) {
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } ᒐdone: return str; }
+
+internal static @string getFunc⁔(/*this*/ Operator op) {
     switch (op) {
     case var ᴛ when ᴛ == OpAdd || ᴛ == OpUpdateAdd: {
         return "_add";
@@ -265,8 +255,6 @@ internal static @string getFunc(this Operator op) {
     }}
 
 }
-
-} partial class gojq_package {
 
 internal static T binopTypeSwitch<T>(any l, any r, Func<nint, nint, T> callbackInts, Func<float64, float64, T> callbackFloats, Func<ж<big.Int>, ж<big.Int>, T> callbackBigInts, Func<@string, @string, T> callbackStrings, Func<slice<any>, slice<any>, T> callbackArrays, Func<map<@string, any>, map<@string, any>, T> callbackMaps, Func<any, any, T> fallback) {
     {
@@ -422,17 +410,17 @@ internal static any funcOpNegate(any v) {
 
 internal static any funcOpAdd(any _, any l, any r) {
     return binopTypeSwitch(l, r,
-        any (nint lΔ1, nint rΔ1) => {
+        [GoFunc("funcOpAdd.func1")] any (nint lΔ1, nint rΔ1) => {
             nint v = lΔ1 + rΔ1; if ((v >= lΔ1) == (rΔ1 >= 0)) {
                 return v;
             }
             var (x, y) = (big.NewInt((int64)lΔ1), big.NewInt((int64)rΔ1));
             return x.Add(x, y).OrTypedNil();
         },
-        any (float64 lΔ2, float64 rΔ2) => lΔ2 + rΔ2,
-        any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => @new<big.Int>().Add(lΔ3, rΔ3).OrTypedNil(),
-        any (@string lΔ4, @string rΔ4) => lΔ4 + rΔ4,
-        any (slice<any> lΔ5, slice<any> rΔ5) => {
+        [GoFunc("funcOpAdd.func2")] any (float64 lΔ2, float64 rΔ2) => lΔ2 + rΔ2,
+        [GoFunc("funcOpAdd.func3")] any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => @new<big.Int>().Add(lΔ3, rΔ3).OrTypedNil(),
+        [GoFunc("funcOpAdd.func4")] any (@string lΔ4, @string rΔ4) => lΔ4 + rΔ4,
+        [GoFunc("funcOpAdd.func5")] any (slice<any> lΔ5, slice<any> rΔ5) => {
             if (len(lΔ5) == 0) {
                 return rΔ5;
             }
@@ -444,7 +432,7 @@ internal static any funcOpAdd(any _, any l, any r) {
             copy(v.slice(len(lΔ5)), rΔ5);
             return v;
         },
-        any (map<@string, any> lΔ6, map<@string, any> rΔ6) => {
+        [GoFunc("funcOpAdd.func6")] any (map<@string, any> lΔ6, map<@string, any> rΔ6) => {
             if (len(lΔ6) == 0) {
                 return rΔ6;
             }
@@ -456,7 +444,7 @@ internal static any funcOpAdd(any _, any l, any r) {
             maps.Copy<map<@string, any>, map<@string, any>, @string, any>(m, rΔ6);
             return m;
         },
-        any (any lΔ7, any rΔ7) => {
+        [GoFunc("funcOpAdd.func7")] any (any lΔ7, any rΔ7) => {
             if (lΔ7 == nil) {
                 return rΔ7;
             }
@@ -469,17 +457,17 @@ internal static any funcOpAdd(any _, any l, any r) {
 
 internal static any funcOpSub(any _, any l, any r) {
     return binopTypeSwitch(l, r,
-        any (nint lΔ1, nint rΔ1) => {
+        [GoFunc("funcOpSub.func1")] any (nint lΔ1, nint rΔ1) => {
             nint v = lΔ1 - rΔ1; if ((v <= lΔ1) == (rΔ1 >= 0)) {
                 return v;
             }
             var (x, y) = (big.NewInt((int64)lΔ1), big.NewInt((int64)rΔ1));
             return x.Sub(x, y).OrTypedNil();
         },
-        any (float64 lΔ2, float64 rΔ2) => lΔ2 - rΔ2,
-        any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => @new<big.Int>().Sub(lΔ3, rΔ3).OrTypedNil(),
-        any (@string lΔ4, @string rΔ4) => Ꮡ(new binopTypeError("subtract", lΔ4, rΔ4)),
-        any (slice<any> lΔ5, slice<any> rΔ5) => {
+        [GoFunc("funcOpSub.func2")] any (float64 lΔ2, float64 rΔ2) => lΔ2 - rΔ2,
+        [GoFunc("funcOpSub.func3")] any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => @new<big.Int>().Sub(lΔ3, rΔ3).OrTypedNil(),
+        [GoFunc("funcOpSub.func4")] any (@string lΔ4, @string rΔ4) => Ꮡ(new binopTypeError("subtract", lΔ4, rΔ4)),
+        [GoFunc("funcOpSub.func5")] any (slice<any> lΔ5, slice<any> rΔ5) => {
             var v = new slice<any>(0, len(lΔ5));
 L:
             foreach (var (_, lΔ6) in range(lΔ5)) {
@@ -494,13 +482,13 @@ continue_L:;
 break_L:;
             return v;
         },
-        any (map<@string, any> lΔ7, map<@string, any> rΔ7) => Ꮡ(new binopTypeError("subtract", lΔ7, rΔ7)),
-        any (any lΔ8, any rΔ8) => Ꮡ(new binopTypeError("subtract", lΔ8, rΔ8)));
+        [GoFunc("funcOpSub.func6")] any (map<@string, any> lΔ7, map<@string, any> rΔ7) => Ꮡ(new binopTypeError("subtract", lΔ7, rΔ7)),
+        [GoFunc("funcOpSub.func7")] any (any lΔ8, any rΔ8) => Ꮡ(new binopTypeError("subtract", lΔ8, rΔ8)));
 }
 
 internal static any funcOpMul(any _, any l, any r) {
     return binopTypeSwitch<any>(l, r,
-        any (nint lΔ1, nint rΔ1) => {
+        [GoFunc("funcOpMul.func1")] any (nint lΔ1, nint rΔ1) => {
             if (rΔ1 == -1) {
                 return negate(lΔ1);
             }
@@ -510,12 +498,12 @@ internal static any funcOpMul(any _, any l, any r) {
             var (x, y) = (big.NewInt((int64)lΔ1), big.NewInt((int64)rΔ1));
             return x.Mul(x, y).OrTypedNil();
         },
-        any (float64 lΔ2, float64 rΔ2) => lΔ2 * rΔ2,
-        any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => @new<big.Int>().Mul(lΔ3, rΔ3).OrTypedNil(),
-        any (@string lΔ4, @string rΔ4) => Ꮡ(new binopTypeError("multiply", lΔ4, rΔ4)),
-        any (slice<any> lΔ5, slice<any> rΔ5) => Ꮡ(new binopTypeError("multiply", lΔ5, rΔ5)),
+        [GoFunc("funcOpMul.func2")] any (float64 lΔ2, float64 rΔ2) => lΔ2 * rΔ2,
+        [GoFunc("funcOpMul.func3")] any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => @new<big.Int>().Mul(lΔ3, rΔ3).OrTypedNil(),
+        [GoFunc("funcOpMul.func4")] any (@string lΔ4, @string rΔ4) => Ꮡ(new binopTypeError("multiply", lΔ4, rΔ4)),
+        [GoFunc("funcOpMul.func5")] any (slice<any> lΔ5, slice<any> rΔ5) => Ꮡ(new binopTypeError("multiply", lΔ5, rΔ5)),
         deepMergeObjects,
-        any (any lΔ6, any rΔ6) => {
+        [GoFunc("funcOpMul.func6")] any (any lΔ6, any rΔ6) => {
             if (lΔ6._<@string>(out var lΔ7)) {
                 var (rΔ7, okΔ1) = toFloat(rΔ6); if (okΔ1) {
                     return repeatString(lΔ7, rΔ7);
@@ -561,7 +549,7 @@ internal static any repeatString(@string s, float64 n) {
 
 internal static any funcOpDiv(any _, any l, any r) {
     return binopTypeSwitch(l, r,
-        any (nint lΔ1, nint rΔ1) => {
+        [GoFunc("funcOpDiv.func1")] any (nint lΔ1, nint rΔ1) => {
             switch (rΔ1) {
             case 0: {
                 return Ꮡ(new zeroDivisionError(lΔ1, rΔ1));
@@ -577,13 +565,13 @@ internal static any funcOpDiv(any _, any l, any r) {
             }}
 
         },
-        any (float64 lΔ2, float64 rΔ2) => {
+        [GoFunc("funcOpDiv.func2")] any (float64 lΔ2, float64 rΔ2) => {
             if (rΔ2 == 0.0D) {
                 return Ꮡ(new zeroDivisionError(lΔ2, rΔ2));
             }
             return lΔ2 / rΔ2;
         },
-        any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => {
+        [GoFunc("funcOpDiv.func3")] any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => {
             if (rΔ3.Sign() == 0) {
                 return Ꮡ(new zeroDivisionError(lΔ3.OrTypedNil(), rΔ3.OrTypedNil()));
             }
@@ -593,7 +581,7 @@ internal static any funcOpDiv(any _, any l, any r) {
             }
             return bigToFloat(lΔ3) / bigToFloat(rΔ3);
         },
-        any (@string lΔ4, @string rΔ4) => {
+        [GoFunc("funcOpDiv.func4")] any (@string lΔ4, @string rΔ4) => {
             if (lΔ4 == ""u8) {
                 return slice<any>([]);
             }
@@ -604,14 +592,14 @@ internal static any funcOpDiv(any _, any l, any r) {
             }
             return vs;
         },
-        any (slice<any> lΔ5, slice<any> rΔ5) => Ꮡ(new binopTypeError("divide", lΔ5, rΔ5)),
-        any (map<@string, any> lΔ6, map<@string, any> rΔ6) => Ꮡ(new binopTypeError("divide", lΔ6, rΔ6)),
-        any (any lΔ7, any rΔ7) => Ꮡ(new binopTypeError("divide", lΔ7, rΔ7)));
+        [GoFunc("funcOpDiv.func5")] any (slice<any> lΔ5, slice<any> rΔ5) => Ꮡ(new binopTypeError("divide", lΔ5, rΔ5)),
+        [GoFunc("funcOpDiv.func6")] any (map<@string, any> lΔ6, map<@string, any> rΔ6) => Ꮡ(new binopTypeError("divide", lΔ6, rΔ6)),
+        [GoFunc("funcOpDiv.func7")] any (any lΔ7, any rΔ7) => Ꮡ(new binopTypeError("divide", lΔ7, rΔ7)));
 }
 
 internal static any funcOpMod(any _, any l, any r) {
     return binopTypeSwitch(l, r,
-        any (nint lΔ1, nint rΔ1) => {
+        [GoFunc("funcOpMod.func1")] any (nint lΔ1, nint rΔ1) => {
             switch (rΔ1) {
             case 0: {
                 return Ꮡ(new zeroModuloError(lΔ1, rΔ1));
@@ -624,7 +612,7 @@ internal static any funcOpMod(any _, any l, any r) {
             }}
 
         },
-        any (float64 lΔ2, float64 rΔ2) => {
+        [GoFunc("funcOpMod.func2")] any (float64 lΔ2, float64 rΔ2) => {
             if (math.IsNaN(lΔ2) || math.IsNaN(rΔ2)) {
                 return math.NaN();
             }
@@ -634,16 +622,16 @@ internal static any funcOpMod(any _, any l, any r) {
             }
             return rem(floatToInt(lΔ2), ri);
         },
-        any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => {
+        [GoFunc("funcOpMod.func3")] any (ж<big.Int> lΔ3, ж<big.Int> rΔ3) => {
             if (rΔ3.Sign() == 0) {
                 return Ꮡ(new zeroModuloError(lΔ3.OrTypedNil(), rΔ3.OrTypedNil()));
             }
             return @new<big.Int>().Rem(lΔ3, rΔ3).OrTypedNil();
         },
-        any (@string lΔ4, @string rΔ4) => Ꮡ(new binopTypeError("modulo", lΔ4, rΔ4)),
-        any (slice<any> lΔ5, slice<any> rΔ5) => Ꮡ(new binopTypeError("modulo", lΔ5, rΔ5)),
-        any (map<@string, any> lΔ6, map<@string, any> rΔ6) => Ꮡ(new binopTypeError("modulo", lΔ6, rΔ6)),
-        any (any lΔ7, any rΔ7) => Ꮡ(new binopTypeError("modulo", lΔ7, rΔ7)));
+        [GoFunc("funcOpMod.func4")] any (@string lΔ4, @string rΔ4) => Ꮡ(new binopTypeError("modulo", lΔ4, rΔ4)),
+        [GoFunc("funcOpMod.func5")] any (slice<any> lΔ5, slice<any> rΔ5) => Ꮡ(new binopTypeError("modulo", lΔ5, rΔ5)),
+        [GoFunc("funcOpMod.func6")] any (map<@string, any> lΔ6, map<@string, any> rΔ6) => Ꮡ(new binopTypeError("modulo", lΔ6, rΔ6)),
+        [GoFunc("funcOpMod.func7")] any (any lΔ7, any rΔ7) => Ꮡ(new binopTypeError("modulo", lΔ7, rΔ7)));
 }
 
 internal static any funcOpAlt(any _, any l, any r) {

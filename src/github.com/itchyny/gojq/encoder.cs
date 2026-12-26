@@ -13,7 +13,6 @@ using utf8 = go.unicode.utf8_package;
 using encoding;
 using go.math;
 using go.unicode;
-using static gojq_package;
 
 partial class gojq_package {
 
@@ -45,9 +44,7 @@ partial struct encoder {
     internal array<byte> buf = new(64);
 }
 
-} partial class gojqᴛencoder {
-
-internal static void encode(this ref encoder e, any v) {
+internal static void encode⁔(/*this*/ ref encoder e, any v) {
     switch (v.type()) {
     case null: {
         e.w.WriteString("null");
@@ -62,7 +59,9 @@ internal static void encode(this ref encoder e, any v) {
         break;
     }
     case nint vΔ1: {
-        e.w.Write(strconv.AppendInt(e.buf[..0], (int64)vΔ1, 10));
+        var evalᴛ1 = e.buf[..0];
+        var evalᴛ2 = strconv.AppendInt(evalᴛ1, (int64)vΔ1, 10);
+        e.w.Write(evalᴛ2);
         break;
     }
     case float64 vΔ1: {
@@ -70,11 +69,14 @@ internal static void encode(this ref encoder e, any v) {
         break;
     }
     case ж<big.Int> vΔ1: {
-        e.w.Write(vΔ1.Append(e.buf[..0], 10));
+        var evalᴛ3 = e.buf[..0];
+        var evalᴛ4 = vΔ1.Append(evalᴛ3, 10);
+        e.w.Write(evalᴛ4);
         break;
     }
     case json.Number vΔ1: {
-        e.w.WriteString(vΔ1.String());
+        var evalᴛ5 = vΔ1.String();
+        e.w.WriteString(evalᴛ5);
         break;
     }
     case @string vΔ1: {
@@ -96,7 +98,7 @@ internal static void encode(this ref encoder e, any v) {
     }}
 }
 
-internal static void encodeFloat64(this ref encoder e, float64 f) {
+internal static partial void encodeFloat64⁔(/*this*/ ref encoder e, float64 f) {
     if (math.IsNaN(f)) {
         e.w.WriteString("null");
         return;
@@ -116,7 +118,7 @@ internal static void encodeFloat64(this ref encoder e, float64 f) {
     e.w.Write(buf);
 }
 
-internal static void encodeString(this ref encoder e, @string s) {
+internal static void encodeString⁔(/*this*/ ref encoder e, @string s) {
     e.w.WriteByte((byte)'"');
     nint start = 0;
     for (nint i = 0; i < len(s); ) {
@@ -187,7 +189,7 @@ internal static void encodeString(this ref encoder e, @string s) {
     e.w.WriteByte((byte)'"');
 }
 
-internal static void encodeArray(this ref encoder e, slice<any> vs) {
+internal static void encodeArray⁔(/*this*/ ref encoder e, slice<any> vs) {
     e.w.WriteByte((byte)'[');
     foreach (var (i, v) in range(vs)) {
         if (i > 0) {
@@ -198,16 +200,12 @@ internal static void encodeArray(this ref encoder e, slice<any> vs) {
     e.w.WriteByte((byte)']');
 }
 
-} partial class gojq_package {
-
 internal partial struct encodeObject_keyVal /*dyn*/ {
     internal @string key;
     internal any val;
 }
 
-} partial class gojqᴛencoder {
-
-internal static void encodeObject(this ref encoder e, map<@string, any> vs) {
+internal static void encodeObject⁔(/*this*/ ref encoder e, map<@string, any> vs) {
     e.w.WriteByte((byte)'{');
     var kvs = new slice<encodeObject_keyVal>(len(vs));
     nint i = default;
@@ -216,7 +214,7 @@ internal static void encodeObject(this ref encoder e, map<@string, any> vs) {
         i++;
     }
     var kvsʗ1 = kvs;
-    sort.Slice(kvs, (nint iΔ1, nint j) => kvsʗ1[iΔ1].key < kvsʗ1[j].key);
+    sort.Slice(kvs, [GoFunc("(*encoder).encodeObject.func1")] (nint iΔ1, nint j) => kvsʗ1[iΔ1].key < kvsʗ1[j].key);
     foreach (var (iΔ2, kv) in range(kvs)) {
         if (iΔ2 > 0) {
             e.w.WriteByte((byte)',');
@@ -228,4 +226,4 @@ internal static void encodeObject(this ref encoder e, map<@string, any> vs) {
     e.w.WriteByte((byte)'}');
 }
 
-} // end gojqᴛencoder
+} // end gojq_package

@@ -11,10 +11,15 @@
 
 // <ImportedTypeAliases>
 global using gojqꓸModuleLoader = object;
+using gojq = go.github.com.itchyny.gojq_package;
+using io = go.io_package;
 // </ImportedTypeAliases>
 
 using go;
 using static go.github.com.itchyny.gojq.cli_package;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 
 // For encountered type alias declarations, e.g., `type Table = map[string]int`,
 // go2cs code converter will generate a `global using` statement for the alias in
@@ -90,18 +95,22 @@ using static go.github.com.itchyny.gojq.cli_package;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/cli.go", "cli.cs", "AFqsAaKCgpSClJQAEgbigoKClIIADRiClIKClIiAkoKCgpSClIKCgriAgoKCgraClISCgpSCgoKUgpSCgoKUgpSCgoKUgpSCgpSCgoKCgpSClLiCuJKCgpSCgpSCgpSUgoKCgriCgpSCgpSCkgAIEJKClLyChqKUhqKUlIKUAAgGopaSgoKU9tKClIKUxrS0tIKCgpS4gpTmgoKCgoKUgIKCgqSAgoKCgpSCgqaClIK2gpSmgoKCgoKUgIKkgpSUgIKkgoKUpoKCgoK4poKClIKCgoKCgpSCgpTWgoCEpICCpKaChJQ=", "129-129:1;225-229:2;248-255:3;249-254:3.1;309-315:1", "", "135=Version/1/1/11;322=newFilesInputIter/1/1/1;490=marshal/1/1/1;503=marshal/1/1/1", "273:21,325:21", "157:27,158:13,257:25,258:17,368:25,369:17")]
+[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/cli.go", "cli.cs", "AFesAaKCgpSClJQADgaygoKClIIADhiSlIKSlIiAkoKCgpSClIKCgriAgoKCgraClISCgpSCgoKUgpSCgoKUgpSCgoKUgpSCgpSCgoKCgpSClLiCuJKCgpSCgpSCgpSUgoKCgriCgpSCgpSCggAIEJKClLyChqKUhqKUlIKUpoKWgoKClKaigpSClMa0tLSCgoKUuIKUpoKCgoKClICCgoKkgIKCgoKUgoKmgpSCtoKUpoKCgoKClICCpIKUlICCpIKClKaCgoKCuKaCgpSCgoKCgoKUgoKU1oKAhKSAgqSmgoSU", "129-129:1;225-229:2;248-255:3;249-254:3.1;309-315:1", "", "125=Version/1/1/11;266=NewModuleLoader/1/1/1,WithModuleLoader/1/1/1,WithEnvironLoader/1/1/2,WithVariables/1/1/3,WithFunction/1/3/4,WithFunction/2/3/5,Invoke/1/1/14,WithFunction/3/3/6,WithInputIter/1/1/16;306=newFilesInputIter/1/1/1;461=marshal/1/1/1;474=marshal/1/1/1", "", "150:60,151:9,250:58,251:13,343:62,344:13")]
 [assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/color.go", "color.cs", "AAoWgqaigrqCkpKSkpKSkqaCgoKCgoKUpqaCgriCgoKUlKY=")]
-[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/encoder.go", "encoder.cs", "ABwyhMaCgoKmgoKmgpS0gpTGtLS0tLSAgtaAguakgpSogoKClIKCgpSChIKCpqiCgpSCgoKCgoKUgpSUtLS0tLS0tIKCgrSCgpSCgoKUgoKClJSClIKCuIKCgoKClIKUgqaCgpSCAAsGgoKCioKCgpSWgoKUgpSCgoKUgqaCgpSCpoKCgoKUyoKClIKCgpTKgoKUgoK4goKUgoI=", "197-199:1")]
-[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/error.go", "error.cs", "ABssgqaUgoKUAAoOgqaUggAKDoKmggAKDoKmggALEIKCgoKUgoKmuIIADBKCgoKCgpSCgqYADBKCgoKCgoKCgoKCgoK4gtjCgoKCgoKUgoKCgqaCgoKClIKClJSCpoKCgoKCgpSmpoKCAAkQwoKUgoKCgoKUgoKUgsiCqqKClIKU", "", "", "108=formatLineInfo/1/1/1;138=formatLineInfo/1/1/1;171=formatLineInfo/1/1/1;264=IndexByte/2/2/1")]
+[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/encoder.go", "encoder.cs", "ABsyhKaCkoKmgoKmgpS0gpTGtLS0tLSAgtaAguakgpSogoKClIKCgpSChIKCpqiCgpSCgoKCgoKUgpSUtLS0tLS0tIKCgrSCgpSCgoKUgoKClJSClIKCuIKCgoKClIKUgqaCgpSC9oKCgoqCgoKUloKClIKUgoKClIKmgoKUgqaCgoKClMqCgpSCgoKU6oKClIKCuIKClIKC", "197-199:1")]
+[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/error.go", "error.cs", "ABgsgqaUgoKU7oKmlILugqaC7oKmggAHEIKCgoKUgoK2uIIACBKCgoKCgpSCgrYACBKCgoKCgoKCgoKCgpK4gsjCgoKCgoKUgoKCgqaCgoKClIKClJSCpoKCgoKCgpSmpoKCAAcQwoKUgoKCgoKUgoKUgqiCqqKClIKU", "", "", "89=formatLineInfo/1/1/1;116=formatLineInfo/1/1/1;147=formatLineInfo/1/1/1;235=IndexByte/2/2/1")]
 [assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/flags.go", "flags.cs", "AAkUgoKCgoKCgoKAgoKCtoCCtoKCgoKCqsiCtIKCgoKUgoKmgtiCgoKCgpSCgqaCgsaCgpSUlIKUtIKUtIKClIKClILGgoKCppSClMaClIKUgoKC1oKCgoKUgoKUlIKUlIKmpoKCgoKCgoKClIKCgIKCgpSkgoCCgpSUgqSAgoKkgoKU")]
-[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/inputs.go", "inputs.cs", "ABcsgoKCpoLG4oKUgIKkgoKCgpSCgoKCpoKClJSCABckgoKCgrCAksaigpSCgoKClIKCgoKCgpKmgpSCgoKUpoKCpoLGgoKCgu6CxoKClIKmgoKmggANGIbGgoKUgoKCgoKClJSCgoKUgoKUlIKUlICCpICCpLiCgoKUgpSmgoKUAAoSgsaCgpSCgoKClIKmpoKCpoIACxSCgoLGgoKUgoKCgpSClKaCgqaCAAkQgsaCgpSCgoKCgoKClIKUuIKCgoKUpoIAChKCxoKClIKCgpSmgoKmggAJEILGooKUgoKCgoKCgpSClLiCgoKClKaC", "81-81:1", "", "55=LimitReader/1/1/1")]
-[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/marshaler.go", "marshaler.cs", "ABYogoKClIKUxoIACA6CgoKUlIKU")]
+[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/inputs.go", "inputs.cs", "ABYsgoKCpoKmwoKUgIKkgoKCgpSCooKCpoKClJSCABIkgoKCgrCAkqaigpSCgoKClIKCgoKCgpKmkpSCkqKUpoKCpoKmgoKCgu6CpoKClIKmgoKmggALGIamgoKUgoKCgoKClJSCgoKUgoKUlIKUlICCpICCpLiCgoKUgpSmgoKUAAgSgqaCgpSCgoKClIKmpoKCpoIACRSCgoKmgoKUgoKCgpSSlKaCgqaCAAcQgqaCgpSCgoKCgoKClIKUuIKCgoKUpoIACBKCpoKClIKCgpSmgoKmggAHEIKmooKUgoKCgoKCgpSClLiCgoKClKaC", "81-81:1", "", "50=LimitReader/1/1/1")]
+[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/marshaler.go", "marshaler.cs", "ABMogoKClIKUpoLugoKClJSClA==")]
 [assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/run.go", "run.cs", "7II=", "", "", "8=run/1/1/4")]
-[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/stream.go", "stream.cs", "AA8cggAPIIKkgqSkgpS0xoKCgoKUlIKUlLS0goKUxoKCgpSCpIKClIK2pIKkpIKkgqSC7IKCgg==")]
+[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/cli/stream.go", "stream.cs", "AA4cggANIIKkgqSkgpS0xoKCgoKUlIKUlLS0goKUxoKCgpSCpIKClIK2pIKkpIKkgqSC7IKCgg==")]
 // </GoSourcePositionMaps>
 
 namespace go.github.com.itchyny.gojq;
+
+using static go.github.com.itchyny.gojq.cli_package;
+using gojq = go.github.com.itchyny.gojq_package;
+using io = go.io_package;
 
 [GoPackage("cli", ImportPath = "github.com/itchyny/gojq/cli")]
 public static partial class cli_package
@@ -130,7 +139,7 @@ public static partial class cli_package
     internal partial struct flagParseError {}
     internal partial struct flagopts {}
     internal partial struct inputReader {}
-    internal partial struct jsonInputIter {}
+    [GoBoxViews] internal partial struct jsonInputIter {}
     internal partial struct jsonParseError {}
     internal partial struct jsonStream {}
     internal partial struct nullInputIter {}
@@ -145,6 +154,13 @@ public static partial class cli_package
     internal partial struct yamlMarshaler {}
     internal partial struct yamlParseError {}
     // </TypeAccessibility>
+
+    // This package initializes from ᴛᴛinit (package_init.cs). A program's entry point runs
+    // it before main; with no Go main to do that (a library used from C#, a test host), this runs it.
+
+    // <PackageInitializers>
+    [GoInit] internal static void initᴛᴛpackage() => builtin.initLibrary(ᴛᴛinit);
+    // </PackageInitializers>
 
     // Go initializes an imported package before the importing package, for every import
     // form - not only the blank one. .NET would never load an assembly nothing has touched
@@ -182,26 +198,140 @@ public static partial class cli_package
 // in Go's declaration order.
 
 // <MethodHolders>
-[GoMethodHost(typeof(cli_package.cli)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛcli;
-[GoMethodHost(typeof(cli_package.compileError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛcompileError;
-[GoMethodHost(typeof(cli_package.emptyError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛemptyError;
-[GoMethodHost(typeof(cli_package.encoder)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛencoder;
-[GoMethodHost(typeof(cli_package.exitCodeError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛexitCodeError;
-[GoMethodHost(typeof(cli_package.filesInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛfilesInputIter;
-[GoMethodHost(typeof(cli_package.flagParseError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛflagParseError;
-[GoMethodHost(typeof(cli_package.inputReader)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛinputReader;
-[GoMethodHost(typeof(cli_package.jsonInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛjsonInputIter;
-[GoMethodHost(typeof(cli_package.jsonParseError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛjsonParseError;
-[GoMethodHost(typeof(cli_package.jsonStream)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛjsonStream;
-[GoMethodHost(typeof(cli_package.nullInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛnullInputIter;
-[GoMethodHost(typeof(cli_package.queryParseError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛqueryParseError;
-[GoMethodHost(typeof(cli_package.rawInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛrawInputIter;
-[GoMethodHost(typeof(cli_package.rawMarshaler)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛrawMarshaler;
-[GoMethodHost(typeof(cli_package.readAllIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛreadAllIter;
-[GoMethodHost(typeof(cli_package.slurpInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛslurpInputIter;
-[GoMethodHost(typeof(cli_package.slurpRawInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛslurpRawInputIter;
-[GoMethodHost(typeof(cli_package.stringScanner)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛstringScanner;
-[GoMethodHost(typeof(cli_package.yamlInputIter)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛyamlInputIter;
-[GoMethodHost(typeof(cli_package.yamlMarshaler)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛyamlMarshaler;
-[GoMethodHost(typeof(cli_package.yamlParseError)), global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)] public static partial class cliᴛyamlParseError;
+[GoMethodHost(typeof(cli_package.cli)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛcli;
+[GoMethodHost(typeof(cli_package.compileError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛcompileError;
+[GoMethodHost(typeof(cli_package.emptyError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛemptyError;
+[GoMethodHost(typeof(cli_package.encoder)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛencoder;
+[GoMethodHost(typeof(cli_package.exitCodeError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛexitCodeError;
+[GoMethodHost(typeof(cli_package.filesInputIter)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛfilesInputIter;
+[GoMethodHost(typeof(cli_package.flagParseError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛflagParseError;
+[GoMethodHost(typeof(cli_package.inputReader)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛinputReader;
+[GoMethodHost(typeof(cli_package.jsonInputIter)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛjsonInputIter;
+[GoMethodHost(typeof(cli_package.jsonParseError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛjsonParseError;
+[GoMethodHost(typeof(cli_package.jsonStream)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛjsonStream;
+[GoMethodHost(typeof(cli_package.nullInputIter)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛnullInputIter;
+[GoMethodHost(typeof(cli_package.queryParseError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛqueryParseError;
+[GoMethodHost(typeof(cli_package.rawInputIter)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛrawInputIter;
+[GoMethodHost(typeof(cli_package.rawMarshaler)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛrawMarshaler;
+[GoMethodHost(typeof(cli_package.readAllIter)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛreadAllIter;
+[GoMethodHost(typeof(cli_package.slurpInputIter)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛslurpInputIter;
+[GoMethodHost(typeof(cli_package.slurpRawInputIter)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛslurpRawInputIter;
+[GoMethodHost(typeof(cli_package.stringScanner)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛstringScanner;
+[GoMethodHost(typeof(cli_package.yamlInputIter)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛyamlInputIter;
+[GoMethodHost(typeof(cli_package.yamlMarshaler)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛyamlMarshaler;
+[GoMethodHost(typeof(cli_package.yamlParseError)), EditorBrowsable(EditorBrowsableState.Never)] public static partial class cliᴛyamlParseError;
 // </MethodHolders>
+
+// A Go method's body sits in its package class beside its type, named with a trailing U+2054 (`String⁔`),
+// which no Go identifier can spell. The Go-named extension method its holder declares is a one-line
+// forwarder to that body: every call, interface and method set reads the forwarder, and the runtime names
+// the body's frame as the Go method.
+// <MethodForwarders>
+partial class cliᴛcli {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint run(this ж<cli> Ꮡcli, slice<@string> args) => cli_package.run⁔(Ꮡcli, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ runInternal(this ж<cli> Ꮡcli, slice<@string> args) => cli_package.runInternal⁔(Ꮡcli, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static inputIter /*iter*/ createInputIter(this ж<cli> Ꮡcli, slice<@string> args) => cli_package.createInputIter⁔(Ꮡcli, args);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error process(this ref cli cli, inputIter iter, ж<gojq.Code> Ꮡcode) => cli_package.process⁔(ref cli, iter, Ꮡcode);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error printValues(this ref cli cli, gojq.Iter iter) => cli_package.printValues⁔(ref cli, iter);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static marshaler createMarshaler(this ref cli cli) => cli_package.createMarshaler⁔(ref cli);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static any funcDebug(this ref cli cli, any v, slice<any> _Δp2) => cli_package.funcDebug⁔(ref cli, v, _Δp2);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static any funcStderr(this ref cli cli, any v, slice<any> _) => cli_package.funcStderr⁔(ref cli, v, _);
+}
+partial class cliᴛcompileError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref compileError err) => cli_package.Error⁔(ref err);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint ExitCode(this ref compileError _) => cli_package.ExitCode⁔(ref _);
+}
+partial class cliᴛemptyError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref emptyError _) => cli_package.Error⁔(ref _);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void isEmptyError(this ref emptyError _) => cli_package.isEmptyError⁔(ref _);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint ExitCode(this ref emptyError err) => cli_package.ExitCode⁔(ref err);
+}
+partial class cliᴛencoder {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error flush(this ref encoder e) => cli_package.flush⁔(ref e);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error marshal(this ref encoder e, any v, io.Writer w) => cli_package.marshal⁔(ref e, v, w);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error encode(this ref encoder e, any v) => cli_package.encode⁔(ref e, v);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void encodeFloat64(this ref encoder e, float64 f) => cli_package.encodeFloat64⁔(ref e, f);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void encodeString(this ref encoder e, @string s, slice<byte> color) => cli_package.encodeString⁔(ref e, s, color);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error encodeArray(this ref encoder e, slice<any> vs) => cli_package.encodeArray⁔(ref e, vs);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error encodeObject(this ref encoder e, map<@string, any> vs) => cli_package.encodeObject⁔(ref e, vs);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void writeIndent(this ref encoder e) => cli_package.writeIndent⁔(ref e);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void writeIndentInternal(this ref encoder e, nint n, @string spaces) => cli_package.writeIndentInternal⁔(ref e, n, spaces);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void writeByte(this ref encoder e, byte b, slice<byte> color) => cli_package.writeByte⁔(ref e, b, color);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void write(this ref encoder e, slice<byte> bs, slice<byte> color) => cli_package.write⁔(ref e, bs, color);
+}
+partial class cliᴛexitCodeError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref exitCodeError err) => cli_package.Error⁔(ref err);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void isEmptyError(this ref exitCodeError _) => cli_package.isEmptyError⁔(ref _);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint ExitCode(this ref exitCodeError err) => cli_package.ExitCode⁔(ref err);
+}
+partial class cliᴛfilesInputIter {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ref filesInputIter i) => cli_package.Next⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref filesInputIter i) => cli_package.Close⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref filesInputIter i) => cli_package.Name⁔(ref i);
+}
+partial class cliᴛflagParseError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref flagParseError err) => cli_package.Error⁔(ref err);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint ExitCode(this ref flagParseError _) => cli_package.ExitCode⁔(ref _);
+}
+partial class cliᴛinputReader {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string getContents(this ж<inputReader> Ꮡir, ж<int64> Ꮡoffset, ж<nint> Ꮡline) => cli_package.getContents⁔(Ꮡir, Ꮡoffset, Ꮡline);
+}
+partial class cliᴛjsonInputIter {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ж<jsonInputIter> Ꮡi) => cli_package.Next⁔(Ꮡi);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref jsonInputIter i) => cli_package.Close⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref jsonInputIter i) => cli_package.Name⁔(ref i);
+}
+partial class cliᴛjsonParseError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref jsonParseError err) => cli_package.Error⁔(ref err);
+}
+partial class cliᴛjsonStream {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, error) next(this ref jsonStream s) => cli_package.next⁔(ref s);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<any> copyPath(this ref jsonStream s) => cli_package.copyPath⁔(ref s);
+}
+partial class cliᴛnullInputIter {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ref nullInputIter i) => cli_package.Next⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref nullInputIter i) => cli_package.Close⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref nullInputIter _) => cli_package.Name⁔(ref _);
+}
+partial class cliᴛqueryParseError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref queryParseError err) => cli_package.Error⁔(ref err);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint ExitCode(this ref queryParseError _) => cli_package.ExitCode⁔(ref _);
+}
+partial class cliᴛrawInputIter {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ref rawInputIter i) => cli_package.Next⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref rawInputIter i) => cli_package.Close⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref rawInputIter i) => cli_package.Name⁔(ref i);
+}
+partial class cliᴛrawMarshaler {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error marshal(this ref rawMarshaler m, any v, io.Writer w) => cli_package.marshal⁔(ref m, v, w);
+}
+partial class cliᴛreadAllIter {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ref readAllIter i) => cli_package.Next⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref readAllIter i) => cli_package.Close⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref readAllIter i) => cli_package.Name⁔(ref i);
+}
+partial class cliᴛslurpInputIter {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ref slurpInputIter i) => cli_package.Next⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref slurpInputIter i) => cli_package.Close⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref slurpInputIter i) => cli_package.Name⁔(ref i);
+}
+partial class cliᴛslurpRawInputIter {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ref slurpRawInputIter i) => cli_package.Next⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref slurpRawInputIter i) => cli_package.Close⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref slurpRawInputIter i) => cli_package.Name⁔(ref i);
+}
+partial class cliᴛstringScanner {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (@string line, nint start, bool ok) next(this ref stringScanner ss) => cli_package.next⁔(ref ss);
+}
+partial class cliᴛyamlInputIter {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ref yamlInputIter i) => cli_package.Next⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref yamlInputIter i) => cli_package.Close⁔(ref i);
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref yamlInputIter i) => cli_package.Name⁔(ref i);
+}
+partial class cliᴛyamlMarshaler {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error marshal(this ref yamlMarshaler m, any v, io.Writer w) => cli_package.marshal⁔(ref m, v, w);
+}
+partial class cliᴛyamlParseError {
+    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref yamlParseError err) => cli_package.Error⁔(ref err);
+}
+// </MethodForwarders>

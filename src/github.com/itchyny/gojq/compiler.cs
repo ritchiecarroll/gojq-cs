@@ -7,10 +7,9 @@ using sort = sort_package;
 using strconv = strconv_package;
 using strings = strings_package;
 using sync = sync_package;
-using ꓸꓸꓸany = Span<any>;
-using ꓸꓸꓸжcode = Span<ж<gojq_package.code>>;
-using gojq = gojq_package;
-using static gojq_package;
+using ꓸꓸꓸCompilerOption = variadic<gojq_package.CompilerOption>;
+using ꓸꓸꓸany = variadic<any>;
+using ꓸꓸꓸжcode = variadic<ж<gojq_package.code>>;
 
 partial class gojq_package {
 
@@ -34,16 +33,14 @@ partial struct Code {
     internal slice<codeinfo> codeinfos;
 }
 
-} partial class gojqᴛCode {
-
-public static Iter Run(this ж<Code> Ꮡc, any v, params ꓸꓸꓸany valuesʗp) {
-    var values = valuesʗp.sslice();
+internal static Iter Run⁔(/*this*/ ж<Code> Ꮡc, any v, params ꓸꓸꓸany valuesʗp) {
+    var values = valuesʗp;
 
     return Ꮡc.RunWithContext(context.Background(), v, values.ꓸꓸꓸ);
 }
 
-public static Iter RunWithContext(this ж<Code> Ꮡc, context.Context ctx, any v, params ꓸꓸꓸany valuesʗp) {
-    var values = valuesʗp.sslice();
+internal static Iter RunWithContext⁔(/*this*/ ж<Code> Ꮡc, context.Context ctx, any v, params ꓸꓸꓸany valuesʗp) {
+    var values = valuesʗp.slice();
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (len(values) > len(c.variables)) {
@@ -53,8 +50,6 @@ public static Iter RunWithContext(this ж<Code> Ꮡc, context.Context ctx, any v
     }
     return newEnv(ctx).execute(Ꮡc, v, values.ꓸꓸꓸ);
 }
-
-} partial class gojq_package {
 
 partial struct scopeinfo {
     internal slice<ж<varinfo>> variables;
@@ -80,7 +75,7 @@ internal partial interface Compile_type /*dyn*/ {
     (slice<ж<Query>>, error) LoadInitModules();
 }
 
-public static (ж<Code>, error) Compile(ж<Query> q, params Span<Action<ж<compiler>>> optionsʗp) {
+public static (ж<Code>, error) Compile(ж<Query> q, params ꓸꓸꓸCompilerOption optionsʗp) {
     var options = optionsʗp.sslice();
 
     var c = Ꮡ(new compiler());
@@ -91,7 +86,7 @@ public static (ж<Code>, error) Compile(ж<Query> q, params Span<Action<ж<compi
     var scope = c.newScope();
     c.scopes = [scope];
     var scopeʗ1 = scope;
-    var setscope = c.lazy(() => Ꮡ(new code(op: opscope, v: new nint[]{scopeʗ1.id, scopeʗ1.variablecnt, 0}.array())));
+    var setscope = c.lazy([GoFunc("Compile.func1")] () => Ꮡ(new code(op: opscope, v: array<nint>([scopeʗ1.id, scopeʗ1.variablecnt, 0]))));
     foreach (var (_, vᴛ1) in range(c.variables)) {
         ref var name = ref heap(new @string(), out var Ꮡname);
         name = vᴛ1;
@@ -130,9 +125,7 @@ public static (ж<Code>, error) Compile(ж<Query> q, params Span<Action<ж<compi
     )), default);
 }
 
-} partial class gojqᴛcompiler {
-
-internal static error compile(this ж<compiler> Ꮡc, ж<Query> Ꮡq) {
+internal static error compile⁔(/*this*/ ж<compiler> Ꮡc, ж<Query> Ꮡq) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var q = ref Ꮡq.DerefOrNull();
 
@@ -150,8 +143,6 @@ internal static error compile(this ж<compiler> Ꮡc, ж<Query> Ꮡq) {
     return default;
 }
 
-} partial class gojq_package {
-
 internal partial interface compileImport_type /*dyn*/ {
     (any, error) LoadJSONWithMeta(@string _Δp0, map<@string, any> _Δp1);
 }
@@ -168,14 +159,11 @@ internal partial interface compileImport_typeᴛ3 /*dyn*/ {
     (ж<Query>, error) LoadModule(@string _);
 }
 
-} partial class gojqᴛcompiler {
-
-internal static error compileImport(this ж<compiler> Ꮡc, ж<Import> Ꮡi) {
+internal static partial error compileImport⁔(/*this*/ ж<compiler> Ꮡc, ж<Import> Ꮡi) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var i = ref Ꮡi.DerefOrNull();
 
-    @string path = default;
-    @string alias = default;
+    @string path = default, alias = default;
     error err = default;
     if (i.ImportPath != ""u8) {
         (path, alias) = (i.ImportPath, i.ImportAlias);
@@ -224,48 +212,43 @@ internal static error compileImport(this ж<compiler> Ꮡc, ж<Import> Ꮡi) {
     return default;
 }
 
-internal static error compileModule(this ж<compiler> Ꮡc, ж<Query> Ꮡq, @string alias) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var q = ref Ꮡq.DerefOrNull();
+internal static error compileModule⁔(/*this*/ ж<compiler> Ꮡc, ж<Query> Ꮡq, @string alias) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var q = ref Ꮡq.DerefOrNull();
 
-        var scope = c.scopes[len(c.scopes) - 1];
-        scope.depth++;
-        var scopeʗ1 = scope;
-        defer((nint l) => {
-            scopeʗ1.depth--;
-            scopeʗ1.variables = scopeʗ1.variables.slice(0, l);
-        }, len(scope.variables), ref ᒐ);
-        if (alias != ""u8) {
-            var scopeʗ2 = scope;
-            defer((nint l) => {
-                foreach (var (_, f) in range(scopeʗ2.funcs.slice(l))) {
-                    f.name = alias + "::"u8 + f.name;
-                }
-            }, len(scope.funcs), ref ᒐ);
-        }
-        foreach (var (_, i) in range(q.Imports)) {
-            var err = Ꮡc.compileImport(i); if (err != nil) {
-                return err;
+    var scope = c.scopes[len(c.scopes) - 1];
+    scope.depth++;
+    var scopeʗ1 = scope;
+    defer([GoFunc("(*compiler).compileModule.func1")] (nint l) => {
+        scopeʗ1.depth--;
+        scopeʗ1.variables = scopeʗ1.variables.slice(0, l);
+    }, len(scope.variables), ref ᒐ);
+    if (alias != ""u8) {
+        var scopeʗ2 = scope;
+        defer([GoFunc("(*compiler).compileModule.func2")] (nint l) => {
+            foreach (var (_, f) in range(scopeʗ2.funcs.slice(l))) {
+                f.name = alias + "::"u8 + f.name;
             }
-        }
-        foreach (var (_, fd) in range(q.FuncDefs)) {
-            var err = Ꮡc.compileFuncDef(fd, false); if (err != nil) {
-                return err;
-            }
-        }
-        return default;
+        }, len(scope.funcs), ref ᒐ);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    foreach (var (_, i) in range(q.Imports)) {
+        var err = Ꮡc.compileImport(i); if (err != nil) {
+            return err;
+        }
+    }
+    foreach (var (_, fd) in range(q.FuncDefs)) {
+        var err = Ꮡc.compileFuncDef(fd, false); if (err != nil) {
+            return err;
+        }
+    }
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static array<nint> newVariable(this ref compiler c) {
+internal static /*[2]*/ array<nint> newVariable⁔(/*this*/ ref compiler c) {
     return c.createVariable("");
 }
 
-internal static array<nint> pushVariable(this ref compiler c, @string name) {
+internal static /*[2]*/ array<nint> pushVariable⁔(/*this*/ ref compiler c, @string name) {
     var s = c.scopes[len(c.scopes) - 1];
     foreach (var (_, v) in range(s.variables)) {
         if (v.name == name && v.depth == s.depth) {
@@ -275,15 +258,15 @@ internal static array<nint> pushVariable(this ref compiler c, @string name) {
     return c.createVariable(name);
 }
 
-internal static array<nint> createVariable(this ref compiler c, @string name) {
+internal static /*[2]*/ array<nint> createVariable⁔(/*this*/ ref compiler c, @string name) {
     var s = c.scopes[len(c.scopes) - 1];
-    ref var v = ref heap<array<nint>>(new nint[]{s.id, s.variablecnt}.array(), out var Ꮡv);
+    ref var v = ref heap<array<nint>>(array<nint>([s.id, s.variablecnt]), out var Ꮡv);
     s.variablecnt++;
-    s.variables = builtin.append(s.variables, Ꮡ(new varinfo(name, v.Clone(), s.depth)));
+    s.variables = append(s.variables, Ꮡ(new varinfo(name, v.Clone(), s.depth)));
     return v.Clone();
 }
 
-internal static (array<nint>, error) lookupVariable(this ref compiler c, @string name) {
+internal static (/*[2]*/ array<nint>, error) lookupVariable⁔(/*this*/ ref compiler c, @string name) {
     for (nint i = len(c.scopes) - 1; i >= 0; i--) {
         var s = c.scopes[i];
         for (nint j = len(s.variables) - 1; j >= 0; j--) {
@@ -295,7 +278,7 @@ internal static (array<nint>, error) lookupVariable(this ref compiler c, @string
     return (new nint[]{}.array(2), new variableNotFoundErrorжerror(Ꮡ(new variableNotFoundError(name))));
 }
 
-internal static (ж<funcinfo>, ж<varinfo>) lookupFuncOrVariable(this ref compiler c, @string name) {
+internal static (ж<funcinfo>, ж<varinfo>) lookupFuncOrVariable⁔(/*this*/ ref compiler c, @string name) {
     for ((nint i, var isFunc) = (len(c.scopes) - 1, name[0] != '$'); i >= 0; i--) {
         var s = c.scopes[i];
         if (isFunc) {
@@ -314,7 +297,7 @@ internal static (ж<funcinfo>, ж<varinfo>) lookupFuncOrVariable(this ref compil
     return (default, default);
 }
 
-internal static ж<funcinfo> lookupBuiltin(this ref compiler c, @string name, nint argcnt) {
+internal static ж<funcinfo> lookupBuiltin⁔(/*this*/ ref compiler c, @string name, nint argcnt) {
     var s = c.builtinScope;
     for (nint i = len(s.funcs) - 1; i >= 0; i--) {
         var f = s.funcs[i]; if (f.name == name && f.argcnt == argcnt) {
@@ -324,116 +307,107 @@ internal static ж<funcinfo> lookupBuiltin(this ref compiler c, @string name, ni
     return default;
 }
 
-internal static Action appendBuiltin(this ж<compiler> Ꮡc, @string name, nint argcnt) {
+internal static Action appendBuiltin⁔(/*this*/ ж<compiler> Ꮡc, @string name, nint argcnt) {
     ref var c = ref Ꮡc.DerefOrNull();
 
-    var setjump = Ꮡc.lazy(() => Ꮡ(new code(op: opjump, v: len(Ꮡc.Value.codes))));
+    var setjump = Ꮡc.lazy([GoFunc("(*compiler).appendBuiltin.func1")] () => Ꮡ(new code(op: opjump, v: len(Ꮡc.Value.codes))));
     c.appendCodeInfo(name);
-    c.builtinScope.funcs = builtin.append(
+    c.builtinScope.funcs = append(
         c.builtinScope.funcs,
         Ꮡ(new funcinfo(name, len(c.codes), argcnt)));
     var setjumpʗ1 = setjump;
-    return () => {
+    return [GoFunc("(*compiler).appendBuiltin.func2")] () => {
         setjumpʗ1();
         Ꮡc.Value.appendCodeInfo("end of " + name);
     };
 }
 
-internal static ж<scopeinfo> newScope(this ref compiler c) {
+internal static ж<scopeinfo> newScope⁔(/*this*/ ref compiler c) {
     ref var i = ref heap<nint>(c.scopecnt, out var Ꮡi);
     c.scopecnt++;
     return Ꮡ(new scopeinfo(id: i));
 }
 
-internal static Action newScopeDepth(this ref compiler c) {
+internal static Action newScopeDepth⁔(/*this*/ ref compiler c) {
     var scope = c.scopes[len(c.scopes) - 1];
     nint l = len(scope.variables);
     nint m = len(scope.funcs);
     scope.depth++;
     var scopeʗ1 = scope;
-    return () => {
+    return [GoFunc("(*compiler).newScopeDepth.func1")] () => {
         scopeʗ1.depth--;
         scopeʗ1.variables = scopeʗ1.variables.slice(0, l);
         scopeʗ1.funcs = scopeʗ1.funcs.slice(0, m);
     };
 }
 
-} partial class gojq_package {
-
 internal partial struct compileFuncDef_varIndex /*dyn*/ {
     internal @string name;
     internal array<nint> index = new(2);
 }
 
-} partial class gojqᴛcompiler {
+internal static error compileFuncDef⁔(/*this*/ ж<compiler> Ꮡc, ж<FuncDef> Ꮡe, bool Δbuiltin) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var e = ref Ꮡe.DerefOrNull();
+    var visᴷ = new stackAppend<compileFuncDef_varIndex>();
 
-internal static error compileFuncDef(this ж<compiler> Ꮡc, ж<FuncDef> Ꮡe, bool Δbuiltin) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var e = ref Ꮡe.DerefOrNull();
-        var visᴷ = new stackAppend<compileFuncDef_varIndex>();
-
-        ж<scopeinfo> scope = default;
-        if (Δbuiltin) {
-            scope = c.builtinScope;
-        } else {
-            scope = c.scopes[len(c.scopes) - 1];
-        }
-        defer(Ꮡc.lazy(() => Ꮡ(new code(op: opjump, v: len(Ꮡc.Value.codes)))), ref ᒐ);
-        c.appendCodeInfo(e.Name);
-        scope.funcs = builtin.append(scope.funcs, Ꮡ(new funcinfo(e.Name, len(c.codes), len(e.Args))));
-        defer((slice<ж<scopeinfo>> scopes, slice<@string> variables) => {
-            (Ꮡc.Value.scopes, Ꮡc.Value.variables) = (scopes, variables);
-        }, Ꮡc.Value.scopes, Ꮡc.Value.variables, ref ᒐ);
-        c.variables = c.variables.slice(len(c.variables));
-        scope = c.newScope();
-        if (Δbuiltin) {
-            c.scopes = [c.builtinScope, scope];
-        } else {
-            c.scopes = builtin.append(c.scopes, scope);
-        }
-        var scopeʗ1 = scope;
-        defer(Ꮡc.lazy(() => Ꮡ(new code(op: opscope, v: new nint[]{scopeʗ1.id, scopeʗ1.variablecnt, len(Ꮡe.Value.Args)}.array()))), ref ᒐ);
-        if (len(e.Args) > 0) {
-            var vis = new slice<compileFuncDef_varIndex>(0, () => new(), len(e.Args));
-            ref var v = ref heap<array<nint>>(c.newVariable(), out var Ꮡv);
-            c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
-            foreach (var (_, arg) in range(e.Args)) {
-                if (arg[0] == '$') {
-                    c.appendCodeInfo(arg[1..]);
-                    ref var w = ref heap<array<nint>>(c.createVariable(arg[1..]), out var Ꮡw);
-                    c.append(Ꮡ(new code(op: opstore, v: w.Clone())));
-                    vis = builtin.append(visᴷ, vis, new compileFuncDef_varIndex(arg, w.Clone()));
-                } else {
-                    c.appendCodeInfo(arg);
-                    c.append(Ꮡ(new code(op: opstore, v: c.createVariable(arg))));
-                }
-            }
-            foreach (var (_, vᴛ1) in range(vis)) {
-                var w = vᴛ1.ΔClone();
-
-                c.append(Ꮡ(new code(op: opload, v: v.Clone())));
-                c.append(Ꮡ(new code(op: opexpbegin)));
-                c.append(Ꮡ(new code(op: opload, v: w.index.Clone())));
-                c.append(Ꮡ(new code(op: opcallpc)));
-                c.appendCodeInfo(w.name);
-                c.append(Ꮡ(new code(op: opstore, v: c.pushVariable(w.name))));
-                c.append(Ꮡ(new code(op: opexpend)));
-            }
-            c.append(Ꮡ(new code(op: opload, v: v.Clone())));
-        }
-        var err = Ꮡc.compile(e.Body); if (err != nil) {
-            return err;
-        }
-        c.appendCodeInfo("end of " + e.Name);
-        return default;
+    ж<scopeinfo> scope = default;
+    if (Δbuiltin) {
+        scope = c.builtinScope;
+    } else {
+        scope = c.scopes[len(c.scopes) - 1];
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    defer(Ꮡc.lazy([GoFunc("(*compiler).compileFuncDef.func1")] () => Ꮡ(new code(op: opjump, v: len(Ꮡc.Value.codes)))), ref ᒐ);
+    c.appendCodeInfo(e.Name);
+    scope.funcs = append(scope.funcs, Ꮡ(new funcinfo(e.Name, len(c.codes), len(e.Args))));
+    defer([GoFunc("(*compiler).compileFuncDef.func2")] (slice<ж<scopeinfo>> scopes, slice<@string> variables) => {
+        (Ꮡc.Value.scopes, Ꮡc.Value.variables) = (scopes, variables);
+    }, Ꮡc.Value.scopes, Ꮡc.Value.variables, ref ᒐ);
+    c.variables = c.variables.slice(len(c.variables));
+    scope = c.newScope();
+    if (Δbuiltin) {
+        c.scopes = [c.builtinScope, scope];
+    } else {
+        c.scopes = append(c.scopes, scope);
+    }
+    var scopeʗ1 = scope;
+    defer(Ꮡc.lazy([GoFunc("(*compiler).compileFuncDef.func3")] () => Ꮡ(new code(op: opscope, v: array<nint>([scopeʗ1.id, scopeʗ1.variablecnt, len(Ꮡe.Value.Args)])))), ref ᒐ);
+    if (len(e.Args) > 0) {
+        var vis = new slice<compileFuncDef_varIndex>(0, () => new(), len(e.Args));
+        ref var v = ref heap<array<nint>>(c.newVariable(), out var Ꮡv);
+        c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
+        foreach (var (_, arg) in range(e.Args)) {
+            if (arg[0] == '$') {
+                c.appendCodeInfo(arg[1..]);
+                ref var w = ref heap<array<nint>>(c.createVariable(arg[1..]), out var Ꮡw);
+                c.append(Ꮡ(new code(op: opstore, v: w.Clone())));
+                vis = append(visᴷ, vis, new compileFuncDef_varIndex(arg, w.Clone()));
+            } else {
+                c.appendCodeInfo(arg);
+                c.append(Ꮡ(new code(op: opstore, v: c.createVariable(arg))));
+            }
+        }
+        foreach (var (_, vᴛ1) in range(vis)) {
+            var w = vᴛ1.ΔClone();
 
-internal static error compileQuery(this ж<compiler> Ꮡc, ж<Query> Ꮡe) {
+            c.append(Ꮡ(new code(op: opload, v: v.Clone())));
+            c.append(Ꮡ(new code(op: opexpbegin)));
+            c.append(Ꮡ(new code(op: opload, v: w.index.Clone())));
+            c.append(Ꮡ(new code(op: opcallpc)));
+            c.appendCodeInfo(w.name);
+            c.append(Ꮡ(new code(op: opstore, v: c.pushVariable(w.name))));
+            c.append(Ꮡ(new code(op: opexpend)));
+        }
+        c.append(Ꮡ(new code(op: opload, v: v.Clone())));
+    }
+    var err = Ꮡc.compile(e.Body); if (err != nil) {
+        return err;
+    }
+    c.appendCodeInfo("end of " + e.Name);
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static error compileQuery⁔(/*this*/ ж<compiler> Ꮡc, ж<Query> Ꮡe) {
     ref var e = ref Ꮡe.DerefOrNull();
 
     foreach (var (_, fd) in range(e.FuncDefs)) {
@@ -502,55 +476,45 @@ internal static error compileQuery(this ж<compiler> Ꮡc, ж<Query> Ꮡe) {
 
 }
 
-internal static error compileComma(this ж<compiler> Ꮡc, ж<Query> l, ж<Query> r) {
-    GoFrame ᒐ = default;
-    try {
-        var setfork = Ꮡc.lazy(() => Ꮡ(new code(op: opfork, v: len(Ꮡc.Value.codes))));
-        var err = Ꮡc.compileQuery(l); if (err != nil) {
-            return err;
-        }
-        defer(Ꮡc.lazy(() => Ꮡ(new code(op: opjump, v: len(Ꮡc.Value.codes)))), ref ᒐ);
-        setfork();
-        return Ꮡc.compileQuery(r);
+internal static error compileComma⁔(/*this*/ ж<compiler> Ꮡc, ж<Query> l, ж<Query> r) { GoFrame ᒐ = default; try {
+    var setfork = Ꮡc.lazy([GoFunc("(*compiler).compileComma.func1")] () => Ꮡ(new code(op: opfork, v: len(Ꮡc.Value.codes))));
+    var err = Ꮡc.compileQuery(l); if (err != nil) {
+        return err;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    defer(Ꮡc.lazy([GoFunc("(*compiler).compileComma.func2")] () => Ꮡ(new code(op: opjump, v: len(Ꮡc.Value.codes)))), ref ᒐ);
+    setfork();
+    return Ꮡc.compileQuery(r);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static error compileAlt(this ж<compiler> Ꮡc, ж<Query> l, ж<Query> r) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static error compileAlt⁔(/*this*/ ж<compiler> Ꮡc, ж<Query> l, ж<Query> r) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        c.append(Ꮡ(new code(op: oppush, v: false)));
-        ref var found = ref heap<array<nint>>(c.newVariable(), out var Ꮡfound);
-        c.append(Ꮡ(new code(op: opstore, v: found.Clone())));
-        var setfork = Ꮡc.lazy(() => Ꮡ(new code(op: opfork, v: len(Ꮡc.Value.codes))));
-        var err = Ꮡc.compileQuery(l); if (err != nil) {
-            return err;
-        }
-        c.append(Ꮡ(new code(op: opdup)));
-        c.append(Ꮡ(new code(op: opjumpifnot, v: len(c.codes) + 4)));
-        c.append(Ꮡ(new code(op: oppush, v: true)));
-        c.append(Ꮡ(new code(op: opstore, v: found.Clone())));
-        defer(Ꮡc.lazy(() => Ꮡ(new code(op: opjump, v: len(Ꮡc.Value.codes)))), ref ᒐ);
-        c.append(Ꮡ(new code(op: oppop)));
-        c.append(Ꮡ(new code(op: opbacktrack)));
-        setfork();
-        c.append(Ꮡ(new code(op: opload, v: found.Clone())));
-        c.append(Ꮡ(new code(op: opjumpifnot, v: len(c.codes) + 3)));
-        c.append(Ꮡ(new code(op: opbacktrack)));
-        c.append(Ꮡ(new code(op: oppop)));
-        return Ꮡc.compileQuery(r);
+    c.append(Ꮡ(new code(op: oppush, v: false)));
+    ref var found = ref heap<array<nint>>(c.newVariable(), out var Ꮡfound);
+    c.append(Ꮡ(new code(op: opstore, v: found.Clone())));
+    var setfork = Ꮡc.lazy([GoFunc("(*compiler).compileAlt.func1")] () => Ꮡ(new code(op: opfork, v: len(Ꮡc.Value.codes))));
+    var err = Ꮡc.compileQuery(l); if (err != nil) {
+        return err;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    c.append(Ꮡ(new code(op: opdup)));
+    c.append(Ꮡ(new code(op: opjumpifnot, v: len(c.codes) + 4)));
+    c.append(Ꮡ(new code(op: oppush, v: true)));
+    c.append(Ꮡ(new code(op: opstore, v: found.Clone())));
+    defer(Ꮡc.lazy([GoFunc("(*compiler).compileAlt.func2")] () => Ꮡ(new code(op: opjump, v: len(Ꮡc.Value.codes)))), ref ᒐ);
+    c.append(Ꮡ(new code(op: oppop)));
+    c.append(Ꮡ(new code(op: opbacktrack)));
+    setfork();
+    c.append(Ꮡ(new code(op: opload, v: found.Clone())));
+    c.append(Ꮡ(new code(op: opjumpifnot, v: len(c.codes) + 3)));
+    c.append(Ꮡ(new code(op: opbacktrack)));
+    c.append(Ꮡ(new code(op: oppop)));
+    return Ꮡc.compileQuery(r);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 // Hoisted @string literals (single allocation; Go keeps these in RODATA)
 private static readonly object setpathˢ = (@string)"setpath"u8;
 
-internal static error compileQueryUpdate(this ж<compiler> Ꮡc, ж<Query> Ꮡl, ж<Query> r, Operator op) {
+internal static error compileQueryUpdate⁔(/*this*/ ж<compiler> Ꮡc, ж<Query> Ꮡl, ж<Query> r, Operator op) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var l = ref Ꮡl.DerefOrNull();
 
@@ -565,7 +529,7 @@ internal static error compileQueryUpdate(this ж<compiler> Ꮡc, ж<Query> Ꮡl,
             }
             c.append(Ꮡ(new code(op: oppush, v: xs)));
             c.append(Ꮡ(new code(op: opload, v: v.Clone())));
-            c.append(Ꮡ(new code(op: opcall, v: new any[]{(internalFuncs["setpath"].callback).OrTypedNilFunc(), (nint)2, setpathˢ}.array())));
+            c.append(Ꮡ(new code(op: opcall, v: array<any>([(internalFuncs["setpath"].callback).OrTypedNilFunc(), (nint)2, setpathˢ]))));
             return default;
         }
         fallthrough = true;
@@ -608,62 +572,57 @@ internal static error compileQueryUpdate(this ж<compiler> Ꮡc, ж<Query> Ꮡl,
 
 }
 
-internal static error compileBind(this ж<compiler> Ꮡc, ж<Query> l, ж<Query> r, slice<ж<Pattern>> patterns) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static error compileBind⁔(/*this*/ ж<compiler> Ꮡc, ж<Query> l, ж<Query> r, slice<ж<Pattern>> patterns) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
-        c.append(Ꮡ(new code(op: opdup)));
-        c.append(Ꮡ(new code(op: opexpbegin)));
-        {
-            var err = Ꮡc.compileQuery(l); if (err != nil) {
-                return err;
-            }
+    defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+    c.append(Ꮡ(new code(op: opdup)));
+    c.append(Ꮡ(new code(op: opexpbegin)));
+    {
+        var err = Ꮡc.compileQuery(l); if (err != nil) {
+            return err;
         }
-        ref var pc = ref heap(new nint(), out var Ꮡpc);
-        slice<array<nint>> vs = default;
-        foreach (var (i, p) in range(patterns)) {
-            ref var pcc = ref heap(new nint(), out var Ꮡpcc);
-            error err = default;
-            if (i < len(patterns) - 1) {
-                defer(Ꮡc.lazy(() => Ꮡ(new code(op: opforkalt, v: Ꮡpcc.Value))), ref ᒐ);
-            }
-            if (0 < i) {
-                foreach (var (_, vᴛ1) in range(vs)) {
-                    ref var v = ref heap(new array<nint>(2), out var Ꮡv);
-                    v = vᴛ1.Clone();
-
-                    c.append(Ꮡ(new code(op: oppush, v: default)));
-                    c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
-                }
-            }
-            (vs, err) = Ꮡc.compilePattern(GoReflect.WithElemDims(vs[..0], 2), p); if (err != nil) {
-                return err;
-            }
-            if (i < len(patterns) - 1) {
-                defer(Ꮡc.lazy(() => Ꮡ(new code(op: opjump, v: Ꮡpc.Value))), ref ᒐ);
-                pcc = len(c.codes);
-            }
-        }
-        if (len(patterns) > 1) {
-            pc = len(c.codes);
-        }
-        if (len(patterns) == 1 && c.codes[len(c.codes) - 2].op == opexpbegin) {
-            c.codes[len(c.codes) - 2].op = opnop;
-        } else {
-            c.append(Ꮡ(new code(op: opexpend)));
-        }
-        return Ꮡc.compileQuery(r);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    ref var pc = ref heap(new nint(), out var Ꮡpc);
+    slice<array<nint>> vs = default;
+    foreach (var (i, p) in range(patterns)) {
+        ref var pcc = ref heap(new nint(), out var Ꮡpcc);
+        error err = default;
+        if (i < len(patterns) - 1) {
+            defer(Ꮡc.lazy([GoFunc("(*compiler).compileBind.func1")] () => Ꮡ(new code(op: opforkalt, v: Ꮡpcc.Value))), ref ᒐ);
+        }
+        if (0 < i) {
+            foreach (var (_, vᴛ1) in range(vs)) {
+                ref var v = ref heap(new array<nint>(2), out var Ꮡv);
+                v = vᴛ1.Clone();
+
+                c.append(Ꮡ(new code(op: oppush, v: default)));
+                c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
+            }
+        }
+        (vs, err) = Ꮡc.compilePattern(GoReflect.WithElemDims(vs[..0], 2), p); if (err != nil) {
+            return err;
+        }
+        if (i < len(patterns) - 1) {
+            defer(Ꮡc.lazy([GoFunc("(*compiler).compileBind.func2")] () => Ꮡ(new code(op: opjump, v: Ꮡpc.Value))), ref ᒐ);
+            pcc = len(c.codes);
+        }
+    }
+    if (len(patterns) > 1) {
+        pc = len(c.codes);
+    }
+    if (len(patterns) == 1 && c.codes[len(c.codes) - 2].op == opexpbegin) {
+        c.codes[len(c.codes) - 2].op = opnop;
+    } else {
+        c.append(Ꮡ(new code(op: opexpend)));
+    }
+    return Ꮡc.compileQuery(r);
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 // Hoisted @string literals (single allocation; Go keeps these in RODATA)
 private static readonly object indexˢ = (@string)"_index"u8;
 
-internal static (slice<array<nint>>, error) compilePattern(this ж<compiler> Ꮡc, slice<array<nint>> vs, ж<Pattern> Ꮡp) {
+internal static (slice<array<nint>>, error) compilePattern⁔(/*this*/ ж<compiler> Ꮡc, slice<array<nint>> vs, ж<Pattern> Ꮡp) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var p = ref Ꮡp.DerefOrNull();
 
@@ -672,7 +631,7 @@ internal static (slice<array<nint>>, error) compilePattern(this ж<compiler> Ꮡ
     if (p.Name != ""u8) {
         ref var v = ref heap<array<nint>>(c.pushVariable(p.Name), out var Ꮡv);
         c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
-        return (builtin.append(vs, v.Clone()), default);
+        return (append(vs, v.Clone()), default);
     } else if (len(p.Array) > 0) {
         ref var v = ref heap<array<nint>>(c.newVariable(), out var Ꮡv);
         c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
@@ -714,7 +673,7 @@ internal static (slice<array<nint>>, error) compilePattern(this ж<compiler> Ꮡ
             } else {
                 c.append(Ꮡ(new code(op: opload, v: v.Clone())));
                 c.append(Ꮡ(new code(op: oppush, v: default)));
-                c.append(Ꮡ(new code(op: opcall, v: new any[]{(internalFuncs["_index"].callback).OrTypedNilFunc(), (nint)2, indexˢ}.array())));
+                c.append(Ꮡ(new code(op: opcall, v: array<any>([(internalFuncs["_index"].callback).OrTypedNilFunc(), (nint)2, indexˢ]))));
             }
             if (name != ""u8) {
                 if (kv.Val != nil) {
@@ -736,183 +695,163 @@ internal static (slice<array<nint>>, error) compilePattern(this ж<compiler> Ꮡ
     }
 }
 
-internal static error compileIf(this ж<compiler> Ꮡc, ж<If> Ꮡe) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var e = ref Ꮡe.DerefOrNull();
+internal static error compileIf⁔(/*this*/ ж<compiler> Ꮡc, ж<If> Ꮡe) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var e = ref Ꮡe.DerefOrNull();
 
-        c.appendCodeInfo(Ꮡe.OrTypedNil());
-        c.append(Ꮡ(new code(op: opdup)));
-        c.append(Ꮡ(new code(op: opexpbegin)));
-        nint pc = len(c.codes);
-        var f = c.newScopeDepth();
-        {
-            var err = Ꮡc.compileQuery(e.Cond); if (err != nil) {
-                return err;
-            }
-        }
-        f();
-        if (pc == len(c.codes)) {
-            c.codes = c.codes.slice(0, pc - 1);
-        } else {
-            c.append(Ꮡ(new code(op: opexpend)));
-        }
-        nint pcc = len(c.codes);
-        var setjumpifnot = Ꮡc.lazy(() => Ꮡ(new code(op: opjumpifnot, v: len(Ꮡc.Value.codes))));
-        f = c.newScopeDepth();
-        {
-            var err = Ꮡc.compileQuery(e.Then); if (err != nil) {
-                return err;
-            }
-        }
-        f();
-        defer(Ꮡc.lazy(() => Ꮡ(new code(op: opjump, v: len(Ꮡc.Value.codes)))), ref ᒐ);
-        setjumpifnot();
-        if (len(e.Elif) > 0) {
-            return Ꮡc.compileIf(Ꮡ(new If(e.Elif[0].Cond, e.Elif[0].Then, e.Elif[1..], e.Else)));
-        }
-        if (e.Else != nil) {
-            defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
-            defer(() => {
-                if (pcc + 4 == len(Ꮡc.Value.codes) && Ꮡc.Value.codes[pcc + 1] != nil && Ꮡc.Value.codes[pcc + 1].op == opconst && Ꮡc.Value.codes[pcc + 3] != nil && Ꮡc.Value.codes[pcc + 3].op == opconst) {
-                    Ꮡc.Value.codes[pc - 2].op = opnop;
-                    Ꮡc.Value.codes[pcc + 1].op = oppush;
-                    Ꮡc.Value.codes[pcc + 3].op = oppush;
-                }
-            }, ref ᒐ);
-            return Ꮡc.compileQuery(e.Else);
-        }
-        return default;
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static error compileTry(this ж<compiler> Ꮡc, ж<Try> Ꮡe) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var e = ref Ꮡe.DerefOrNull();
-
-        c.appendCodeInfo(Ꮡe.OrTypedNil());
-        var setforktrybegin = Ꮡc.lazy(() => Ꮡ(new code(op: opforktrybegin, v: len(Ꮡc.Value.codes))));
-        var f = c.newScopeDepth();
-        var err = Ꮡc.compileQuery(e.Body); if (err != nil) {
+    c.appendCodeInfo(Ꮡe.OrTypedNil());
+    c.append(Ꮡ(new code(op: opdup)));
+    c.append(Ꮡ(new code(op: opexpbegin)));
+    nint pc = len(c.codes);
+    var f = c.newScopeDepth();
+    {
+        var err = Ꮡc.compileQuery(e.Cond); if (err != nil) {
             return err;
         }
-        f();
-        c.append(Ꮡ(new code(op: opforktryend)));
-        defer(Ꮡc.lazy(() => Ꮡ(new code(op: opjump, v: len(Ꮡc.Value.codes)))), ref ᒐ);
-        setforktrybegin();
-        if (e.Catch != nil) {
-            defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
-            return Ꮡc.compileQuery(e.Catch);
-        }
-        c.append(Ꮡ(new code(op: opbacktrack)));
-        return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-internal static error compileReduce(this ж<compiler> Ꮡc, ж<Reduce> Ꮡe) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var e = ref Ꮡe.DerefOrNull();
-
-        c.appendCodeInfo(Ꮡe.OrTypedNil());
+    f();
+    if (pc == len(c.codes)) {
+        c.codes = c.codes.slice(0, pc - 1);
+    } else {
+        c.append(Ꮡ(new code(op: opexpend)));
+    }
+    nint pcc = len(c.codes);
+    var setjumpifnot = Ꮡc.lazy([GoFunc("(*compiler).compileIf.func1")] () => Ꮡ(new code(op: opjumpifnot, v: len(Ꮡc.Value.codes))));
+    f = c.newScopeDepth();
+    {
+        var err = Ꮡc.compileQuery(e.Then); if (err != nil) {
+            return err;
+        }
+    }
+    f();
+    defer(Ꮡc.lazy([GoFunc("(*compiler).compileIf.func2")] () => Ꮡ(new code(op: opjump, v: len(Ꮡc.Value.codes)))), ref ᒐ);
+    setjumpifnot();
+    if (len(e.Elif) > 0) {
+        return Ꮡc.compileIf(Ꮡ(new If(e.Elif[0].Cond, e.Elif[0].Then, e.Elif[1..], e.Else)));
+    }
+    if (e.Else != nil) {
         defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
-        c.append(Ꮡ(new code(op: opdup)));
-        ref var v = ref heap<array<nint>>(c.newVariable(), out var Ꮡv);
-        var f = c.newScopeDepth();
-        {
-            var err = Ꮡc.compileQuery(e.Start); if (err != nil) {
-                return err;
+        defer([GoFunc("(*compiler).compileIf.func3")] () => {
+            if (pcc + 4 == len(Ꮡc.Value.codes) && Ꮡc.Value.codes[pcc + 1] != nil && Ꮡc.Value.codes[pcc + 1].op == opconst && Ꮡc.Value.codes[pcc + 3] != nil && Ꮡc.Value.codes[pcc + 3].op == opconst) {
+                Ꮡc.Value.codes[pc - 2].op = opnop;
+                Ꮡc.Value.codes[pcc + 1].op = oppush;
+                Ꮡc.Value.codes[pcc + 3].op = oppush;
             }
-        }
-        f();
-        c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
-        var setfork = Ꮡc.lazy(() => Ꮡ(new code(op: opfork, v: len(Ꮡc.Value.codes))));
-        {
-            var err = Ꮡc.compileQuery(e.Query); if (err != nil) {
-                return err;
-            }
-        }
-        {
-            var (_, err) = Ꮡc.compilePattern(default, e.Pattern); if (err != nil) {
-                return err;
-            }
-        }
-        c.append(Ꮡ(new code(op: opload, v: v.Clone())));
-        f = c.newScopeDepth();
-        {
-            var err = Ꮡc.compileQuery(e.Update); if (err != nil) {
-                return err;
-            }
-        }
-        f();
-        c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
-        c.append(Ꮡ(new code(op: opbacktrack)));
-        setfork();
-        c.append(Ꮡ(new code(op: oppop)));
-        c.append(Ꮡ(new code(op: opload, v: v.Clone())));
-        return default;
+        }, ref ᒐ);
+        return Ꮡc.compileQuery(e.Else);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static error compileForeach(this ж<compiler> Ꮡc, ж<Foreach> Ꮡe) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var e = ref Ꮡe.DerefOrNull();
+internal static error compileTry⁔(/*this*/ ж<compiler> Ꮡc, ж<Try> Ꮡe) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var e = ref Ꮡe.DerefOrNull();
 
-        c.appendCodeInfo(Ꮡe.OrTypedNil());
+    c.appendCodeInfo(Ꮡe.OrTypedNil());
+    var setforktrybegin = Ꮡc.lazy([GoFunc("(*compiler).compileTry.func1")] () => Ꮡ(new code(op: opforktrybegin, v: len(Ꮡc.Value.codes))));
+    var f = c.newScopeDepth();
+    var err = Ꮡc.compileQuery(e.Body); if (err != nil) {
+        return err;
+    }
+    f();
+    c.append(Ꮡ(new code(op: opforktryend)));
+    defer(Ꮡc.lazy([GoFunc("(*compiler).compileTry.func2")] () => Ꮡ(new code(op: opjump, v: len(Ꮡc.Value.codes)))), ref ᒐ);
+    setforktrybegin();
+    if (e.Catch != nil) {
         defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
-        c.append(Ꮡ(new code(op: opdup)));
-        ref var v = ref heap<array<nint>>(c.newVariable(), out var Ꮡv);
-        var f = c.newScopeDepth();
-        {
-            var err = Ꮡc.compileQuery(e.Start); if (err != nil) {
-                return err;
-            }
-        }
-        f();
-        c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
-        {
-            var err = Ꮡc.compileQuery(e.Query); if (err != nil) {
-                return err;
-            }
-        }
-        {
-            var (_, err) = Ꮡc.compilePattern(default, e.Pattern); if (err != nil) {
-                return err;
-            }
-        }
-        c.append(Ꮡ(new code(op: opload, v: v.Clone())));
-        f = c.newScopeDepth();
-        {
-            var err = Ꮡc.compileQuery(e.Update); if (err != nil) {
-                return err;
-            }
-        }
-        f();
-        c.append(Ꮡ(new code(op: opdup)));
-        c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
-        if (e.Extract != nil) {
-            defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
-            return Ꮡc.compileQuery(e.Extract);
-        }
-        return default;
+        return Ꮡc.compileQuery(e.Catch);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    c.append(Ꮡ(new code(op: opbacktrack)));
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static error compileLabel(this ж<compiler> Ꮡc, ж<Label> Ꮡe) {
+internal static error compileReduce⁔(/*this*/ ж<compiler> Ꮡc, ж<Reduce> Ꮡe) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var e = ref Ꮡe.DerefOrNull();
+
+    c.appendCodeInfo(Ꮡe.OrTypedNil());
+    defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+    c.append(Ꮡ(new code(op: opdup)));
+    ref var v = ref heap<array<nint>>(c.newVariable(), out var Ꮡv);
+    var f = c.newScopeDepth();
+    {
+        var err = Ꮡc.compileQuery(e.Start); if (err != nil) {
+            return err;
+        }
+    }
+    f();
+    c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
+    var setfork = Ꮡc.lazy([GoFunc("(*compiler).compileReduce.func1")] () => Ꮡ(new code(op: opfork, v: len(Ꮡc.Value.codes))));
+    {
+        var err = Ꮡc.compileQuery(e.Query); if (err != nil) {
+            return err;
+        }
+    }
+    {
+        var (_, err) = Ꮡc.compilePattern(default, e.Pattern); if (err != nil) {
+            return err;
+        }
+    }
+    c.append(Ꮡ(new code(op: opload, v: v.Clone())));
+    f = c.newScopeDepth();
+    {
+        var err = Ꮡc.compileQuery(e.Update); if (err != nil) {
+            return err;
+        }
+    }
+    f();
+    c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
+    c.append(Ꮡ(new code(op: opbacktrack)));
+    setfork();
+    c.append(Ꮡ(new code(op: oppop)));
+    c.append(Ꮡ(new code(op: opload, v: v.Clone())));
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static error compileForeach⁔(/*this*/ ж<compiler> Ꮡc, ж<Foreach> Ꮡe) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var e = ref Ꮡe.DerefOrNull();
+
+    c.appendCodeInfo(Ꮡe.OrTypedNil());
+    defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+    c.append(Ꮡ(new code(op: opdup)));
+    ref var v = ref heap<array<nint>>(c.newVariable(), out var Ꮡv);
+    var f = c.newScopeDepth();
+    {
+        var err = Ꮡc.compileQuery(e.Start); if (err != nil) {
+            return err;
+        }
+    }
+    f();
+    c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
+    {
+        var err = Ꮡc.compileQuery(e.Query); if (err != nil) {
+            return err;
+        }
+    }
+    {
+        var (_, err) = Ꮡc.compilePattern(default, e.Pattern); if (err != nil) {
+            return err;
+        }
+    }
+    c.append(Ꮡ(new code(op: opload, v: v.Clone())));
+    f = c.newScopeDepth();
+    {
+        var err = Ꮡc.compileQuery(e.Update); if (err != nil) {
+            return err;
+        }
+    }
+    f();
+    c.append(Ꮡ(new code(op: opdup)));
+    c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
+    if (e.Extract != nil) {
+        defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+        return Ꮡc.compileQuery(e.Extract);
+    }
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static error compileLabel⁔(/*this*/ ж<compiler> Ꮡc, ж<Label> Ꮡe) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var e = ref Ꮡe.DerefOrNull();
 
@@ -925,7 +864,7 @@ internal static error compileLabel(this ж<compiler> Ꮡc, ж<Label> Ꮡe) {
 // Hoisted @string literals (single allocation; Go keeps these in RODATA)
 private static readonly object breakˢ = (@string)"_break"u8;
 
-internal static error compileBreak(this ref compiler c, @string label) {
+internal static error compileBreak⁔(/*this*/ ref compiler c, @string label) {
     ref var v = ref heap<array<nint>>(out var Ꮡv);
     (v, var err) = c.lookupVariable("$%" + label[1..]);
     if (err != nil) {
@@ -933,107 +872,98 @@ internal static error compileBreak(this ref compiler c, @string label) {
     }
     c.append(Ꮡ(new code(op: oppop)));
     c.append(Ꮡ(new code(op: opload, v: v.Clone())));
-    c.append(Ꮡ(new code(op: opcall, v: new any[]{(funcBreak(label)).OrTypedNilFunc(), (nint)0, breakˢ}.array())));
+    c.append(Ꮡ(new code(op: opcall, v: array<any>([(funcBreak(label)).OrTypedNilFunc(), (nint)0, breakˢ]))));
     return default;
 }
 
-} partial class gojq_package {
-
 internal static Func<any, slice<any>, any> funcBreak(@string label) {
-    return (any v, slice<any> _) => Ꮡ(new breakError(label, v));
+    return [GoFunc("funcBreak.func1")] (any v, slice<any> _) => Ꮡ(new breakError(label, v));
 }
 
-} partial class gojqᴛcompiler {
+internal static error compileTerm⁔(/*this*/ ж<compiler> Ꮡc, ж<Term> Ꮡe) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var e = ref Ꮡe.DerefOrNull();
 
-internal static error compileTerm(this ж<compiler> Ꮡc, ж<Term> Ꮡe) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var e = ref Ꮡe.DerefOrNull();
-
-        if (len(e.SuffixList) > 0) {
-            var s = e.SuffixList[len(e.SuffixList) - 1];
-            ref var t = ref heap<Term>(e, out var Ꮡt);
-            t.SuffixList = t.SuffixList.slice(0, len(e.SuffixList) - 1);
-            return Ꮡc.compileTermSuffix(Ꮡt, s);
-        }
-        switch (e.Type) {
-        case var ᴛ when ᴛ == TermTypeIdentity: {
-            return default;
-        }
-        case var ᴛ when ᴛ == TermTypeRecurse: {
-            return Ꮡc.compileFunc(Ꮡ(new Func(Name: "recurse")));
-        }
-        case var ᴛ when ᴛ == TermTypeNull: {
-            c.append(Ꮡ(new code(op: opconst, v: default)));
-            return default;
-        }
-        case var ᴛ when ᴛ == TermTypeTrue: {
-            c.append(Ꮡ(new code(op: opconst, v: true)));
-            return default;
-        }
-        case var ᴛ when ᴛ == TermTypeFalse: {
-            c.append(Ꮡ(new code(op: opconst, v: false)));
-            return default;
-        }
-        case var ᴛ when ᴛ == TermTypeIndex: {
-            return Ꮡc.compileIndex(Ꮡ(new Term(Type: TermTypeIdentity)), e.Index);
-        }
-        case var ᴛ when ᴛ == TermTypeFunc: {
-            return Ꮡc.compileFunc(e.Func);
-        }
-        case var ᴛ when ᴛ == TermTypeObject: {
-            return Ꮡc.compileObject(e.Object);
-        }
-        case var ᴛ when ᴛ == TermTypeArray: {
-            return Ꮡc.compileArray(e.Array);
-        }
-        case var ᴛ when ᴛ == TermTypeNumber: {
-            c.append(Ꮡ(new code(op: opconst, v: toNumber(e.Number))));
-            return default;
-        }
-        case var ᴛ when ᴛ == TermTypeUnary: {
-            return Ꮡc.compileUnary(e.Unary);
-        }
-        case var ᴛ when ᴛ == TermTypeFormat: {
-            return Ꮡc.compileFormat(e.Format, e.Str);
-        }
-        case var ᴛ when ᴛ == TermTypeString: {
-            return Ꮡc.compileString(e.Str, nil);
-        }
-        case var ᴛ when ᴛ == TermTypeIf: {
-            return Ꮡc.compileIf(e.If);
-        }
-        case var ᴛ when ᴛ == TermTypeTry: {
-            return Ꮡc.compileTry(e.Try);
-        }
-        case var ᴛ when ᴛ == TermTypeReduce: {
-            return Ꮡc.compileReduce(e.Reduce);
-        }
-        case var ᴛ when ᴛ == TermTypeForeach: {
-            return Ꮡc.compileForeach(e.Foreach);
-        }
-        case var ᴛ when ᴛ == TermTypeLabel: {
-            return Ꮡc.compileLabel(e.Label);
-        }
-        case var ᴛ when ᴛ == TermTypeBreak: {
-            return c.compileBreak(e.Break);
-        }
-        case var ᴛ when ᴛ == TermTypeQuery: {
-            defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
-            return Ꮡc.compileQuery(e.Query);
-        }
-        default: {
-            throw panic("invalid term: " + e.String());
-            break;
-        }}
-
+    if (len(e.SuffixList) > 0) {
+        var s = e.SuffixList[len(e.SuffixList) - 1];
+        ref var t = ref heap<Term>(e, out var Ꮡt);
+        t.SuffixList = t.SuffixList.slice(0, len(e.SuffixList) - 1);
+        return Ꮡc.compileTermSuffix(Ꮡt, s);
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    switch (e.Type) {
+    case var ᴛ when ᴛ == TermTypeIdentity: {
+        return default;
+    }
+    case var ᴛ when ᴛ == TermTypeRecurse: {
+        return Ꮡc.compileFunc(Ꮡ(new Func(Name: "recurse")));
+    }
+    case var ᴛ when ᴛ == TermTypeNull: {
+        c.append(Ꮡ(new code(op: opconst, v: default)));
+        return default;
+    }
+    case var ᴛ when ᴛ == TermTypeTrue: {
+        c.append(Ꮡ(new code(op: opconst, v: true)));
+        return default;
+    }
+    case var ᴛ when ᴛ == TermTypeFalse: {
+        c.append(Ꮡ(new code(op: opconst, v: false)));
+        return default;
+    }
+    case var ᴛ when ᴛ == TermTypeIndex: {
+        return Ꮡc.compileIndex(Ꮡ(new Term(Type: TermTypeIdentity)), e.Index);
+    }
+    case var ᴛ when ᴛ == TermTypeFunc: {
+        return Ꮡc.compileFunc(e.Func);
+    }
+    case var ᴛ when ᴛ == TermTypeObject: {
+        return Ꮡc.compileObject(e.Object);
+    }
+    case var ᴛ when ᴛ == TermTypeArray: {
+        return Ꮡc.compileArray(e.Array);
+    }
+    case var ᴛ when ᴛ == TermTypeNumber: {
+        c.append(Ꮡ(new code(op: opconst, v: toNumber(e.Number))));
+        return default;
+    }
+    case var ᴛ when ᴛ == TermTypeUnary: {
+        return Ꮡc.compileUnary(e.Unary);
+    }
+    case var ᴛ when ᴛ == TermTypeFormat: {
+        return Ꮡc.compileFormat(e.Format, e.Str);
+    }
+    case var ᴛ when ᴛ == TermTypeString: {
+        return Ꮡc.compileString(e.Str, nil);
+    }
+    case var ᴛ when ᴛ == TermTypeIf: {
+        return Ꮡc.compileIf(e.If);
+    }
+    case var ᴛ when ᴛ == TermTypeTry: {
+        return Ꮡc.compileTry(e.Try);
+    }
+    case var ᴛ when ᴛ == TermTypeReduce: {
+        return Ꮡc.compileReduce(e.Reduce);
+    }
+    case var ᴛ when ᴛ == TermTypeForeach: {
+        return Ꮡc.compileForeach(e.Foreach);
+    }
+    case var ᴛ when ᴛ == TermTypeLabel: {
+        return Ꮡc.compileLabel(e.Label);
+    }
+    case var ᴛ when ᴛ == TermTypeBreak: {
+        return c.compileBreak(e.Break);
+    }
+    case var ᴛ when ᴛ == TermTypeQuery: {
+        defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+        return Ꮡc.compileQuery(e.Query);
+    }
+    default: {
+        throw panic("invalid term: " + e.String());
+        break;
+    }}
 
-internal static error compileIndex(this ж<compiler> Ꮡc, ж<Term> e, ж<Index> Ꮡx) {
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+internal static error compileIndex⁔(/*this*/ ж<compiler> Ꮡc, ж<Term> e, ж<Index> Ꮡx) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var x = ref Ꮡx.DerefOrNull();
 
@@ -1061,7 +991,7 @@ internal static error compileIndex(this ж<compiler> Ꮡc, ж<Term> e, ж<Index>
     return Ꮡc.compileCall("_slice", [Ꮡ(new Query(Term: e)), x.End, x.Start]);
 }
 
-internal static error compileFunc(this ж<compiler> Ꮡc, ж<Func> Ꮡe) {
+internal static error compileFunc⁔(/*this*/ ж<compiler> Ꮡc, ж<Func> Ꮡe) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var e = ref Ꮡe.DerefOrNull();
 
@@ -1158,7 +1088,7 @@ internal static error compileFunc(this ж<compiler> Ꮡc, ж<Func> Ꮡe) {
             }
             case {} when exprᴛ2 == "builtins"u8: {
                 return Ꮡc.compileCallInternal(
-                    new any[]{Ꮡc.funcBuiltins, (nint)0, e.Name}.array(),
+                    array<any>([Ꮡc.funcBuiltins, (nint)0, e.Name]),
                     e.Args,
                     true,
                     -1);
@@ -1168,20 +1098,20 @@ internal static error compileFunc(this ж<compiler> Ꮡc, ж<Func> Ꮡe) {
                     return new inputNotAllowedErrorжerror(Ꮡ(new inputNotAllowedError()));
                 }
                 return Ꮡc.compileCallInternal(
-                    new any[]{Ꮡc.funcInput, (nint)0, e.Name}.array(),
+                    array<any>([Ꮡc.funcInput, (nint)0, e.Name]),
                     e.Args,
                     true,
                     -1);
             }
             case {} when exprᴛ2 == "modulemeta"u8: {
                 return Ꮡc.compileCallInternal(
-                    new any[]{Ꮡc.funcModulemeta, (nint)0, e.Name}.array(),
+                    array<any>([Ꮡc.funcModulemeta, (nint)0, e.Name]),
                     e.Args,
                     true,
                     -1);
             }
             case {} when exprᴛ2 == "debug"u8: {
-                var setfork = Ꮡc.lazy(() => Ꮡ(new code(op: opfork, v: len(Ꮡc.Value.codes))));
+                var setfork = Ꮡc.lazy([GoFunc("(*compiler).compileFunc.func1")] () => Ꮡ(new code(op: opfork, v: len(Ꮡc.Value.codes))));
                 {
                     var err = Ꮡc.compileQuery(e.Args[0]); if (err != nil) {
                         return err;
@@ -1201,7 +1131,7 @@ internal static error compileFunc(this ж<compiler> Ꮡc, ж<Func> Ꮡe) {
             }
             case {} when exprᴛ2 == "_match"u8: {
                 return Ꮡc.compileCallInternal(
-                    new any[]{Ꮡc.funcMatch, len(e.Args), e.Name}.array(),
+                    array<any>([Ꮡc.funcMatch, len(e.Args), e.Name]),
                     e.Args,
                     true,
                     -1);
@@ -1215,7 +1145,7 @@ internal static error compileFunc(this ж<compiler> Ꮡc, ж<Func> Ꮡe) {
     {
         var (fn, ok) = c.customFuncs[e.Name, ꟷ]; if (ok && fn.accept(len(e.Args))) {
             var err = Ꮡc.compileCallInternal(
-                new any[]{(fn.callback).OrTypedNilFunc(), len(e.Args), e.Name}.array(),
+                array<any>([(fn.callback).OrTypedNilFunc(), len(e.Args), e.Name]),
                 e.Args,
                 true,
                 -1); if (err != nil) {
@@ -1234,191 +1164,172 @@ internal static error compileFunc(this ж<compiler> Ꮡc, ж<Func> Ꮡe) {
 private static readonly object allocatorˢ = (@string)"_allocator"u8;
 private static readonly object setpathˢ2 = (@string)"_setpath"u8;
 
-internal static void compileAssign(this ж<compiler> Ꮡc) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static void compileAssign⁔(/*this*/ ж<compiler> Ꮡc) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        defer(Ꮡc.appendBuiltin("_assign", 2), ref ᒐ);
-        var scope = c.newScope();
-        ref var v = ref heap<array<nint>>(out var Ꮡv);
-        v = new nint[]{scope.id, 0}.array();
-        ref var p = ref heap<array<nint>>(out var Ꮡp);
-        p = new nint[]{scope.id, 1}.array();
-        ref var x = ref heap<array<nint>>(out var Ꮡx);
-        x = new nint[]{scope.id, 2}.array();
-        ref var a = ref heap<array<nint>>(out var Ꮡa);
-        a = new nint[]{scope.id, 3}.array();
-        ref var w = ref heap<array<nint>>(out var Ꮡw);
-        w = new nint[]{scope.id, 4}.array();
-        ref var q = ref heap<array<nint>>(out var Ꮡq);
-        q = new nint[]{scope.id, 5}.array();
-        c.appends(
-            Ꮡ(new code(op: opscope, v: new nint[]{scope.id, 6, 2}.array())),
-            Ꮡ(new code(op: opstore, v: v.Clone())),
-            Ꮡ(new code(op: opstore, v: p.Clone())),
-            Ꮡ(new code(op: opstore, v: x.Clone())),
-            Ꮡ(new code(op: opload, v: v.Clone())),
-            Ꮡ(new code(op: opexpbegin)),
-            Ꮡ(new code(op: opload, v: x.Clone())),
-            Ꮡ(new code(op: opcallpc)),
-            Ꮡ(new code(op: opstore, v: x.Clone())),
-            Ꮡ(new code(op: opexpend)),
-            Ꮡ(new code(op: oppush, v: default)),
-            Ꮡ(new code(op: opcall, v: new any[]{funcAllocator, (nint)0, allocatorˢ}.array())),
-            Ꮡ(new code(op: opstore, v: a.Clone())),
-            Ꮡ(new code(op: opload, v: v.Clone())),
-            Ꮡ(new code(op: opfork, v: len(c.codes) + 30)),
-            Ꮡ(new code(op: opdup)),
-            Ꮡ(new code(op: opstore, v: w.Clone())),
-            Ꮡ(new code(op: oppathbegin)),
-            Ꮡ(new code(op: opload, v: p.Clone())),
-            Ꮡ(new code(op: opcallpc)),
-            Ꮡ(new code(op: opload, v: w.Clone())),
-            Ꮡ(new code(op: oppathend)),
-            Ꮡ(new code(op: opstore, v: q.Clone())),
-            Ꮡ(new code(op: opload, v: a.Clone())),
-            Ꮡ(new code(op: opload, v: x.Clone())),
-            Ꮡ(new code(op: opload, v: q.Clone())),
-            Ꮡ(new code(op: opload, v: w.Clone())),
-            Ꮡ(new code(op: opcall, v: new any[]{funcSetpathWithAllocator, (nint)3, setpathˢ2}.array())),
-            Ꮡ(new code(op: opstore, v: w.Clone())),
-            Ꮡ(new code(op: opbacktrack)),
-            Ꮡ(new code(op: oppop)),
-            Ꮡ(new code(op: opload, v: w.Clone())),
-            Ꮡ(new code(op: opret)));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    defer(Ꮡc.appendBuiltin("_assign", 2), ref ᒐ);
+    var scope = c.newScope();
+    ref var v = ref heap<array<nint>>(out var Ꮡv);
+    v = array<nint>([scope.id, 0]);
+    ref var p = ref heap<array<nint>>(out var Ꮡp);
+    p = array<nint>([scope.id, 1]);
+    ref var x = ref heap<array<nint>>(out var Ꮡx);
+    x = array<nint>([scope.id, 2]);
+    ref var a = ref heap<array<nint>>(out var Ꮡa);
+    a = array<nint>([scope.id, 3]);
+    ref var w = ref heap<array<nint>>(out var Ꮡw);
+    w = array<nint>([scope.id, 4]);
+    ref var q = ref heap<array<nint>>(out var Ꮡq);
+    q = array<nint>([scope.id, 5]);
+    c.appends(
+        Ꮡ(new code(op: opscope, v: array<nint>([scope.id, 6, 2]))),
+        Ꮡ(new code(op: opstore, v: v.Clone())),
+        Ꮡ(new code(op: opstore, v: p.Clone())),
+        Ꮡ(new code(op: opstore, v: x.Clone())),
+        Ꮡ(new code(op: opload, v: v.Clone())),
+        Ꮡ(new code(op: opexpbegin)),
+        Ꮡ(new code(op: opload, v: x.Clone())),
+        Ꮡ(new code(op: opcallpc)),
+        Ꮡ(new code(op: opstore, v: x.Clone())),
+        Ꮡ(new code(op: opexpend)),
+        Ꮡ(new code(op: oppush, v: default)),
+        Ꮡ(new code(op: opcall, v: array<any>([funcAllocator, (nint)0, allocatorˢ]))),
+        Ꮡ(new code(op: opstore, v: a.Clone())),
+        Ꮡ(new code(op: opload, v: v.Clone())),
+        Ꮡ(new code(op: opfork, v: len(c.codes) + 30)),
+        Ꮡ(new code(op: opdup)),
+        Ꮡ(new code(op: opstore, v: w.Clone())),
+        Ꮡ(new code(op: oppathbegin)),
+        Ꮡ(new code(op: opload, v: p.Clone())),
+        Ꮡ(new code(op: opcallpc)),
+        Ꮡ(new code(op: opload, v: w.Clone())),
+        Ꮡ(new code(op: oppathend)),
+        Ꮡ(new code(op: opstore, v: q.Clone())),
+        Ꮡ(new code(op: opload, v: a.Clone())),
+        Ꮡ(new code(op: opload, v: x.Clone())),
+        Ꮡ(new code(op: opload, v: q.Clone())),
+        Ꮡ(new code(op: opload, v: w.Clone())),
+        Ꮡ(new code(op: opcall, v: array<any>([funcSetpathWithAllocator, (nint)3, setpathˢ2]))),
+        Ꮡ(new code(op: opstore, v: w.Clone())),
+        Ꮡ(new code(op: opbacktrack)),
+        Ꮡ(new code(op: oppop)),
+        Ꮡ(new code(op: opload, v: w.Clone())),
+        Ꮡ(new code(op: opret)));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 // Hoisted @string literals (single allocation; Go keeps these in RODATA)
 private static readonly object getpathˢ = (@string)"getpath"u8;
 private static readonly object delpathsˢ = (@string)"_delpaths"u8;
 
-internal static void compileModify(this ж<compiler> Ꮡc) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static void compileModify⁔(/*this*/ ж<compiler> Ꮡc) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        defer(Ꮡc.appendBuiltin("_modify", 2), ref ᒐ);
-        var scope = c.newScope();
-        ref var v = ref heap<array<nint>>(out var Ꮡv);
-        v = new nint[]{scope.id, 0}.array();
-        ref var p = ref heap<array<nint>>(out var Ꮡp);
-        p = new nint[]{scope.id, 1}.array();
-        ref var f = ref heap<array<nint>>(out var Ꮡf);
-        f = new nint[]{scope.id, 2}.array();
-        ref var d = ref heap<array<nint>>(out var Ꮡd);
-        d = new nint[]{scope.id, 3}.array();
-        ref var a = ref heap<array<nint>>(out var Ꮡa);
-        a = new nint[]{scope.id, 4}.array();
-        ref var l = ref heap<array<nint>>(out var Ꮡl);
-        l = new nint[]{scope.id, 5}.array();
-        c.appends(
-            Ꮡ(new code(op: opscope, v: new nint[]{scope.id, 6, 2}.array())),
-            Ꮡ(new code(op: opstore, v: v.Clone())),
-            Ꮡ(new code(op: opstore, v: p.Clone())),
-            Ꮡ(new code(op: opstore, v: f.Clone())),
-            Ꮡ(new code(op: oppush, v: slice<any>([]))),
-            Ꮡ(new code(op: opstore, v: d.Clone())),
-            Ꮡ(new code(op: oppush, v: default)),
-            Ꮡ(new code(op: opcall, v: new any[]{funcAllocator, (nint)0, allocatorˢ}.array())),
-            Ꮡ(new code(op: opstore, v: a.Clone())),
-            Ꮡ(new code(op: opload, v: v.Clone())),
-            Ꮡ(new code(op: opfork, v: len(c.codes) + 39)),
-            Ꮡ(new code(op: oppathbegin)),
-            Ꮡ(new code(op: opload, v: p.Clone())),
-            Ꮡ(new code(op: opcallpc)),
-            Ꮡ(new code(op: opload, v: v.Clone())),
-            Ꮡ(new code(op: oppathend)),
-            Ꮡ(new code(op: opstore, v: p.Clone())),
-            Ꮡ(new code(op: opforklabel, v: l.Clone())),
-            Ꮡ(new code(op: opload, v: v.Clone())),
-            Ꮡ(new code(op: opfork, v: len(c.codes) + 36)),
-            Ꮡ(new code(op: oppop)),
-            Ꮡ(new code(op: opload, v: a.Clone())),
-            Ꮡ(new code(op: opload, v: p.Clone())),
-            Ꮡ(new code(op: opload, v: v.Clone())),
-            Ꮡ(new code(op: opcall, v: new any[]{(internalFuncs["getpath"].callback).OrTypedNilFunc(), (nint)1, getpathˢ}.array())),
-            Ꮡ(new code(op: opload, v: f.Clone())),
-            Ꮡ(new code(op: opcallpc)),
-            Ꮡ(new code(op: opload, v: p.Clone())),
-            Ꮡ(new code(op: opload, v: v.Clone())),
-            Ꮡ(new code(op: opcall, v: new any[]{funcSetpathWithAllocator, (nint)3, setpathˢ2}.array())),
-            Ꮡ(new code(op: opstore, v: v.Clone())),
-            Ꮡ(new code(op: opload, v: v.Clone())),
-            Ꮡ(new code(op: opfork, v: len(c.codes) + 34)),
-            Ꮡ(new code(op: opjump, v: len(c.codes) + 38)),
-            Ꮡ(new code(op: opload, v: l.Clone())),
-            Ꮡ(new code(op: opcall, v: new any[]{(funcBreak("")).OrTypedNilFunc(), (nint)0, breakˢ}.array())),
-            Ꮡ(new code(op: opload, v: p.Clone())),
-            Ꮡ(new code(op: opappend, v: d.Clone())),
-            Ꮡ(new code(op: opbacktrack)),
-            Ꮡ(new code(op: oppop)),
-            Ꮡ(new code(op: opload, v: a.Clone())),
-            Ꮡ(new code(op: opload, v: d.Clone())),
-            Ꮡ(new code(op: opload, v: v.Clone())),
-            Ꮡ(new code(op: opcall, v: new any[]{funcDelpathsWithAllocator, (nint)2, delpathsˢ}.array())),
-            Ꮡ(new code(op: opret)));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
+    defer(Ꮡc.appendBuiltin("_modify", 2), ref ᒐ);
+    var scope = c.newScope();
+    ref var v = ref heap<array<nint>>(out var Ꮡv);
+    v = array<nint>([scope.id, 0]);
+    ref var p = ref heap<array<nint>>(out var Ꮡp);
+    p = array<nint>([scope.id, 1]);
+    ref var f = ref heap<array<nint>>(out var Ꮡf);
+    f = array<nint>([scope.id, 2]);
+    ref var d = ref heap<array<nint>>(out var Ꮡd);
+    d = array<nint>([scope.id, 3]);
+    ref var a = ref heap<array<nint>>(out var Ꮡa);
+    a = array<nint>([scope.id, 4]);
+    ref var l = ref heap<array<nint>>(out var Ꮡl);
+    l = array<nint>([scope.id, 5]);
+    c.appends(
+        Ꮡ(new code(op: opscope, v: array<nint>([scope.id, 6, 2]))),
+        Ꮡ(new code(op: opstore, v: v.Clone())),
+        Ꮡ(new code(op: opstore, v: p.Clone())),
+        Ꮡ(new code(op: opstore, v: f.Clone())),
+        Ꮡ(new code(op: oppush, v: slice<any>([]))),
+        Ꮡ(new code(op: opstore, v: d.Clone())),
+        Ꮡ(new code(op: oppush, v: default)),
+        Ꮡ(new code(op: opcall, v: array<any>([funcAllocator, (nint)0, allocatorˢ]))),
+        Ꮡ(new code(op: opstore, v: a.Clone())),
+        Ꮡ(new code(op: opload, v: v.Clone())),
+        Ꮡ(new code(op: opfork, v: len(c.codes) + 39)),
+        Ꮡ(new code(op: oppathbegin)),
+        Ꮡ(new code(op: opload, v: p.Clone())),
+        Ꮡ(new code(op: opcallpc)),
+        Ꮡ(new code(op: opload, v: v.Clone())),
+        Ꮡ(new code(op: oppathend)),
+        Ꮡ(new code(op: opstore, v: p.Clone())),
+        Ꮡ(new code(op: opforklabel, v: l.Clone())),
+        Ꮡ(new code(op: opload, v: v.Clone())),
+        Ꮡ(new code(op: opfork, v: len(c.codes) + 36)),
+        Ꮡ(new code(op: oppop)),
+        Ꮡ(new code(op: opload, v: a.Clone())),
+        Ꮡ(new code(op: opload, v: p.Clone())),
+        Ꮡ(new code(op: opload, v: v.Clone())),
+        Ꮡ(new code(op: opcall, v: array<any>([(internalFuncs["getpath"].callback).OrTypedNilFunc(), (nint)1, getpathˢ]))),
+        Ꮡ(new code(op: opload, v: f.Clone())),
+        Ꮡ(new code(op: opcallpc)),
+        Ꮡ(new code(op: opload, v: p.Clone())),
+        Ꮡ(new code(op: opload, v: v.Clone())),
+        Ꮡ(new code(op: opcall, v: array<any>([funcSetpathWithAllocator, (nint)3, setpathˢ2]))),
+        Ꮡ(new code(op: opstore, v: v.Clone())),
+        Ꮡ(new code(op: opload, v: v.Clone())),
+        Ꮡ(new code(op: opfork, v: len(c.codes) + 34)),
+        Ꮡ(new code(op: opjump, v: len(c.codes) + 38)),
+        Ꮡ(new code(op: opload, v: l.Clone())),
+        Ꮡ(new code(op: opcall, v: array<any>([(funcBreak("")).OrTypedNilFunc(), (nint)0, breakˢ]))),
+        Ꮡ(new code(op: opload, v: p.Clone())),
+        Ꮡ(new code(op: opappend, v: d.Clone())),
+        Ꮡ(new code(op: opbacktrack)),
+        Ꮡ(new code(op: oppop)),
+        Ꮡ(new code(op: opload, v: a.Clone())),
+        Ꮡ(new code(op: opload, v: d.Clone())),
+        Ꮡ(new code(op: opload, v: v.Clone())),
+        Ꮡ(new code(op: opcall, v: array<any>([funcDelpathsWithAllocator, (nint)2, delpathsˢ]))),
+        Ꮡ(new code(op: opret)));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
-internal static void compileLast(this ж<compiler> Ꮡc) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
+internal static void compileLast⁔(/*this*/ ж<compiler> Ꮡc) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
 
-        defer(Ꮡc.appendBuiltin("_last", 1), ref ᒐ);
-        var scope = c.newScope();
-        ref var v = ref heap<array<nint>>(out var Ꮡv);
-        v = new nint[]{scope.id, 0}.array();
-        ref var g = ref heap<array<nint>>(out var Ꮡg);
-        g = new nint[]{scope.id, 1}.array();
-        ref var x = ref heap<array<nint>>(out var Ꮡx);
-        x = new nint[]{scope.id, 2}.array();
-        c.appends(
-            Ꮡ(new code(op: opscope, v: new nint[]{scope.id, 3, 1}.array())),
-            Ꮡ(new code(op: opstore, v: v.Clone())),
-            Ꮡ(new code(op: opstore, v: g.Clone())),
-            Ꮡ(new code(op: oppush, v: true)),
-            Ꮡ(new code(op: opstore, v: x.Clone())),
-            Ꮡ(new code(op: opload, v: v.Clone())),
-            Ꮡ(new code(op: opfork, v: len(c.codes) + 13)),
-            Ꮡ(new code(op: opload, v: g.Clone())),
-            Ꮡ(new code(op: opcallpc)),
-            Ꮡ(new code(op: opstore, v: v.Clone())),
-            Ꮡ(new code(op: oppush, v: false)),
-            Ꮡ(new code(op: opstore, v: x.Clone())),
-            Ꮡ(new code(op: opbacktrack)),
-            Ꮡ(new code(op: oppop)),
-            Ꮡ(new code(op: opload, v: x.Clone())),
-            Ꮡ(new code(op: opjumpifnot, v: len(c.codes) + 17)),
-            Ꮡ(new code(op: opbacktrack)),
-            Ꮡ(new code(op: opload, v: v.Clone())),
-            Ꮡ(new code(op: opret)));
-    }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); }
-    finally { ᒐ.Run(); }
-}
-
-} partial class gojq_package {
+    defer(Ꮡc.appendBuiltin("_last", 1), ref ᒐ);
+    var scope = c.newScope();
+    ref var v = ref heap<array<nint>>(out var Ꮡv);
+    v = array<nint>([scope.id, 0]);
+    ref var g = ref heap<array<nint>>(out var Ꮡg);
+    g = array<nint>([scope.id, 1]);
+    ref var x = ref heap<array<nint>>(out var Ꮡx);
+    x = array<nint>([scope.id, 2]);
+    c.appends(
+        Ꮡ(new code(op: opscope, v: array<nint>([scope.id, 3, 1]))),
+        Ꮡ(new code(op: opstore, v: v.Clone())),
+        Ꮡ(new code(op: opstore, v: g.Clone())),
+        Ꮡ(new code(op: oppush, v: true)),
+        Ꮡ(new code(op: opstore, v: x.Clone())),
+        Ꮡ(new code(op: opload, v: v.Clone())),
+        Ꮡ(new code(op: opfork, v: len(c.codes) + 13)),
+        Ꮡ(new code(op: opload, v: g.Clone())),
+        Ꮡ(new code(op: opcallpc)),
+        Ꮡ(new code(op: opstore, v: v.Clone())),
+        Ꮡ(new code(op: oppush, v: false)),
+        Ꮡ(new code(op: opstore, v: x.Clone())),
+        Ꮡ(new code(op: opbacktrack)),
+        Ꮡ(new code(op: oppop)),
+        Ꮡ(new code(op: opload, v: x.Clone())),
+        Ꮡ(new code(op: opjumpifnot, v: len(c.codes) + 17)),
+        Ꮡ(new code(op: opbacktrack)),
+        Ꮡ(new code(op: opload, v: v.Clone())),
+        Ꮡ(new code(op: opret)));
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); } finally { ᒐ.Run(); } }
 
 internal partial struct funcBuiltins_funcNameArity /*dyn*/ {
     internal @string name;
     internal nint arity;
 }
 
-} partial class gojqᴛcompiler {
-
-internal static any funcBuiltins(this ref compiler c, any _Δp1, slice<any> _Δp2) {
+internal static any funcBuiltins⁔(/*this*/ ref compiler c, any _Δp1, slice<any> _Δp2) {
     slice<ж<funcBuiltins_funcNameArity>> xs = default;
     foreach (var (_, fds) in builtinFuncDefs) {
         foreach (var (_, fd) in range(fds)) {
             if (fd.Name[0] != '_') {
-                xs = builtin.append(xs, Ꮡ(new funcBuiltins_funcNameArity(fd.Name, len(fd.Args))));
+                xs = append(xs, Ꮡ(new funcBuiltins_funcNameArity(fd.Name, len(fd.Args))));
             }
         }
     }
@@ -1431,7 +1342,7 @@ internal static any funcBuiltins(this ref compiler c, any _Δp1, slice<any> _Δp
                 ref var i = ref heap<nint>(out var Ꮡi);
                 i = iᴛ1;
                 if ((cnt & 1) > 0) {
-                    xs = builtin.append(xs, Ꮡ(new funcBuiltins_funcNameArity(name, i)));
+                    xs = append(xs, Ꮡ(new funcBuiltins_funcNameArity(name, i)));
                 }
                 iᴛ1 = i;
             }
@@ -1446,22 +1357,23 @@ internal static any funcBuiltins(this ref compiler c, any _Δp1, slice<any> _Δp
                 ref var i = ref heap<nint>(out var Ꮡi);
                 i = iᴛ2;
                 if ((cnt & 1) > 0) {
-                    xs = builtin.append(xs, Ꮡ(new funcBuiltins_funcNameArity(name, i)));
+                    xs = append(xs, Ꮡ(new funcBuiltins_funcNameArity(name, i)));
                 }
                 iᴛ2 = i;
             }
         }
     }
     var xsʗ1 = xs;
-    sort.Slice(xs, (nint i, nint j) => xsʗ1[i].name < xsʗ1[j].name || xsʗ1[i].name == xsʗ1[j].name && xsʗ1[i].arity < xsʗ1[j].arity);
+    sort.Slice(xs, [GoFunc("(*compiler).funcBuiltins.func1")] (nint i, nint j) => xsʗ1[i].name < xsʗ1[j].name || xsʗ1[i].name == xsʗ1[j].name && xsʗ1[i].arity < xsʗ1[j].arity);
     var ys = new slice<any>(len(xs));
     foreach (var (i, x) in range(xs)) {
-        ys[i] = x.name + "/" + strconv.Itoa(x.arity);
+        var evalᴛ1 = strconv.Itoa(x.arity);
+        ys[i] = x.name + "/" + evalᴛ1;
     }
     return ys;
 }
 
-internal static any funcInput(this ref compiler c, any _Δp1, slice<any> _Δp2) {
+internal static partial any funcInput⁔(/*this*/ ref compiler c, any _Δp1, slice<any> _Δp2) {
     var (v, ok) = c.inputIter.Next();
     if (!ok) {
         return errors.New("break");
@@ -1469,7 +1381,7 @@ internal static any funcInput(this ref compiler c, any _Δp1, slice<any> _Δp2) 
     return v;
 }
 
-internal static any funcModulemeta(this ref compiler c, any v, slice<any> _) {
+internal static partial any funcModulemeta⁔(/*this*/ ref compiler c, any v, slice<any> _) {
     var (s, ok) = v._<@string>(ᐧ);
     if (!ok) {
         return Ꮡ(new func0TypeError("modulemeta", v));
@@ -1497,8 +1409,6 @@ internal static any funcModulemeta(this ref compiler c, any v, slice<any> _) {
     return meta;
 }
 
-} partial class gojq_package {
-
 internal partial struct listModuleDefs_funcNameArity /*dyn*/ {
     internal @string name;
     internal nint arity;
@@ -1512,10 +1422,11 @@ internal static slice<any> listModuleDefs(ref Query q) {
         }
     }
     var xsʗ1 = xs;
-    sort.Slice(xs, (nint i, nint j) => xsʗ1[i].name < xsʗ1[j].name || xsʗ1[i].name == xsʗ1[j].name && xsʗ1[i].arity < xsʗ1[j].arity);
+    sort.Slice(xs, [GoFunc("listModuleDefs.func1")] (nint i, nint j) => xsʗ1[i].name < xsʗ1[j].name || xsʗ1[i].name == xsʗ1[j].name && xsʗ1[i].arity < xsʗ1[j].arity);
     var defs = new slice<any>(len(xs));
     foreach (var (i, x) in range(xs)) {
-        defs[i] = x.name + "/" + strconv.Itoa(x.arity);
+        var evalᴛ1 = strconv.Itoa(x.arity);
+        defs[i] = x.name + "/" + evalᴛ1;
     }
     return defs;
 }
@@ -1541,55 +1452,48 @@ internal static slice<any> listModuleDeps(ref Query q) {
     return deps;
 }
 
-} partial class gojqᴛcompiler {
-
-internal static any funcMatch(this ж<compiler> Ꮡc, any v, slice<any> args) {
-    return gojq.funcMatch(v, args[0], args[1], args[2], Ꮡc.ᏑregexpCache);
+internal static any funcMatch⁔(/*this*/ ж<compiler> Ꮡc, any v, slice<any> args) {
+    return funcMatch(v, args[0], args[1], args[2], Ꮡc.ᏑregexpCache);
 }
 
-internal static error compileObject(this ж<compiler> Ꮡc, ж<Object> Ꮡe) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var e = ref Ꮡe.DerefOrNull();
+internal static error compileObject⁔(/*this*/ ж<compiler> Ꮡc, ж<Object> Ꮡe) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var e = ref Ꮡe.DerefOrNull();
 
-        c.appendCodeInfo(Ꮡe.OrTypedNil());
-        if (len(e.KeyVals) == 0) {
-            c.append(Ꮡ(new code(op: opconst, v: new map<@string, any>{})));
-            return default;
-        }
-        defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
-        ref var v = ref heap<array<nint>>(c.newVariable(), out var Ꮡv);
-        c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
-        nint pc = len(c.codes);
-        foreach (var (_, kv) in range(e.KeyVals)) {
-            var err = Ꮡc.compileObjectKeyVal(v, kv); if (err != nil) {
-                return err;
-            }
-        }
-        c.append(Ꮡ(new code(op: opobject, v: len(e.KeyVals))));
-        nint l = len(e.KeyVals);
-        if (pc + l * 3 + 1 != len(c.codes)) {
-            return default;
-        }
-        foreach (var i in range(l)) {
-            if (c.codes[pc + i * 3].op != oppush || c.codes[pc + i * 3 + 1].op != opload || c.codes[pc + i * 3 + 2].op != opconst) {
-                return default;
-            }
-        }
-        var w = new map<@string, any>(l);
-        foreach (var i in range(l)) {
-            w[c.codes[pc + i * 3].v._<@string>()] = c.codes[pc + i * 3 + 2].v;
-        }
-        c.codes[pc - 1] = Ꮡ(new code(op: opconst, v: w));
-        c.codes = c.codes.slice(0, pc);
+    c.appendCodeInfo(Ꮡe.OrTypedNil());
+    if (len(e.KeyVals) == 0) {
+        c.append(Ꮡ(new code(op: opconst, v: new map<@string, any>{})));
         return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+    ref var v = ref heap<array<nint>>(c.newVariable(), out var Ꮡv);
+    c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
+    nint pc = len(c.codes);
+    foreach (var (_, kv) in range(e.KeyVals)) {
+        var err = Ꮡc.compileObjectKeyVal(v, kv); if (err != nil) {
+            return err;
+        }
+    }
+    c.append(Ꮡ(new code(op: opobject, v: len(e.KeyVals))));
+    nint l = len(e.KeyVals);
+    if (pc + l * 3 + 1 != len(c.codes)) {
+        return default;
+    }
+    foreach (var i in range(l)) {
+        if (c.codes[pc + i * 3].op != oppush || c.codes[pc + i * 3 + 1].op != opload || c.codes[pc + i * 3 + 2].op != opconst) {
+            return default;
+        }
+    }
+    var w = new map<@string, any>(l);
+    foreach (var i in range(l)) {
+        w[c.codes[pc + i * 3].v._<@string>()] = c.codes[pc + i * 3 + 2].v;
+    }
+    c.codes[pc - 1] = Ꮡ(new code(op: opconst, v: w));
+    c.codes = c.codes.slice(0, pc);
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static error compileObjectKeyVal(this ж<compiler> Ꮡc, /*[2]*/ array<nint> v, ж<ObjectKeyVal> Ꮡkv) {
+internal static partial error compileObjectKeyVal⁔(/*this*/ ж<compiler> Ꮡc, /*[2]*/ array<nint> v, ж<ObjectKeyVal> Ꮡkv) {
     v = v.Clone();
     ref var c = ref Ꮡc.DerefOrNull();
     ref var kv = ref Ꮡkv.DerefOrNull();
@@ -1626,7 +1530,7 @@ internal static error compileObjectKeyVal(this ж<compiler> Ꮡc, /*[2]*/ array<
                 c.append(Ꮡ(new code(op: opdup)));
                 c.append(Ꮡ(new code(op: opload, v: v.Clone())));
                 c.append(Ꮡ(new code(op: oppush, v: default)));
-                c.append(Ꮡ(new code(op: opcall, v: new any[]{(internalFuncs["_index"].callback).OrTypedNilFunc(), (nint)2, indexˢ}.array())));
+                c.append(Ꮡ(new code(op: opcall, v: array<any>([(internalFuncs["_index"].callback).OrTypedNilFunc(), (nint)2, indexˢ]))));
             }
         }
     } else if (kv.KeyQuery != nil) {
@@ -1646,56 +1550,51 @@ internal static error compileObjectKeyVal(this ж<compiler> Ꮡc, /*[2]*/ array<
     return default;
 }
 
-internal static error compileArray(this ж<compiler> Ꮡc, ж<Array> Ꮡe) {
-    GoFrame ᒐ = default;
-    try {
-        ref var c = ref Ꮡc.DerefOrNull();
-        ref var e = ref Ꮡe.DerefOrNull();
+internal static error compileArray⁔(/*this*/ ж<compiler> Ꮡc, ж<Array> Ꮡe) { GoFrame ᒐ = default; try {
+    ref var c = ref Ꮡc.DerefOrNull();
+    ref var e = ref Ꮡe.DerefOrNull();
 
-        c.appendCodeInfo(Ꮡe.OrTypedNil());
-        if (e.Query == nil) {
-            c.append(Ꮡ(new code(op: opconst, v: slice<any>([]))));
-            return default;
-        }
-        c.append(Ꮡ(new code(op: oppush, v: slice<any>([]))));
-        ref var arr = ref heap<array<nint>>(c.newVariable(), out var Ꮡarr);
-        c.append(Ꮡ(new code(op: opstore, v: arr.Clone())));
-        nint pc = len(c.codes);
-        var setfork = Ꮡc.lazy(() => Ꮡ(new code(op: opfork, v: len(Ꮡc.Value.codes))));
-        defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
-        var err = Ꮡc.compileQuery(e.Query); if (err != nil) {
-            return err;
-        }
-        c.append(Ꮡ(new code(op: opappend, v: arr.Clone())));
-        c.append(Ꮡ(new code(op: opbacktrack)));
-        setfork();
-        c.append(Ꮡ(new code(op: oppop)));
-        c.append(Ꮡ(new code(op: opload, v: arr.Clone())));
-        if (e.Query.Op == OpPipe) {
-            return default;
-        }
-        if ((len(c.codes) - pc) % 3 != 0) {
-            return default;
-        }
-        nint l = (len(c.codes) - pc - 3) / 3;
-        foreach (var i in range(l)) {
-            if (c.codes[pc + i].op != opfork || c.codes[pc + i * 2 + l].op != opconst || (i < l - 1 && c.codes[pc + i * 2 + l + 1].op != opjump)) {
-                return default;
-            }
-        }
-        var v = new slice<any>(l);
-        foreach (var i in range(l)) {
-            v[i] = c.codes[pc + i * 2 + l].v;
-        }
-        c.codes[pc - 2] = Ꮡ(new code(op: opconst, v: v));
-        c.codes = c.codes.slice(0, pc - 1);
+    c.appendCodeInfo(Ꮡe.OrTypedNil());
+    if (e.Query == nil) {
+        c.append(Ꮡ(new code(op: opconst, v: slice<any>([]))));
         return default;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
+    c.append(Ꮡ(new code(op: oppush, v: slice<any>([]))));
+    ref var arr = ref heap<array<nint>>(c.newVariable(), out var Ꮡarr);
+    c.append(Ꮡ(new code(op: opstore, v: arr.Clone())));
+    nint pc = len(c.codes);
+    var setfork = Ꮡc.lazy([GoFunc("(*compiler).compileArray.func1")] () => Ꮡ(new code(op: opfork, v: len(Ꮡc.Value.codes))));
+    defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+    var err = Ꮡc.compileQuery(e.Query); if (err != nil) {
+        return err;
+    }
+    c.append(Ꮡ(new code(op: opappend, v: arr.Clone())));
+    c.append(Ꮡ(new code(op: opbacktrack)));
+    setfork();
+    c.append(Ꮡ(new code(op: oppop)));
+    c.append(Ꮡ(new code(op: opload, v: arr.Clone())));
+    if (e.Query.Op == OpPipe) {
+        return default;
+    }
+    if ((len(c.codes) - pc) % 3 != 0) {
+        return default;
+    }
+    nint l = (len(c.codes) - pc - 3) / 3;
+    foreach (var i in range(l)) {
+        if (c.codes[pc + i].op != opfork || c.codes[pc + i * 2 + l].op != opconst || (i < l - 1 && c.codes[pc + i * 2 + l + 1].op != opjump)) {
+            return default;
+        }
+    }
+    var v = new slice<any>(l);
+    foreach (var i in range(l)) {
+        v[i] = c.codes[pc + i * 2 + l].v;
+    }
+    c.codes[pc - 2] = Ꮡ(new code(op: opconst, v: v));
+    c.codes = c.codes.slice(0, pc - 1);
+    return default;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
-internal static error compileUnary(this ж<compiler> Ꮡc, ж<Unary> Ꮡe) {
+internal static error compileUnary⁔(/*this*/ ж<compiler> Ꮡc, ж<Unary> Ꮡe) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var e = ref Ꮡe.DerefOrNull();
 
@@ -1720,7 +1619,7 @@ internal static error compileUnary(this ж<compiler> Ꮡc, ж<Unary> Ꮡe) {
 
 }
 
-internal static error compileFormat(this ж<compiler> Ꮡc, @string format, ж<String> str) {
+internal static error compileFormat⁔(/*this*/ ж<compiler> Ꮡc, @string format, ж<String> str) {
     var f = formatToFunc(format);
     if (f == nil) {
         f = Ꮡ(new Func(
@@ -1733,8 +1632,6 @@ internal static error compileFormat(this ж<compiler> Ꮡc, @string format, ж<S
     }
     return Ꮡc.compileString(str, f);
 }
-
-} partial class gojq_package {
 
 internal static ж<Func> formatToFunc(@string format) {
     switch (ᐧ) {
@@ -1774,9 +1671,7 @@ internal static ж<Func> formatToFunc(@string format) {
 
 }
 
-} partial class gojqᴛcompiler {
-
-internal static error compileString(this ж<compiler> Ꮡc, ж<String> Ꮡs, ж<Func> Ꮡf) {
+internal static error compileString⁔(/*this*/ ж<compiler> Ꮡc, ж<String> Ꮡs, ж<Func> Ꮡf) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var s = ref Ꮡs.DerefOrNull();
     ref var f = ref Ꮡf.DerefOrNull();
@@ -1804,7 +1699,7 @@ internal static error compileString(this ж<compiler> Ꮡc, ж<String> Ꮡs, ж<
     return Ꮡc.compileQuery(q);
 }
 
-internal static error compileTermSuffix(this ж<compiler> Ꮡc, ж<Term> Ꮡe, ж<Suffix> Ꮡs) {
+internal static error compileTermSuffix⁔(/*this*/ ж<compiler> Ꮡc, ж<Term> Ꮡe, ж<Suffix> Ꮡs) {
     ref var c = ref Ꮡc.DerefOrNull();
     ref var e = ref Ꮡe.DerefOrNull();
     ref var s = ref Ꮡs.DerefOrNull();
@@ -1833,7 +1728,7 @@ internal static error compileTermSuffix(this ж<compiler> Ꮡc, ж<Term> Ꮡe, �
     }
 }
 
-internal static error compileCall(this ж<compiler> Ꮡc, @string name, slice<ж<Query>> args) {
+internal static error compileCall⁔(/*this*/ ж<compiler> Ꮡc, @string name, slice<ж<Query>> args) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     var fn = internalFuncs[name];
@@ -1853,7 +1748,7 @@ internal static error compileCall(this ж<compiler> Ꮡc, @string name, slice<ж
     }}
 
     var err = Ꮡc.compileCallInternal(
-        new any[]{(fn.callback).OrTypedNilFunc(), len(args), name}.array(),
+        array<any>([(fn.callback).OrTypedNilFunc(), len(args), name]),
         args,
         true,
         indexing); if (err != nil) {
@@ -1865,13 +1760,13 @@ internal static error compileCall(this ж<compiler> Ꮡc, @string name, slice<ж
     return default;
 }
 
-internal static error compileCallPc(this ж<compiler> Ꮡc, ж<funcinfo> Ꮡfn, slice<ж<Query>> args) {
+internal static error compileCallPc⁔(/*this*/ ж<compiler> Ꮡc, ж<funcinfo> Ꮡfn, slice<ж<Query>> args) {
     ref var fn = ref Ꮡfn.DerefOrNull();
 
     return Ꮡc.compileCallInternal(fn.pc, args, false, -1);
 }
 
-internal static error compileCallInternal(this ж<compiler> Ꮡc, any fn, slice<ж<Query>> args, bool @internal, nint indexing) {
+internal static error compileCallInternal⁔(/*this*/ ж<compiler> Ꮡc, any fn, slice<ж<Query>> args, bool @internal, nint indexing) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     if (len(args) == 0) {
@@ -1943,27 +1838,28 @@ internal static error compileCallInternal(this ж<compiler> Ꮡc, any fn, slice<
     return default;
 }
 
-internal static void append(this ref compiler c, ж<code> code) {
-    c.codes = builtin.append(c.codes, code);
+internal static void append⁔(/*this*/ ref compiler c, ж<code> code) {
+    c.codes = append(c.codes, code);
 }
 
-internal static void appends(this ref compiler c, params ꓸꓸꓸжcode codesʗp) {
+internal static void appends⁔(/*this*/ ref compiler c, params ꓸꓸꓸжcode codesʗp) {
     var codes = codesʗp.sslice();
 
-    c.codes = builtin.appendꓸꓸꓸ(c.codes, codes);
+    c.codes = appendꓸꓸꓸ(c.codes, codes);
 }
 
-internal static Action lazy(this ж<compiler> Ꮡc, Func<ж<code>> f) {
+internal static Action lazy⁔(/*this*/ ж<compiler> Ꮡc, Func<ж<code>> f) {
     ref var c = ref Ꮡc.DerefOrNull();
 
     nint i = len(c.codes);
-    c.codes = builtin.append(c.codes, (ж<code>)(nil));
-    return () => {
-        Ꮡc.Value.codes[i] = f();
+    c.codes = append(c.codes, (ж<code>)(nil));
+    return [GoFunc("(*compiler).lazy.func1")] () => {
+        var evalᴛ1 = f();
+        Ꮡc.Value.codes[i] = evalᴛ1;
     };
 }
 
-internal static void optimizeTailRec(this ref compiler c) {
+internal static void optimizeTailRec⁔(/*this*/ ref compiler c) {
     var pcsᴷ = new stackAppend<nint>();
 
     slice<nint> pcs = default;
@@ -1972,8 +1868,8 @@ L:
     foreach (var (i, code) in range(c.codes)) {
         switch (code.op) {
         case var ᴛ when ᴛ == opscope: {
-            pcs = builtin.append(pcsᴷ, pcs, i);
-            var v = code.v._<array<nint>>(); if (v[2] == 0) {
+            pcs = append(pcsᴷ, pcs, i);
+            var v = code.v._<array<nint>>(3); if (v[2] == 0) {
                 scopes[i] = v[1] == 0;
             }
             break;
@@ -2024,7 +1920,7 @@ continue_L:;
 break_L:;
 }
 
-internal static void optimizeCodeOps(this ref compiler c) {
+internal static void optimizeCodeOps⁔(/*this*/ ref compiler c) {
     for ((nint i, var next) = (len(c.codes) - 1, (ж<code>)nil); i >= 0; i--) {
         var code = c.codes[i];
         switch (code.op) {
@@ -2058,4 +1954,4 @@ internal static void optimizeCodeOps(this ref compiler c) {
     }
 }
 
-} // end gojqᴛcompiler
+} // end gojq_package

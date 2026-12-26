@@ -11,7 +11,6 @@ using gojq = go.github.com.itchyny.gojq_package;
 using encoding;
 using go.github.com.itchyny;
 using go.github.com.itchyny.go_yaml;
-using static cli_package;
 
 partial class cli_package {
 
@@ -21,7 +20,7 @@ partial struct inputReader {
     internal ж<bytes.Buffer> buf;
 }
 
-internal static ж<inputReader> newInputReader(io.Reader r) {
+internal static partial ж<inputReader> newInputReader(io.Reader r) {
     var (rΔ1, ok) = r._<io.ReadSeeker>(ᐧ); if (ok) {
         var (_, err) = rΔ1.Seek(0, io.SeekCurrent); if (err == nil) {
             return Ꮡ(new inputReader(rΔ1, rΔ1, nil));
@@ -31,50 +30,43 @@ internal static ж<inputReader> newInputReader(io.Reader r) {
     return Ꮡ(new inputReader(io.TeeReader(r, new bytes_BufferжWriter(Ꮡbuf)), default, Ꮡbuf));
 }
 
-} partial class cliᴛinputReader {
+internal static @string getContents⁔(/*this*/ ж<inputReader> Ꮡir, ж<int64> Ꮡoffset, ж<nint> Ꮡline) { GoFrame ᒐ = default; try {
+    ref var ir = ref Ꮡir.DerefOrNull();
+    ref var offset = ref Ꮡoffset.DerefOrNull();
+    ref var line = ref Ꮡline.DerefOrNull();
 
-internal static @string getContents(this ж<inputReader> Ꮡir, ж<int64> Ꮡoffset, ж<nint> Ꮡline) {
-    GoFrame ᒐ = default;
-    try {
-        ref var ir = ref Ꮡir.DerefOrNull();
-        ref var offset = ref Ꮡoffset.DerefOrNull();
-        ref var line = ref Ꮡline.DerefOrNull();
-
-        var bufΔ1 = ir.buf; if (bufΔ1 != nil) {
-            return bufΔ1.String();
-        }
-        {
-            var (current, err) = ir.rs.Seek(0, io.SeekCurrent); if (err == nil) {
-                defer(Ꮡir.Value.rs.Seek, current, (nint)(io.SeekStart), ref ᒐ);
-            }
-        }
-        (_, _) = ir.rs.Seek(0, io.SeekStart);
-        UntypedInt bufSize = /* 16 * 1024 */ 16384;
-        ref var buf = ref heap(new bytes.Buffer(), out var Ꮡbuf);
-        while (Ꮡoffset != nil && offset > (int64)(bufSize * 3 / 4)) {
-            var (n, err) = io.Copy(new bytes_BufferжWriter(Ꮡbuf),
-                io.LimitReader(ir.rs, min((int64)(bufSize), offset - (int64)(bufSize / 4))));
-            offset -= n;
-            line += bytes.Count(buf.Bytes(), [(byte)'\n']);
-            buf.Reset();
-            if (err != nil || n == 0) {
-                break;
-            }
-        }
-        io.Reader r = default;
-        if (Ꮡoffset == nil) {
-            r = ir.rs;
-        } else {
-            r = io.LimitReader(ir.rs, bufSize);
-        }
-        (_, _) = io.Copy(new bytes_BufferжWriter(Ꮡbuf), r);
-        return Ꮡbuf.String();
+    var bufΔ1 = ir.buf; if (bufΔ1 != nil) {
+        return bufΔ1.String();
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
-
-} partial class cli_package {
+    {
+        var (current, err) = ir.rs.Seek(0, io.SeekCurrent); if (err == nil) {
+            defer(Ꮡir.Value.rs.Seek, current, (nint)(io.SeekStart), ref ᒐ);
+        }
+    }
+    (_, _) = ir.rs.Seek(0, io.SeekStart);
+    UntypedInt bufSize = /* 16 * 1024 */ 16384;
+    ref var buf = ref heap(new bytes.Buffer(), out var Ꮡbuf);
+    while (Ꮡoffset != nil && offset > (int64)(bufSize * 3 / 4)) {
+        var (n, err) = io.Copy(new bytes_BufferжWriter(Ꮡbuf),
+            io.LimitReader(ir.rs, min((int64)(bufSize), offset - (int64)(bufSize / 4))));
+        offset -= n;
+        var evalᴛ1 = buf.Bytes();
+        var evalᴛ2 = bytes.Count(evalᴛ1, [(byte)'\n']);
+        line += evalᴛ2;
+        buf.Reset();
+        if (err != nil || n == 0) {
+            break;
+        }
+    }
+    io.Reader r = default;
+    if (Ꮡoffset == nil) {
+        r = ir.rs;
+    } else {
+        r = io.LimitReader(ir.rs, bufSize);
+    }
+    (_, _) = io.Copy(new bytes_BufferжWriter(Ꮡbuf), r);
+    return Ꮡbuf.String();
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
 
 partial interface inputIter :
     gojq.Iter,
@@ -97,7 +89,7 @@ internal static inputIter newJSONInputIter(io.Reader r, @string fname) {
     var dec = json.NewDecoder(new inputReaderжReader(ir));
     dec.UseNumber();
     var decʗ1 = dec;
-    var next = () => {
+    var next = [GoFunc("newJSONInputIter.func1")] () => {
         ref var v = ref heap<any>(out var Ꮡv);
         error err = default;
         err = decʗ1.Decode(Ꮡv);
@@ -106,9 +98,7 @@ internal static inputIter newJSONInputIter(io.Reader r, @string fname) {
     return new jsonInputIterжinputIter(Ꮡ(new jsonInputIter(next: next, ir: ir, fname: fname)));
 }
 
-} partial class cliᴛjsonInputIter {
-
-internal static (any, bool) Next(this ж<jsonInputIter> Ꮡi) {
+internal static partial (any, bool) Next⁔(/*this*/ ж<jsonInputIter> Ꮡi) {
     ref var i = ref Ꮡi.DerefOrNull();
 
     if (i.err != nil) {
@@ -131,27 +121,29 @@ internal static (any, bool) Next(this ж<jsonInputIter> Ꮡi) {
                 (offset, line) = (Ꮡpos, Ꮡi.Ꮡline);
             }
         }
-        i.err = new jsonParseErrorжerror(Ꮡ(new jsonParseError(i.fname, i.ir.getContents(offset, line), i.line, err)));
+        var evalᴛ1 = i.ir.getContents(offset, line);
+        i.err = new jsonParseErrorжerror(Ꮡ(new jsonParseError(i.fname, evalᴛ1, i.line, err)));
         return (i.err, true);
     }
     var buf = i.ir.buf; if (buf != nil && buf.Len() >= 16 * 1024) {
-        i.offset += (int64)buf.Len();
-        i.line += bytes.Count(buf.Bytes(), [(byte)'\n']);
+        var evalᴛ2 = buf.Len();
+        i.offset += (int64)evalᴛ2;
+        var evalᴛ3 = buf.Bytes();
+        var evalᴛ4 = bytes.Count(evalᴛ3, [(byte)'\n']);
+        i.line += evalᴛ4;
         buf.Reset();
     }
     return (v, true);
 }
 
-internal static error Close(this ref jsonInputIter i) {
+internal static error Close⁔(/*this*/ ref jsonInputIter i) {
     i.err = io.EOF;
     return default;
 }
 
-internal static @string Name(this ref jsonInputIter i) {
+internal static @string Name⁔(/*this*/ ref jsonInputIter i) {
     return i.fname;
 }
-
-} partial class cli_package {
 
 internal static inputIter newStreamInputIter(io.Reader r, @string fname) {
     var ir = newInputReader(r);
@@ -168,9 +160,7 @@ internal static inputIter newNullInputIter() {
     return new nullInputIterжinputIter(Ꮡ(new nullInputIter()));
 }
 
-} partial class cliᴛnullInputIter {
-
-internal static (any, bool) Next(this ref nullInputIter i) {
+internal static (any, bool) Next⁔(/*this*/ ref nullInputIter i) {
     if (i.err != nil) {
         return (default, false);
     }
@@ -178,16 +168,14 @@ internal static (any, bool) Next(this ref nullInputIter i) {
     return (default, true);
 }
 
-internal static error Close(this ref nullInputIter i) {
+internal static error Close⁔(/*this*/ ref nullInputIter i) {
     i.err = io.EOF;
     return default;
 }
 
-internal static @string Name(this ref nullInputIter _) {
+internal static @string Name⁔(/*this*/ ref nullInputIter _) {
     return "";
 }
-
-} partial class cli_package {
 
 partial struct filesInputIter {
     internal Func<io.Reader, @string, inputIter> newIter;
@@ -202,9 +190,7 @@ internal static inputIter newFilesInputIter(Func<io.Reader, @string, inputIter> 
     return new filesInputIterжinputIter(Ꮡ(new filesInputIter(newIter: newIter, fnames: fnames, stdin: stdin)));
 }
 
-} partial class cliᴛfilesInputIter {
-
-internal static (any, bool) Next(this ref filesInputIter i) {
+internal static (any, bool) Next⁔(/*this*/ ref filesInputIter i) {
     if (i.err != nil) {
         return (default, false);
     }
@@ -248,7 +234,7 @@ internal static (any, bool) Next(this ref filesInputIter i) {
     }
 }
 
-internal static error Close(this ref filesInputIter i) {
+internal static partial error Close⁔(/*this*/ ref filesInputIter i) {
     if (i.@file != nil) {
         var (r, ok) = i.@file._<io.Closer>(ᐧ); if (ok && !AreEqual(i.@file, i.stdin)) {
             r.Close();
@@ -259,14 +245,12 @@ internal static error Close(this ref filesInputIter i) {
     return default;
 }
 
-internal static @string Name(this ref filesInputIter i) {
+internal static partial @string Name⁔(/*this*/ ref filesInputIter i) {
     if (i.iter != nil) {
         return i.iter.Name();
     }
     return "";
 }
-
-} partial class cli_package {
 
 partial struct rawInputIter {
     internal ж<bufio.Reader> r;
@@ -278,9 +262,7 @@ internal static inputIter newRawInputIter(io.Reader r, @string fname) {
     return new rawInputIterжinputIter(Ꮡ(new rawInputIter(r: bufio.NewReader(r), fname: fname)));
 }
 
-} partial class cliᴛrawInputIter {
-
-internal static (any, bool) Next(this ref rawInputIter i) {
+internal static (any, bool) Next⁔(/*this*/ ref rawInputIter i) {
     if (i.err != nil) {
         return (default, false);
     }
@@ -297,16 +279,14 @@ internal static (any, bool) Next(this ref rawInputIter i) {
     return (strings.TrimSuffix(line, "\n"), true);
 }
 
-internal static error Close(this ref rawInputIter i) {
+internal static error Close⁔(/*this*/ ref rawInputIter i) {
     i.err = io.EOF;
     return default;
 }
 
-internal static @string Name(this ref rawInputIter i) {
+internal static @string Name⁔(/*this*/ ref rawInputIter i) {
     return i.fname;
 }
-
-} partial class cli_package {
 
 partial struct yamlInputIter {
     internal ж<yaml.Decoder> dec;
@@ -321,9 +301,7 @@ internal static inputIter newYAMLInputIter(io.Reader r, @string fname) {
     return new yamlInputIterжinputIter(Ꮡ(new yamlInputIter(dec: dec, ir: ir, fname: fname)));
 }
 
-} partial class cliᴛyamlInputIter {
-
-internal static (any, bool) Next(this ref yamlInputIter i) {
+internal static (any, bool) Next⁔(/*this*/ ref yamlInputIter i) {
     if (i.err != nil) {
         return (default, false);
     }
@@ -333,22 +311,21 @@ internal static (any, bool) Next(this ref yamlInputIter i) {
             i.err = err;
             return (default, false);
         }
-        i.err = new yamlParseErrorжerror(Ꮡ(new yamlParseError(i.fname, i.ir.getContents(nil, nil), err)));
+        var evalᴛ1 = i.ir.getContents(nil, nil);
+        i.err = new yamlParseErrorжerror(Ꮡ(new yamlParseError(i.fname, evalᴛ1, err)));
         return (i.err, true);
     }
     return (v, true);
 }
 
-internal static error Close(this ref yamlInputIter i) {
+internal static error Close⁔(/*this*/ ref yamlInputIter i) {
     i.err = io.EOF;
     return default;
 }
 
-internal static @string Name(this ref yamlInputIter i) {
+internal static @string Name⁔(/*this*/ ref yamlInputIter i) {
     return i.fname;
 }
-
-} partial class cli_package {
 
 partial struct slurpInputIter {
     internal inputIter iter;
@@ -359,9 +336,7 @@ internal static inputIter newSlurpInputIter(inputIter iter) {
     return new slurpInputIterжinputIter(Ꮡ(new slurpInputIter(iter: iter)));
 }
 
-} partial class cliᴛslurpInputIter {
-
-internal static (any, bool) Next(this ref slurpInputIter i) {
+internal static (any, bool) Next⁔(/*this*/ ref slurpInputIter i) {
     if (i.err != nil) {
         return (default, false);
     }
@@ -381,7 +356,7 @@ internal static (any, bool) Next(this ref slurpInputIter i) {
     }
 }
 
-internal static error Close(this ref slurpInputIter i) {
+internal static partial error Close⁔(/*this*/ ref slurpInputIter i) {
     if (i.iter != nil) {
         i.iter.Close();
         i.iter = default;
@@ -390,11 +365,9 @@ internal static error Close(this ref slurpInputIter i) {
     return default;
 }
 
-internal static @string Name(this ref slurpInputIter i) {
+internal static partial @string Name⁔(/*this*/ ref slurpInputIter i) {
     return i.iter.Name();
 }
-
-} partial class cli_package {
 
 partial struct readAllIter {
     internal io.Reader r;
@@ -406,9 +379,7 @@ internal static inputIter newReadAllIter(io.Reader r, @string fname) {
     return new readAllIterжinputIter(Ꮡ(new readAllIter(r: r, fname: fname)));
 }
 
-} partial class cliᴛreadAllIter {
-
-internal static (any, bool) Next(this ref readAllIter i) {
+internal static (any, bool) Next⁔(/*this*/ ref readAllIter i) {
     if (i.err != nil) {
         return (default, false);
     }
@@ -420,16 +391,14 @@ internal static (any, bool) Next(this ref readAllIter i) {
     return ((@string)cnt, true);
 }
 
-internal static error Close(this ref readAllIter i) {
+internal static error Close⁔(/*this*/ ref readAllIter i) {
     i.err = io.EOF;
     return default;
 }
 
-internal static @string Name(this ref readAllIter i) {
+internal static @string Name⁔(/*this*/ ref readAllIter i) {
     return i.fname;
 }
-
-} partial class cli_package {
 
 partial struct slurpRawInputIter {
     internal inputIter iter;
@@ -440,9 +409,7 @@ internal static inputIter newSlurpRawInputIter(inputIter iter) {
     return new slurpRawInputIterжinputIter(Ꮡ(new slurpRawInputIter(iter: iter)));
 }
 
-} partial class cliᴛslurpRawInputIter {
-
-internal static (any, bool) Next(this ref slurpRawInputIter i) {
+internal static (any, bool) Next⁔(/*this*/ ref slurpRawInputIter i) {
     var vsᴷ = new stackAppend<@string>();
 
     if (i.err != nil) {
@@ -464,7 +431,7 @@ internal static (any, bool) Next(this ref slurpRawInputIter i) {
     }
 }
 
-internal static error Close(this ref slurpRawInputIter i) {
+internal static partial error Close⁔(/*this*/ ref slurpRawInputIter i) {
     if (i.iter != nil) {
         i.iter.Close();
         i.iter = default;
@@ -473,8 +440,8 @@ internal static error Close(this ref slurpRawInputIter i) {
     return default;
 }
 
-internal static @string Name(this ref slurpRawInputIter i) {
+internal static partial @string Name⁔(/*this*/ ref slurpRawInputIter i) {
     return i.iter.Name();
 }
 
-} // end cliᴛslurpRawInputIter
+} // end cli_package

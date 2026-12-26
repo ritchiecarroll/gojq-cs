@@ -26,7 +26,6 @@ using go.github.com.itchyny.timefmt_go;
 using go.math;
 using go.unicode;
 using net;
-using static gojq_package;
 
 partial class gojq_package {
 
@@ -43,17 +42,13 @@ partial struct function {
     internal Func<any, slice<any>, any> callback;
 }
 
-} partial class gojqᴛfunction {
-
-internal static bool accept(this function fn, nint cnt) {
+internal static bool accept⁔(/*this*/ function fn, nint cnt) {
     return (fn.argcount & (((nint)1).Lsh((int64)(cnt)))) != 0;
 }
 
-} partial class gojq_package {
-
 internal static map<@string, function> internalFuncs;
 
-[GoInit] internal static void initΔ1() {
+internal static void initΔ1() {
     internalFuncs = new map<@string, function>{
         ["empty"] = argFunc0(default),
         ["path"] = argFunc1(default),
@@ -218,30 +213,30 @@ internal static map<@string, function> internalFuncs;
 
 internal static function argFunc0(Func<any, any> f) {
     return new function(
-        argcount0, false, (any v, slice<any> _) => f(v)
+        argcount0, false, [GoFunc("argFunc0.func1")] (any v, slice<any> _) => f(v)
     );
 }
 
 internal static function argFunc1(Func<any, any, any> f) {
     return new function(
-        argcount1, false, (any v, slice<any> args) => f(v, args[0])
+        argcount1, false, [GoFunc("argFunc1.func1")] (any v, slice<any> args) => f(v, args[0])
     );
 }
 
 internal static function argFunc2(Func<any, any, any, any> f) {
     return new function(
-        argcount2, false, (any v, slice<any> args) => f(v, args[0], args[1])
+        argcount2, false, [GoFunc("argFunc2.func1")] (any v, slice<any> args) => f(v, args[0], args[1])
     );
 }
 
 internal static function argFunc3(Func<any, any, any, any, any> f) {
     return new function(
-        argcount3, false, (any v, slice<any> args) => f(v, args[0], args[1], args[2])
+        argcount3, false, [GoFunc("argFunc3.func1")] (any v, slice<any> args) => f(v, args[0], args[1], args[2])
     );
 }
 
 internal static function mathFunc(@string name, Func<float64, float64> f) {
-    return argFunc0((any v) => {
+    return argFunc0([GoFunc("mathFunc.func1")] (any v) => {
         var (x, ok) = toFloat(v);
         if (!ok) {
             return Ꮡ(new func0TypeError(name, v));
@@ -251,7 +246,7 @@ internal static function mathFunc(@string name, Func<float64, float64> f) {
 }
 
 internal static function mathFunc2(@string name, Func<float64, float64, float64> f) {
-    return argFunc2((any _, any x, any y) => {
+    return argFunc2([GoFunc("mathFunc2.func1")] (any _, any x, any y) => {
         var (l, ok) = toFloat(x);
         if (!ok) {
             return Ꮡ(new func0TypeError(name, x));
@@ -265,7 +260,7 @@ internal static function mathFunc2(@string name, Func<float64, float64, float64>
 }
 
 internal static function mathFunc3(@string name, Func<float64, float64, float64, float64> f) {
-    return argFunc3((any _, any a, any b, any c) => {
+    return argFunc3([GoFunc("mathFunc3.func1")] (any _, any a, any b, any c) => {
         var (x, ok) = toFloat(a);
         if (!ok) {
             return Ꮡ(new func0TypeError(name, a));
@@ -441,68 +436,73 @@ internal static any funcAdd(any v) {
 }
 
 internal static any add(iter.Seq<any> xs) {
-    any v = default;
-    foreach (var x in range<any>(xs.Invoke)) {
+    ref var retᴛ1 = ref heap<any>(out var Ꮡretᴛ1);
+    ref var v = ref heap<any>(out var Ꮡv);
+    // for x := range xs
+    var rangeᴛ1 = new golib.RangeFuncState();
+    nint nextᴛ1 = default;
+    xs([GoFunc("add-range1")] (any x) => {
+        rangeᴛ1.Enter();
         switch (x.type()) {
         case null: {
-            continue;
-            break;
+            return rangeᴛ1.Continue();
         }
         case @string xΔ1: {
-            switch (v.type()) {
+            switch (Ꮡv.ValueSlot.type()) {
             case null: {
                 ref var sb = ref heap(new strings.Builder(), out var Ꮡsb);
                 Ꮡsb.WriteString(xΔ1);
-                v = Ꮡsb;
-                continue;
-                break;
+                Ꮡv.ValueSlot = Ꮡsb;
+                return rangeᴛ1.Continue();
             }
             case ж<strings.Builder> w: {
                 w.WriteString(xΔ1);
-                continue;
-                break;
+                return rangeᴛ1.Continue();
             }}
             break;
         }
         case slice<any> xΔ1: {
-            switch (v.type()) {
+            switch (Ꮡv.ValueSlot.type()) {
             case null: {
                 var s = new slice<any>(len(xΔ1));
                 copy(s, xΔ1);
-                v = s;
-                continue;
-                break;
+                Ꮡv.ValueSlot = s;
+                return rangeᴛ1.Continue();
             }
             case slice<any> w: {
-                v = appendꓸꓸꓸ(w, xΔ1);
-                continue;
-                break;
+                Ꮡv.ValueSlot = appendꓸꓸꓸ(w, xΔ1);
+                return rangeᴛ1.Continue();
             }}
             break;
         }
         case map<@string, any> xΔ1: {
-            switch (v.type()) {
+            switch (Ꮡv.ValueSlot.type()) {
             case null: {
-                v = maps.Clone<map<@string, any>, @string, any>(xΔ1);
-                continue;
-                break;
+                Ꮡv.ValueSlot = maps.Clone<map<@string, any>, @string, any>(xΔ1);
+                return rangeᴛ1.Continue();
             }
             case map<@string, any> w: {
                 maps.Copy<map<@string, any>, map<@string, any>, @string, any>(w, xΔ1);
-                continue;
-                break;
+                return rangeᴛ1.Continue();
             }}
             break;
         }}
         {
-            var (sb, ok) = v._<ж<strings.Builder>>(ᐧ); if (ok) {
-                v = sb.String();
+            var (sb, ok) = Ꮡv.ValueSlot._<ж<strings.Builder>>(ᐧ); if (ok) {
+                Ꮡv.ValueSlot = sb.String();
             }
         }
-        v = funcOpAdd(default, v, x);
-        if (v._<error>(out var err)) {
-            return err;
+        Ꮡv.ValueSlot = funcOpAdd(default, Ꮡv.ValueSlot, x);
+        if (Ꮡv.ValueSlot._<error>(out var err)) {
+            Ꮡretᴛ1.ValueSlot = err;
+            nextᴛ1 = -1;
+            return rangeᴛ1.Break();
         }
+        return rangeᴛ1.Continue();
+    });
+    rangeᴛ1.Exit();
+    if (nextᴛ1 == -1) {
+        return retᴛ1;
     }
     {
         var (sb, ok) = v._<ж<strings.Builder>>(ᐧ); if (ok) {
@@ -589,11 +589,11 @@ internal static any funcReverse(any v) {
 
 internal static any funcContains(any v, any x) {
     return binopTypeSwitch(v, x,
-        any (nint l, nint r) => l == r,
-        any (float64 l, float64 r) => l == r,
-        any (ж<big.Int> l, ж<big.Int> r) => l.Cmp(r) == 0,
-        any (@string l, @string r) => strings.Contains(l, r),
-        any (slice<any> l, slice<any> r) => {
+        [GoFunc("funcContains.func1")] any (nint l, nint r) => l == r,
+        [GoFunc("funcContains.func2")] any (float64 l, float64 r) => l == r,
+        [GoFunc("funcContains.func3")] any (ж<big.Int> l, ж<big.Int> r) => l.Cmp(r) == 0,
+        [GoFunc("funcContains.func4")] any (@string l, @string r) => strings.Contains(l, r),
+        [GoFunc("funcContains.func5")] any (slice<any> l, slice<any> r) => {
 R:
             foreach (var (_, rΔ1) in range(r)) {
                 foreach (var (_, lΔ1) in range(l)) {
@@ -607,7 +607,7 @@ continue_R:;
 break_R:;
             return true;
         },
-        any (map<@string, any> l, map<@string, any> r) => {
+        [GoFunc("funcContains.func6")] any (map<@string, any> l, map<@string, any> r) => {
             if (len(l) < len(r)) {
                 return false;
             }
@@ -618,7 +618,7 @@ break_R:;
             }
             return true;
         },
-        any (any l, any r) => {
+        [GoFunc("funcContains.func7")] any (any l, any r) => {
             if (AreEqual(l, r)) {
                 return true;
             }
@@ -648,7 +648,7 @@ internal static any indices(slice<any> vs, slice<any> xs) {
 }
 
 internal static any funcIndex(any v, any x) {
-    return indexFunc("index", v, x, (slice<any> vs, slice<any> xs) => {
+    return indexFunc("index", v, x, [GoFunc("funcIndex.func1")] (slice<any> vs, slice<any> xs) => {
         if (len(xs) == 0) {
             return default;
         }
@@ -662,7 +662,7 @@ internal static any funcIndex(any v, any x) {
 }
 
 internal static any funcRindex(any v, any x) {
-    return indexFunc("rindex", v, x, (slice<any> vs, slice<any> xs) => {
+    return indexFunc("rindex", v, x, [GoFunc("funcRindex.func1")] (slice<any> vs, slice<any> xs) => {
         if (len(xs) == 0) {
             return default;
         }
@@ -853,7 +853,7 @@ internal static any funcJoin(any v, any x) {
         return (@string)""u8;
     }
     var vsʗ1 = vs;
-    return add((Func<any, bool> yield) => {
+    return add([GoFunc("funcJoin.func1")] (Func<any, bool> yield) => {
         foreach (var (i, vᴛ1) in range(vsʗ1)) {
             var vΔ1 = vᴛ1;
 
@@ -886,7 +886,7 @@ internal static any funcASCIIDowncase(any v) {
     if (!ok) {
         return Ꮡ(new func0TypeError("ascii_downcase", v));
     }
-    return strings.Map((rune r) => {
+    return strings.Map([GoFunc("funcASCIIDowncase.func1")] (rune r) => {
         if ('A' <= r && r <= 'Z') {
             return r + ((rune)'a' - (rune)'A');
         }
@@ -899,7 +899,7 @@ internal static any funcASCIIUpcase(any v) {
     if (!ok) {
         return Ꮡ(new func0TypeError("ascii_upcase", v));
     }
-    return strings.Map((rune r) => {
+    return strings.Map([GoFunc("funcASCIIUpcase.func1")] (rune r) => {
         if ('a' <= r && r <= 'z') {
             return r - ((rune)'a' - (rune)'A');
         }
@@ -932,7 +932,7 @@ internal static any funcFromJSON(any v) {
     return w;
 }
 
-internal static any funcFormat(any v, any x) {
+internal static partial any funcFormat(any v, any x) {
     var (s, ok) = x._<@string>(ᐧ);
     if (!ok) {
         return Ꮡ(new func0TypeError("format", x));
@@ -997,7 +997,7 @@ internal static ж<strings.Replacer> csvEscaper = strings.NewReplacer(
     "\x00", @"\0");
 
 internal static any funcToCSV(any v) {
-    return formatJoin("csv", v, ",", (@string s) => @""""u8 + csvEscaper.Replace(s) + @""""u8);
+    return formatJoin("csv", v, ",", [GoFunc("funcToCSV.func1")] (@string s) => @""""u8 + csvEscaper.Replace(s) + @""""u8);
 }
 
 internal static ж<strings.Replacer> tsvEscaper = strings.NewReplacer(
@@ -1019,7 +1019,7 @@ internal static any funcToSh(any v) {
     var (_, ok) = v._<slice<any>>(ᐧ); if (!ok) {
         v = slice<any>([v]);
     }
-    return formatJoin("sh", v, " ", (@string s) => "'"u8 + shEscaper.Replace(s) + "'"u8);
+    return formatJoin("sh", v, " ", [GoFunc("funcToSh.func1")] (@string s) => "'"u8 + shEscaper.Replace(s) + "'"u8);
 }
 
 internal static any formatJoin(@string typ, any v, @string sep, Func<@string, @string> escape) {
@@ -1203,8 +1203,7 @@ internal static any /*r*/ funcSlice(any _, any v, any e, any s) {
 }
 
 internal static any Δslice(slice<any> vs, any e, any s) {
-    nint start = default;
-    nint end = default;
+    nint start = default, end = default;
     if (s != nil) {
         var (i, ok) = toInt(s); if (ok) {
             start = clampIndex(i, 0, len(vs));
@@ -1225,8 +1224,7 @@ internal static any Δslice(slice<any> vs, any e, any s) {
 }
 
 internal static any sliceString(@string v, any e, any s) {
-    nint start = default;
-    nint end = default;
+    nint start = default, end = default;
     nint l = len(slice<rune>(v));
     if (s != nil) {
         var (i, ok) = toInt(s); if (ok) {
@@ -1315,9 +1313,7 @@ partial struct rangeIter {
     internal any value, end, step;
 }
 
-} partial class gojqᴛrangeIter {
-
-internal static (any, bool) Next(this ref rangeIter iter) {
+internal static (any, bool) Next⁔(/*this*/ ref rangeIter iter) {
     if (Compare(iter.step, (nint)0) * Compare(iter.value, iter.end) >= 0) {
         return (default, false);
     }
@@ -1325,8 +1321,6 @@ internal static (any, bool) Next(this ref rangeIter iter) {
     iter.value = funcOpAdd(default, v, iter.step);
     return (v, true);
 }
-
-} partial class gojq_package {
 
 internal static any funcRange(any _, slice<any> xs) {
     foreach (var (_, x) in range(xs)) {
@@ -1430,7 +1424,7 @@ internal static (slice<ж<sortItem>>, error) sortItems(@string name, any v, any 
         items[i] = Ꮡ(new sortItem(vΔ1, xs[i]));
     }
     var itemsʗ1 = items;
-    sort.SliceStable(items, (nint i, nint j) => Compare(itemsʗ1[i].key, itemsʗ1[j].key) < 0);
+    sort.SliceStable(items, [GoFunc("sortItems.func1")] (nint i, nint j) => Compare(itemsʗ1[i].key, itemsʗ1[j].key) < 0);
     return (items, default);
 }
 
@@ -1612,14 +1606,12 @@ internal static any funcAllocator(any _Δp0, slice<any> _Δp1) {
     return new allocator(new map<uintptr, EmptyStruct>{});
 }
 
-} partial class gojqᴛallocator {
-
-internal static bool allocated(this allocator a, any v) {
+internal static bool allocated⁔(/*this*/ allocator a, any v) {
     var (_, ok) = a[reflect.ValueOf(v).Pointer(), ꟷ];
     return ok;
 }
 
-internal static map<@string, any> makeObject(this allocator a, nint l) {
+internal static map<@string, any> makeObject⁔(/*this*/ allocator a, nint l) {
     var v = new map<@string, any>(l);
     if (a != nil) {
         a[reflect.ValueOf(v).Pointer()] = new EmptyStruct();
@@ -1627,15 +1619,13 @@ internal static map<@string, any> makeObject(this allocator a, nint l) {
     return v;
 }
 
-internal static slice<any> makeArray(this allocator a, nint l, nint c) {
+internal static slice<any> makeArray⁔(/*this*/ allocator a, nint l, nint c) {
     var v = new slice<any>(l, max(l, c));
     if (a != nil) {
         a[reflect.ValueOf(v).Pointer()] = new EmptyStruct();
     }
     return v;
 }
-
-} partial class gojq_package {
 
 internal static any funcSetpath(any v, any p, any n) {
     return setpath(v, p, n, default);
@@ -1844,8 +1834,7 @@ internal static (any, error) updateArraySlice(slice<any> v, map<@string, any> m,
     if (!ok) {
         return (default, new expectedStartEndErrorжerror(Ꮡ(new expectedStartEndError(m))));
     }
-    nint start = default;
-    nint end = default;
+    nint start = default, end = default;
     if (s != nil) {
         var (i, okΔ1) = toInt(s); if (okΔ1) {
             start = clampIndex(i, 0, len(v));
@@ -2002,7 +1991,7 @@ internal static any funcBsearch(any v, any t) {
         return Ꮡ(new func1TypeError("bsearch", v, t));
     }
     var vsʗ1 = vs;
-    nint i = sort.Search(len(vs), (nint iΔ1) => Compare(vsʗ1[iΔ1], t) >= 0);
+    nint i = sort.Search(len(vs), [GoFunc("funcBsearch.func1")] (nint iΔ1) => Compare(vsʗ1[iΔ1], t) >= 0);
     if (i < len(vs) && Compare(vs[i], t) == 0) {
         return i;
     }
@@ -2221,11 +2210,11 @@ internal static any funcMatch(any v, any re, any fs, any testing, ж<sync.Map> c
 }
 
 internal static (ж<regexp.Regexp>, error) compileRegexp(@string re, @string flags, ж<sync.Map> cache) {
-    var key = new @string[]{re, flags}.array();
-    var (rΔ1, ok) = cache.Load(key); if (ok) {
+    var key = array<@string>([re, flags]);
+    var (rΔ1, ok) = cache.Load(key.Clone()); if (ok) {
         return (rΔ1._<ж<regexp.Regexp>>(), default);
     }
-    if (strings.IndexFunc(flags, (rune rΔ2) => rΔ2 != 'g' && rΔ2 != 'i' && rΔ2 != 'm') >= 0) {
+    if (strings.IndexFunc(flags, [GoFunc("compileRegexp.func1")] (rune rΔ2) => rΔ2 != 'g' && rΔ2 != 'i' && rΔ2 != 'm') >= 0) {
         return (default, fmt.Errorf("unsupported regular expression flag: %q"u8, flags));
     }
     if (strings.ContainsRune(flags, 'i')) {
@@ -2238,7 +2227,7 @@ internal static (ж<regexp.Regexp>, error) compileRegexp(@string re, @string fla
     if (err != nil) {
         return (default, fmt.Errorf("invalid regular expression %q: %s"u8, re, err));
     }
-    cache.Store(key, r.OrTypedNil());
+    cache.Store(key.Clone(), r.OrTypedNil());
     return (r, default);
 }
 

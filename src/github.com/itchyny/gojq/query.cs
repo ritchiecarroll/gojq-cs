@@ -2,8 +2,6 @@ namespace go.github.com.itchyny;
 
 using context = context_package;
 using strings = strings_package;
-using gojq = gojq_package;
-using static gojq_package;
 
 partial class gojq_package {
 
@@ -26,13 +24,11 @@ partial struct Query {
     public Operator Op;
 }
 
-} partial class gojqᴛQuery {
-
-public static Iter Run(this ж<Query> Ꮡe, any v) {
+internal static Iter Run⁔(/*this*/ ж<Query> Ꮡe, any v) {
     return Ꮡe.RunWithContext(context.Background(), v);
 }
 
-public static Iter RunWithContext(this ж<Query> Ꮡe, context.Context ctx, any v) {
+internal static Iter RunWithContext⁔(/*this*/ ж<Query> Ꮡe, context.Context ctx, any v) {
     var (code, err) = Compile(Ꮡe);
     if (err != nil) {
         return NewIter(err);
@@ -40,13 +36,13 @@ public static Iter RunWithContext(this ж<Query> Ꮡe, context.Context ctx, any 
     return code.RunWithContext(ctx, v);
 }
 
-public static @string String(this ref Query e) {
+internal static @string String⁔(/*this*/ ref Query e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Query e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref Query e, ж<strings.Builder> s) {
     if (e.Meta != nil) {
         s.WriteString("module ");
         e.Meta.writeTo(s);
@@ -81,21 +77,19 @@ internal static void writeTo(this ref Query e, ж<strings.Builder> s) {
     }
 }
 
-internal static any toIndexKey(this ref Query e) {
+internal static any toIndexKey⁔(/*this*/ ref Query e) {
     if (e.Term == nil) {
         return default;
     }
     return e.Term.toIndexKey();
 }
 
-internal static slice<any> toIndices(this ref Query e, slice<any> xs) {
+internal static slice<any> toIndices⁔(/*this*/ ref Query e, slice<any> xs) {
     if (e.Term == nil) {
         return default;
     }
     return e.Term.toIndices(xs);
 }
-
-} partial class gojq_package {
 
 partial struct Import {
     public @string ImportPath;
@@ -104,15 +98,13 @@ partial struct Import {
     public ж<ConstObject> Meta;
 }
 
-} partial class gojqᴛImport {
-
-public static @string String(this ref Import e) {
+internal static @string String⁔(/*this*/ ref Import e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Import e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref Import e, ж<strings.Builder> s) {
     if (e.ImportPath != ""u8) {
         s.WriteString("import ");
         jsonEncodeString(s, e.ImportPath);
@@ -129,23 +121,19 @@ internal static void writeTo(this ref Import e, ж<strings.Builder> s) {
     s.WriteString(";\n");
 }
 
-} partial class gojq_package {
-
 partial struct FuncDef {
     public @string Name;
     public slice<@string> Args;
     public ж<Query> Body;
 }
 
-} partial class gojqᴛFuncDef {
-
-public static @string String(this ref FuncDef e) {
+internal static @string String⁔(/*this*/ ref FuncDef e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref FuncDef e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref FuncDef e, ж<strings.Builder> s) {
     s.WriteString("def ");
     s.WriteString(e.Name);
     if (len(e.Args) > 0) {
@@ -162,8 +150,6 @@ internal static void writeTo(this ref FuncDef e, ж<strings.Builder> s) {
     e.Body.writeTo(s);
     s.WriteByte((byte)';');
 }
-
-} partial class gojq_package {
 
 partial struct Term {
     public TermType Type;
@@ -185,15 +171,13 @@ partial struct Term {
     public slice<ж<Suffix>> SuffixList;
 }
 
-} partial class gojqᴛTerm {
-
-public static @string String(this ref Term e) {
+internal static @string String⁔(/*this*/ ref Term e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Term e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref Term e, ж<strings.Builder> s) {
     switch (e.Type) {
     case var ᴛ when ᴛ == TermTypeIdentity: {
         s.WriteByte((byte)'.');
@@ -288,10 +272,10 @@ internal static void writeTo(this ref Term e, ж<strings.Builder> s) {
     }
 }
 
-internal static any toIndexKey(this ref Term e) {
+internal static any toIndexKey⁔(/*this*/ ref Term e) {
     switch (e.Type) {
     case var ᴛ when ᴛ == TermTypeNumber: {
-        return gojq.toNumber(e.Number);
+        return toNumber(e.Number);
     }
     case var ᴛ when ᴛ == TermTypeUnary: {
         return e.Unary.toNumber();
@@ -308,7 +292,7 @@ internal static any toIndexKey(this ref Term e) {
 
 }
 
-internal static slice<any> toIndices(this ref Term e, slice<any> xs) {
+internal static slice<any> toIndices⁔(/*this*/ ref Term e, slice<any> xs) {
     switch (e.Type) {
     case var ᴛ when ᴛ == TermTypeIndex: {
         xs = e.Index.toIndices(xs); if (xs == nil) {
@@ -334,34 +318,30 @@ internal static slice<any> toIndices(this ref Term e, slice<any> xs) {
     return xs;
 }
 
-internal static any toNumber(this ref Term e) {
+internal static any toNumber⁔(/*this*/ ref Term e) {
     if (e.Type == TermTypeNumber) {
-        return gojq.toNumber(e.Number);
+        return toNumber(e.Number);
     }
     return default;
 }
-
-} partial class gojq_package {
 
 partial struct Unary {
     public Operator Op;
     public ж<Term> Term;
 }
 
-} partial class gojqᴛUnary {
-
-public static @string String(this ref Unary e) {
+internal static @string String⁔(/*this*/ ref Unary e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Unary e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref Unary e, ж<strings.Builder> s) {
     s.WriteString(e.Op.String());
     e.Term.writeTo(s);
 }
 
-internal static any toNumber(this ref Unary e) {
+internal static any toNumber⁔(/*this*/ ref Unary e) {
     var v = e.Term.toNumber();
     if (v != nil && e.Op == OpSub) {
         v = funcOpNegate(v);
@@ -369,23 +349,19 @@ internal static any toNumber(this ref Unary e) {
     return v;
 }
 
-} partial class gojq_package {
-
 partial struct Pattern {
     public @string Name;
     public slice<ж<Pattern>> Array;
     public slice<ж<PatternObject>> Object;
 }
 
-} partial class gojqᴛPattern {
-
-public static @string String(this ref Pattern e) {
+internal static @string String⁔(/*this*/ ref Pattern e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Pattern e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref Pattern e, ж<strings.Builder> s) {
     if (e.Name != ""u8) {
         s.WriteString(e.Name);
     } else if (len(e.Array) > 0) {
@@ -409,8 +385,6 @@ internal static void writeTo(this ref Pattern e, ж<strings.Builder> s) {
     }
 }
 
-} partial class gojq_package {
-
 partial struct PatternObject {
     public @string Key;
     public ж<String> KeyString;
@@ -418,15 +392,13 @@ partial struct PatternObject {
     public ж<Pattern> Val;
 }
 
-} partial class gojqᴛPatternObject {
-
-public static @string String(this ref PatternObject e) {
+internal static @string String⁔(/*this*/ ref PatternObject e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref PatternObject e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref PatternObject e, ж<strings.Builder> s) {
     if (e.Key != ""u8) {
         s.WriteString(e.Key);
     } else if (e.KeyString != nil) {
@@ -442,8 +414,6 @@ internal static void writeTo(this ref PatternObject e, ж<strings.Builder> s) {
     }
 }
 
-} partial class gojq_package {
-
 partial struct Index {
     public @string Name;
     public ж<String> Str;
@@ -452,15 +422,13 @@ partial struct Index {
     public bool IsSlice;
 }
 
-} partial class gojqᴛIndex {
-
-public static @string String(this ref Index e) {
+internal static @string String⁔(/*this*/ ref Index e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Index e, ж<strings.Builder> Ꮡs) {
+internal static void writeTo⁔(/*this*/ ref Index e, ж<strings.Builder> Ꮡs) {
     ref var s = ref Ꮡs.DerefOrNull();
 
     nint l = s.Len(); if (l > 0) {
@@ -472,7 +440,7 @@ internal static void writeTo(this ref Index e, ж<strings.Builder> Ꮡs) {
     e.writeSuffixTo(Ꮡs);
 }
 
-internal static void writeSuffixTo(this ref Index e, ж<strings.Builder> s) {
+internal static void writeSuffixTo⁔(/*this*/ ref Index e, ж<strings.Builder> s) {
     if (e.Name != ""u8) {
         s.WriteString(e.Name);
     } else if (e.Str != nil) {
@@ -494,7 +462,7 @@ internal static void writeSuffixTo(this ref Index e, ж<strings.Builder> s) {
     }
 }
 
-internal static any toIndexKey(this ref Index e) {
+internal static any toIndexKey⁔(/*this*/ ref Index e) {
     if (e.Name != ""u8) {
         return e.Name;
     } else if (e.Str != nil) {
@@ -504,8 +472,7 @@ internal static any toIndexKey(this ref Index e) {
     } else if (!e.IsSlice) {
         return e.Start.toIndexKey();
     } else {
-        any start = default;
-        any end = default;
+        any start = default, end = default;
         var ok = true;
         if (e.Start != nil) {
             start = e.Start.toIndexKey();
@@ -522,29 +489,25 @@ internal static any toIndexKey(this ref Index e) {
     return default;
 }
 
-internal static slice<any> toIndices(this ref Index e, slice<any> xs) {
+internal static slice<any> toIndices⁔(/*this*/ ref Index e, slice<any> xs) {
     var k = e.toIndexKey(); if (k != nil) {
         return append(xs, k);
     }
     return default;
 }
 
-} partial class gojq_package {
-
 partial struct Func {
     public @string Name;
     public slice<ж<Query>> Args;
 }
 
-} partial class gojqᴛFunc {
-
-public static @string String(this ref Func e) {
+internal static @string String⁔(/*this*/ ref Func e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Func e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref Func e, ж<strings.Builder> s) {
     s.WriteString(e.Name);
     if (len(e.Args) > 0) {
         s.WriteByte((byte)'(');
@@ -558,22 +521,18 @@ internal static void writeTo(this ref Func e, ж<strings.Builder> s) {
     }
 }
 
-} partial class gojq_package {
-
 partial struct String {
     public @string Str;
     public slice<ж<Query>> Queries;
 }
 
-} partial class gojqᴛString {
-
-public static @string String(this ref String e) {
+internal static @string String⁔(/*this*/ ref String e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref String e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref String e, ж<strings.Builder> s) {
     if (e.Queries == nil) {
         jsonEncodeString(s, e.Str);
         return;
@@ -591,21 +550,17 @@ internal static void writeTo(this ref String e, ж<strings.Builder> s) {
     s.WriteByte((byte)'"');
 }
 
-} partial class gojq_package {
-
 partial struct Object {
     public slice<ж<ObjectKeyVal>> KeyVals;
 }
 
-} partial class gojqᴛObject {
-
-public static @string String(this ref Object e) {
+internal static @string String⁔(/*this*/ ref Object e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Object e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref Object e, ж<strings.Builder> s) {
     if (len(e.KeyVals) == 0) {
         s.WriteString("{}");
         return;
@@ -620,8 +575,6 @@ internal static void writeTo(this ref Object e, ж<strings.Builder> s) {
     s.WriteString(" }");
 }
 
-} partial class gojq_package {
-
 partial struct ObjectKeyVal {
     public @string Key;
     public ж<String> KeyString;
@@ -629,15 +582,13 @@ partial struct ObjectKeyVal {
     public ж<Query> Val;
 }
 
-} partial class gojqᴛObjectKeyVal {
-
-public static @string String(this ref ObjectKeyVal e) {
+internal static @string String⁔(/*this*/ ref ObjectKeyVal e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref ObjectKeyVal e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref ObjectKeyVal e, ж<strings.Builder> s) {
     if (e.Key != ""u8) {
         s.WriteString(e.Key);
     } else if (e.KeyString != nil) {
@@ -653,21 +604,17 @@ internal static void writeTo(this ref ObjectKeyVal e, ж<strings.Builder> s) {
     }
 }
 
-} partial class gojq_package {
-
 partial struct Array {
     public ж<Query> Query;
 }
 
-} partial class gojqᴛArray {
-
-public static @string String(this ref Array e) {
+internal static @string String⁔(/*this*/ ref Array e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Array e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref Array e, ж<strings.Builder> s) {
     s.WriteByte((byte)'[');
     if (e.Query != nil) {
         e.Query.writeTo(s);
@@ -675,23 +622,19 @@ internal static void writeTo(this ref Array e, ж<strings.Builder> s) {
     s.WriteByte((byte)']');
 }
 
-} partial class gojq_package {
-
 partial struct Suffix {
     public ж<Index> Index;
     public bool Iter;
     public bool Optional;
 }
 
-} partial class gojqᴛSuffix {
-
-public static @string String(this ref Suffix e) {
+internal static @string String⁔(/*this*/ ref Suffix e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Suffix e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref Suffix e, ж<strings.Builder> s) {
     if (e.Index != nil) {
         if (e.Index.Name != ""u8 || e.Index.Str != nil) {
             e.Index.writeTo(s);
@@ -705,7 +648,7 @@ internal static void writeTo(this ref Suffix e, ж<strings.Builder> s) {
     }
 }
 
-internal static ж<Term> toTerm(this ref Suffix e) {
+internal static ж<Term> toTerm⁔(/*this*/ ref Suffix e) {
     if (e.Index != nil) {
         return Ꮡ(new Term(Type: TermTypeIndex, Index: e.Index));
     } else if (e.Iter) {
@@ -715,14 +658,12 @@ internal static ж<Term> toTerm(this ref Suffix e) {
     }
 }
 
-internal static slice<any> toIndices(this ref Suffix e, slice<any> xs) {
+internal static slice<any> toIndices⁔(/*this*/ ref Suffix e, slice<any> xs) {
     if (e.Index == nil) {
         return default;
     }
     return e.Index.toIndices(xs);
 }
-
-} partial class gojq_package {
 
 partial struct If {
     public ж<Query> Cond;
@@ -731,15 +672,13 @@ partial struct If {
     public ж<Query> Else;
 }
 
-} partial class gojqᴛIf {
-
-public static @string String(this ref If e) {
+internal static @string String⁔(/*this*/ ref If e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref If e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref If e, ж<strings.Builder> s) {
     s.WriteString("if ");
     e.Cond.writeTo(s);
     s.WriteString(" then ");
@@ -755,44 +694,36 @@ internal static void writeTo(this ref If e, ж<strings.Builder> s) {
     s.WriteString(" end");
 }
 
-} partial class gojq_package {
-
 partial struct IfElif {
     public ж<Query> Cond;
     public ж<Query> Then;
 }
 
-} partial class gojqᴛIfElif {
-
-public static @string String(this ref IfElif e) {
+internal static @string String⁔(/*this*/ ref IfElif e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref IfElif e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref IfElif e, ж<strings.Builder> s) {
     s.WriteString("elif ");
     e.Cond.writeTo(s);
     s.WriteString(" then ");
     e.Then.writeTo(s);
 }
 
-} partial class gojq_package {
-
 partial struct Try {
     public ж<Query> Body;
     public ж<Query> Catch;
 }
 
-} partial class gojqᴛTry {
-
-public static @string String(this ref Try e) {
+internal static @string String⁔(/*this*/ ref Try e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Try e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref Try e, ж<strings.Builder> s) {
     s.WriteString("try ");
     e.Body.writeTo(s);
     if (e.Catch != nil) {
@@ -801,8 +732,6 @@ internal static void writeTo(this ref Try e, ж<strings.Builder> s) {
     }
 }
 
-} partial class gojq_package {
-
 partial struct Reduce {
     public ж<Query> Query;
     public ж<Pattern> Pattern;
@@ -810,15 +739,13 @@ partial struct Reduce {
     public ж<Query> Update;
 }
 
-} partial class gojqᴛReduce {
-
-public static @string String(this ref Reduce e) {
+internal static @string String⁔(/*this*/ ref Reduce e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Reduce e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref Reduce e, ж<strings.Builder> s) {
     s.WriteString("reduce ");
     e.Query.writeTo(s);
     s.WriteString(" as ");
@@ -830,8 +757,6 @@ internal static void writeTo(this ref Reduce e, ж<strings.Builder> s) {
     s.WriteByte((byte)')');
 }
 
-} partial class gojq_package {
-
 partial struct Foreach {
     public ж<Query> Query;
     public ж<Pattern> Pattern;
@@ -840,15 +765,13 @@ partial struct Foreach {
     public ж<Query> Extract;
 }
 
-} partial class gojqᴛForeach {
-
-public static @string String(this ref Foreach e) {
+internal static @string String⁔(/*this*/ ref Foreach e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Foreach e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref Foreach e, ж<strings.Builder> s) {
     s.WriteString("foreach ");
     e.Query.writeTo(s);
     s.WriteString(" as ");
@@ -864,29 +787,23 @@ internal static void writeTo(this ref Foreach e, ж<strings.Builder> s) {
     s.WriteByte((byte)')');
 }
 
-} partial class gojq_package {
-
 partial struct Label {
     public @string Ident;
     public ж<Query> Body;
 }
 
-} partial class gojqᴛLabel {
-
-public static @string String(this ref Label e) {
+internal static @string String⁔(/*this*/ ref Label e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref Label e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref Label e, ж<strings.Builder> s) {
     s.WriteString("label ");
     s.WriteString(e.Ident);
     s.WriteString(" | ");
     e.Body.writeTo(s);
 }
-
-} partial class gojq_package {
 
 partial struct ConstTerm {
     public ж<ConstObject> Object;
@@ -898,15 +815,13 @@ partial struct ConstTerm {
     public bool False;
 }
 
-} partial class gojqᴛConstTerm {
-
-public static @string String(this ref ConstTerm e) {
+internal static @string String⁔(/*this*/ ref ConstTerm e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref ConstTerm e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref ConstTerm e, ж<strings.Builder> s) {
     if (e.Object != nil) {
         e.Object.writeTo(s);
     } else if (e.Array != nil) {
@@ -924,7 +839,7 @@ internal static void writeTo(this ref ConstTerm e, ж<strings.Builder> s) {
     }
 }
 
-internal static any toValue(this ref ConstTerm e) {
+internal static any toValue⁔(/*this*/ ref ConstTerm e) {
     if (e.Object != nil) {
         return e.Object.ToValue();
     } else if (e.Array != nil) {
@@ -942,28 +857,24 @@ internal static any toValue(this ref ConstTerm e) {
     }
 }
 
-internal static (@string, bool) toString(this ref ConstTerm e) {
+internal static (@string, bool) toString⁔(/*this*/ ref ConstTerm e) {
     if (e.Object != nil || e.Array != nil || e.Number != ""u8 || e.Null || e.True || e.False) {
         return ("", false);
     }
     return (e.Str, true);
 }
 
-} partial class gojq_package {
-
 partial struct ConstObject {
     public slice<ж<ConstObjectKeyVal>> KeyVals;
 }
 
-} partial class gojqᴛConstObject {
-
-public static @string String(this ref ConstObject e) {
+internal static @string String⁔(/*this*/ ref ConstObject e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref ConstObject e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref ConstObject e, ж<strings.Builder> s) {
     if (len(e.KeyVals) == 0) {
         s.WriteString("{}");
         return;
@@ -978,7 +889,7 @@ internal static void writeTo(this ref ConstObject e, ж<strings.Builder> s) {
     s.WriteString(" }");
 }
 
-public static map<@string, any> ToValue(this ж<ConstObject> Ꮡe) {
+internal static map<@string, any> ToValue⁔(/*this*/ ж<ConstObject> Ꮡe) {
     ref var e = ref Ꮡe.DerefOrNull();
 
     if (Ꮡe == nil) {
@@ -995,23 +906,19 @@ public static map<@string, any> ToValue(this ж<ConstObject> Ꮡe) {
     return v;
 }
 
-} partial class gojq_package {
-
 partial struct ConstObjectKeyVal {
     public @string Key;
     public @string KeyString;
     public ж<ConstTerm> Val;
 }
 
-} partial class gojqᴛConstObjectKeyVal {
-
-public static @string String(this ref ConstObjectKeyVal e) {
+internal static @string String⁔(/*this*/ ref ConstObjectKeyVal e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref ConstObjectKeyVal e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref ConstObjectKeyVal e, ж<strings.Builder> s) {
     if (e.Key != ""u8) {
         s.WriteString(e.Key);
     } else {
@@ -1021,21 +928,17 @@ internal static void writeTo(this ref ConstObjectKeyVal e, ж<strings.Builder> s
     e.Val.writeTo(s);
 }
 
-} partial class gojq_package {
-
 partial struct ConstArray {
     public slice<ж<ConstTerm>> Elems;
 }
 
-} partial class gojqᴛConstArray {
-
-public static @string String(this ref ConstArray e) {
+internal static @string String⁔(/*this*/ ref ConstArray e) {
     ref var s = ref heap(new strings.Builder(), out var Ꮡs);
     e.writeTo(Ꮡs);
     return s.String();
 }
 
-internal static void writeTo(this ref ConstArray e, ж<strings.Builder> s) {
+internal static void writeTo⁔(/*this*/ ref ConstArray e, ж<strings.Builder> s) {
     s.WriteByte((byte)'[');
     foreach (var (i, eΔ1) in range(e.Elems)) {
         if (i > 0) {
@@ -1046,7 +949,7 @@ internal static void writeTo(this ref ConstArray e, ж<strings.Builder> s) {
     s.WriteByte((byte)']');
 }
 
-internal static slice<any> toValue(this ref ConstArray e) {
+internal static slice<any> toValue⁔(/*this*/ ref ConstArray e) {
     var v = new slice<any>(len(e.Elems));
     foreach (var (i, eΔ1) in range(e.Elems)) {
         v[i] = eΔ1.toValue();
@@ -1054,4 +957,4 @@ internal static slice<any> toValue(this ref ConstArray e) {
     return v;
 }
 
-} // end gojqᴛConstArray
+} // end gojq_package

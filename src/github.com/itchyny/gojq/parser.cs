@@ -1,7 +1,6 @@
 namespace go.github.com.itchyny;
 
 using __yyfmt__ = fmt_package;
-using static gojq_package;
 
 partial class gojq_package {
 
@@ -71,7 +70,7 @@ internal static UntypedInt tokExpr => 57387;
 internal static UntypedInt tokTerm => 57388;
 internal static UntypedInt tokEmptyCatch => 57389;
 
-[GoLazy] partial class lazyᴛyyToknames { internal static array<@string> yyToknames = new @string[]{
+[GoLazy] partial class lazyᴛyyToknames { internal static array<@string> yyToknames = array<@string>([
     "$end",
     "error",
     "$unk",
@@ -136,7 +135,7 @@ internal static UntypedInt tokEmptyCatch => 57389;
     "']'",
     "'{'",
     "'}'"
-}.array(); }
+]); }
 
 internal static array<@string> yyStatenames = new @string[]{}.array();
 
@@ -144,7 +143,7 @@ internal static UntypedInt yyEofCode => 1;
 internal static UntypedInt yyErrCode => 2;
 internal static UntypedInt yyInitialStackSize => 16;
 
-[GoLazy] partial class lazyᴛyyExca { internal static array<int16> yyExca = new int16[]{
+[GoLazy] partial class lazyᴛyyExca { internal static array<int16> yyExca = array<int16>([
     (int16)(-1), 1,
     1, (int16)(-1),
     (int16)(-2), 0,
@@ -157,13 +156,13 @@ internal static UntypedInt yyInitialStackSize => 16;
     (int16)(-1), 194,
     59, 114,
     (int16)(-2), 49
-}.array(); }
+]); }
 
 internal static UntypedInt yyPrivate => 57344;
 
 internal static UntypedInt yyLast => 733;
 
-[GoLazy] partial class lazyᴛyyAct { internal static array<int16> yyAct = new int16[]{
+[GoLazy] partial class lazyᴛyyAct { internal static array<int16> yyAct = array<int16>([
     79, 129, 174, 195, 103, 10, 210, 190, 175, 227,
     135, 32, 5, 158, 102, 108, 48, 93, 6, 123,
     243, 234, 50, 246, 233, 226, 225, 242, 110, 157,
@@ -238,9 +237,9 @@ internal static UntypedInt yyLast => 733;
     44, 0, 0, 0, 86, 87, 88, 89, 90, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 193
-}.array(); }
+]); }
 
-[GoLazy] partial class lazyᴛyyPact { internal static array<int16> yyPact = new int16[]{
+[GoLazy] partial class lazyᴛyyPact { internal static array<int16> yyPact = array<int16>([
     189, (int16)(-1000), (int16)(-1000), (int16)(-45), 405, 45, 642, (int16)(-1000), (int16)(-1000), (int16)(-1000),
     94, 110, 95, 556, 127, 593, 137, 39, 52, (int16)(-1000),
     (int16)(-1000), (int16)(-1000), (int16)(-1000), (int16)(-1000), (int16)(-27), (int16)(-1000), 367, 505, (int16)(-1000), 28,
@@ -270,16 +269,16 @@ internal static UntypedInt yyLast => 733;
     556, 304, 265, (int16)(-1000), 24, 205, (int16)(-1000), 193, 94, 556,
     556, (int16)(-1000), (int16)(-1000), 556, 173, 142, 94, (int16)(-1000), (int16)(-1000), 556,
     136, (int16)(-1000)
-}.array(); }
+]); }
 
-[GoLazy] partial class lazyᴛyyPgo { internal static array<int16> yyPgo = new int16[]{
+[GoLazy] partial class lazyᴛyyPgo { internal static array<int16> yyPgo = array<int16>([
     0, 319, 317, 316, 315, 10, 314, 245, 320, 307,
     0, 306, 1, 305, 304, 7, 32, 237, 11, 278,
     17, 277, 276, 265, 262, 248, 14, 6, 2, 8,
     236, 16, 233, 225, 3, 223, 218, 15, 4
-}.array(); }
+]); }
 
-[GoLazy] partial class lazyᴛyyR1 { internal static array<int8> yyR1 = new int8[]{
+[GoLazy] partial class lazyᴛyyR1 { internal static array<int8> yyR1 = array<int8>([
     0, 1, 2, 2, 3, 3, 4, 4, 5, 5,
     6, 6, 7, 7, 8, 8, 9, 9, 34, 34,
     10, 10, 10, 10, 10, 10, 16, 16, 16, 16,
@@ -296,9 +295,9 @@ internal static UntypedInt yyLast => 733;
     31, 31, 31, 32, 32, 33, 33, 37, 37, 37,
     37, 37, 37, 37, 37, 37, 37, 37, 37, 37,
     37, 37, 37, 37, 37, 37, 37, 37
-}.array(); }
+]); }
 
-[GoLazy] partial class lazyᴛyyR2 { internal static array<int8> yyR2 = new int8[]{
+[GoLazy] partial class lazyᴛyyR2 { internal static array<int8> yyR2 = array<int8>([
     0, 3, 0, 3, 0, 2, 6, 4, 0, 1,
     1, 1, 0, 2, 5, 8, 1, 3, 1, 1,
     2, 3, 5, 4, 3, 1, 3, 3, 3, 3,
@@ -315,9 +314,9 @@ internal static UntypedInt yyLast => 733;
     3, 3, 3, 2, 3, 1, 3, 1, 1, 1,
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
     1, 1, 1, 1, 1, 1, 1, 1
-}.array(); }
+]); }
 
-[GoLazy] partial class lazyᴛyyChk { internal static array<int16> yyChk = new int16[]{
+[GoLazy] partial class lazyᴛyyChk { internal static array<int16> yyChk = array<int16>([
     (int16)(-1000), (int16)(-1), (int16)(-2), 10, (int16)(-3), (int16)(-29), 63, (int16)(-6), (int16)(-4), (int16)(-7),
     (int16)(-10), 11, 12, (int16)(-8), 15, (int16)(-16), 13, (int16)(-17), 54, 33,
     34, 17, 18, 19, (int16)(-35), (int16)(-36), 63, 57, 35, 49,
@@ -347,9 +346,9 @@ internal static UntypedInt yyLast => 733;
     23, (int16)(-10), (int16)(-10), (int16)(-28), 59, (int16)(-10), 24, (int16)(-10), (int16)(-10), 58,
     58, (int16)(-12), 58, 21, (int16)(-10), (int16)(-10), (int16)(-10), 61, 61, 58,
     (int16)(-10), 61
-}.array(); }
+]); }
 
-[GoLazy] partial class lazyᴛyyDef { internal static array<int16> yyDef = new int16[]{
+[GoLazy] partial class lazyᴛyyDef { internal static array<int16> yyDef = array<int16>([
     2, (int16)(-2), 4, 0, 12, 0, 0, 1, 5, 10,
     11, 0, 0, 12, 0, 25, 0, 36, 50, 51,
     52, 55, 56, 57, 58, 60, 0, 0, 66, 0,
@@ -379,9 +378,9 @@ internal static UntypedInt yyLast => 733;
     0, 0, 0, 136, 0, 0, 72, 0, 103, 0,
     0, 48, 15, 0, 0, 0, 101, 74, 75, 0,
     0, 76
-}.array(); }
+]); }
 
-[GoLazy] partial class lazyᴛyyTok1 { internal static array<int8> yyTok1 = new int8[]{
+[GoLazy] partial class lazyᴛyyTok1 { internal static array<int8> yyTok1 = array<int8>([
     1, 3, 3, 3, 3, 3, 3, 3, 3, 3,
     3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
     3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
@@ -395,19 +394,19 @@ internal static UntypedInt yyLast => 733;
     3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
     3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
     3, 3, 3, 63, 47, 64
-}.array(); }
+]); }
 
-[GoLazy] partial class lazyᴛyyTok2 { internal static array<int8> yyTok2 = new int8[]{
+[GoLazy] partial class lazyᴛyyTok2 { internal static array<int8> yyTok2 = array<int8>([
     2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
     12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
     22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
     32, 33, 34, 35, 36, 37, 38, 39, 40, 41,
     42, 43, 44, 45, 46, 56
-}.array(); }
+]); }
 
-internal static array<int8> yyTok3 = new int8[]{
+internal static array<int8> yyTok3 = array<int8>([
     0
-}.array();
+]);
 
 
 partial struct yyErrorMessagesᴛ1 /*dyn*/ {
@@ -436,13 +435,9 @@ partial struct yyParserImpl {
     internal nint @char;
 }
 
-} partial class gojqᴛyyParserImpl {
-
-internal static nint Lookahead(this ref yyParserImpl p) {
+internal static nint Lookahead⁔(/*this*/ ref yyParserImpl p) {
     return p.@char;
 }
-
-} partial class gojq_package {
 
 internal static yyParser yyNewParser() {
     return new yyParserImplжyyParser(Ꮡ(new yyParserImpl()));
@@ -566,1056 +561,1049 @@ internal static (nint @char, nint token) yylex1(yyLexer lex, ж<yySymType> lval)
     return (@char, token);
 }
 
-internal static nint yyParse(yyLexer yylex) {
+internal static partial nint yyParse(yyLexer yylex) {
     return yyNewParser().Parse(yylex);
 }
 
-} partial class gojqᴛyyParserImpl {
+internal static nint Parse⁔(/*this*/ ж<yyParserImpl> Ꮡyyrcvr, yyLexer yylex) { GoFrame ᒐ = default; try {
+    ref var yyrcvr = ref Ꮡyyrcvr.DerefOrNull();
 
-internal static nint Parse(this ж<yyParserImpl> Ꮡyyrcvr, yyLexer yylex) {
-    GoFrame ᒐ = default;
-    try {
-        ref var yyrcvr = ref Ꮡyyrcvr.DerefOrNull();
+    nint yyn = default;
+    yySymType yyVAL = default;
+    slice<yySymType> yyDollar = default;
+    _ = yyDollar;
+    var yyS = yyrcvr.stack[..];
 
-        nint yyn = default;
-        yySymType yyVAL = default;
-        slice<yySymType> yyDollar = default;
-        _ = yyDollar;
-        var yyS = yyrcvr.stack[..];
-
-        nint Nerrs = 0;
-        nint Errflag = 0;
-        nint yystate = 0;
-        yyrcvr.@char = -1;
-        nint yytoken = -1;
-        defer(() => {
-            yystate = -1;
-            Ꮡyyrcvr.Value.@char = -1;
-            yytoken = -1;
-        }, ref ᒐ);
-        nint yyp = -1;
-        goto yystack;
+    nint Nerrs = 0;
+    nint Errflag = 0;
+    nint yystate = 0;
+    yyrcvr.@char = -1;
+    nint yytoken = -1;
+    defer([GoFunc("(*yyParserImpl).Parse.func1")] () => {
+        yystate = -1;
+        Ꮡyyrcvr.Value.@char = -1;
+        yytoken = -1;
+    }, ref ᒐ);
+    nint yyp = -1;
+    goto yystack;
 
 ret0:
-        return 0;
+    return 0;
 
 ret1:
-        return 1;
+    return 1;
 
 yystack:
-        if (yyDebug >= 4) {
-            __yyfmt__.Printf("char %v in %v\n"u8, yyTokname(yytoken), yyStatname(yystate));
-        }
+    if (yyDebug >= 4) {
+        __yyfmt__.Printf("char %v in %v\n"u8, yyTokname(yytoken), yyStatname(yystate));
+    }
 
-        yyp++;
-        if (yyp >= len(yyS)) {
-            var nyys = new slice<yySymType>(len(yyS) * 2);
-            copy(nyys, yyS);
-            yyS = nyys;
-        }
-        yyS[yyp] = yyVAL;
-        yyS[yyp].yys = yystate;
+    yyp++;
+    if (yyp >= len(yyS)) {
+        var nyys = new slice<yySymType>(len(yyS) * 2);
+        copy(nyys, yyS);
+        yyS = nyys;
+    }
+    yyS[yyp] = yyVAL;
+    yyS[yyp].yys = yystate;
 
 yynewstate:
-        yyn = (nint)yyPact[yystate];
-        if (yyn <= yyFlag) {
-            goto yydefault;
+    yyn = (nint)yyPact[yystate];
+    if (yyn <= yyFlag) {
+        goto yydefault;
+    }
+    if (yyrcvr.@char < 0) {
+        (yyrcvr.@char, yytoken) = yylex1(yylex, Ꮡyyrcvr.Ꮡlval);
+    }
+    yyn += yytoken;
+    if (yyn < 0 || yyn >= yyLast) {
+        goto yydefault;
+    }
+    yyn = (nint)yyAct[yyn];
+    if ((nint)yyChk[yyn] == yytoken) {
+        yyrcvr.@char = -1;
+        yytoken = -1;
+        yyVAL = yyrcvr.lval;
+        yystate = yyn;
+        if (Errflag > 0) {
+            Errflag--;
         }
+        goto yystack;
+    }
+
+yydefault:
+    yyn = (nint)yyDef[yystate];
+    if (yyn == -2) {
         if (yyrcvr.@char < 0) {
             (yyrcvr.@char, yytoken) = yylex1(yylex, Ꮡyyrcvr.Ꮡlval);
         }
-        yyn += yytoken;
-        if (yyn < 0 || yyn >= yyLast) {
-            goto yydefault;
-        }
-        yyn = (nint)yyAct[yyn];
-        if ((nint)yyChk[yyn] == yytoken) {
-            yyrcvr.@char = -1;
-            yytoken = -1;
-            yyVAL = yyrcvr.lval;
-            yystate = yyn;
-            if (Errflag > 0) {
-                Errflag--;
-            }
-            goto yystack;
-        }
 
-yydefault:
-        yyn = (nint)yyDef[yystate];
-        if (yyn == -2) {
-            if (yyrcvr.@char < 0) {
-                (yyrcvr.@char, yytoken) = yylex1(yylex, Ꮡyyrcvr.Ꮡlval);
+        nint xi = 0;
+        for (;;) {
+            if (yyExca[xi + 0] == -1 && (nint)yyExca[xi + 1] == yystate) {
+                break;
             }
-
-            nint xi = 0;
-            for (;;) {
-                if (yyExca[xi + 0] == -1 && (nint)yyExca[xi + 1] == yystate) {
-                    break;
-                }
-                xi += 2;
-            }
-            for (xi += 2; ; xi += 2) {
-                yyn = (nint)yyExca[xi + 0];
-                if (yyn < 0 || yyn == yytoken) {
-                    break;
-                }
-            }
-            yyn = (nint)yyExca[xi + 1];
-            if (yyn < 0) {
-                goto ret0;
+            xi += 2;
+        }
+        for (xi += 2; ; xi += 2) {
+            yyn = (nint)yyExca[xi + 0];
+            if (yyn < 0 || yyn == yytoken) {
+                break;
             }
         }
-        if (yyn == 0) {
-            var Errflagᴛ1 = Errflag;
-            var matchᴛ1 = false;
-            if (Errflagᴛ1 is 0) { matchᴛ1 = true;
-                yylex.Error(yyErrorMessage(yystate, yytoken));
-                Nerrs++;
-                if (yyDebug >= 1) {
-                    __yyfmt__.Printf("%s"u8, yyStatname(yystate));
-                    __yyfmt__.Printf(" saw %s\n"u8, yyTokname(yytoken));
-                }
-                fallthrough = true;
+        yyn = (nint)yyExca[xi + 1];
+        if (yyn < 0) {
+            goto ret0;
+        }
+    }
+    if (yyn == 0) {
+        var Errflagᴛ1 = Errflag;
+        var matchᴛ1 = false;
+        if (Errflagᴛ1 is 0) { matchᴛ1 = true;
+            yylex.Error(yyErrorMessage(yystate, yytoken));
+            Nerrs++;
+            if (yyDebug >= 1) {
+                __yyfmt__.Printf("%s"u8, yyStatname(yystate));
+                __yyfmt__.Printf(" saw %s\n"u8, yyTokname(yytoken));
             }
-            if (fallthrough || !matchᴛ1 && (Errflagᴛ1 is 1 or 2)) {
-                Errflag = 3;
+            fallthrough = true;
+        }
+        if (fallthrough || !matchᴛ1 && (Errflagᴛ1 is 1 or 2)) {
+            Errflag = 3;
 
-                while (yyp >= 0) {
-                    yyn = (nint)yyPact[yyS[yyp].yys] + (nint)yyErrCode;
-                    if (yyn >= 0 && yyn < yyLast) {
-                        yystate = (nint)yyAct[yyn];
-                        if ((nint)yyChk[yystate] == yyErrCode) {
-                            goto yystack;
-                        }
+            while (yyp >= 0) {
+                yyn = (nint)yyPact[yyS[yyp].yys] + (nint)yyErrCode;
+                if (yyn >= 0 && yyn < yyLast) {
+                    yystate = (nint)yyAct[yyn];
+                    if ((nint)yyChk[yystate] == yyErrCode) {
+                        goto yystack;
                     }
-
-                    if (yyDebug >= 2) {
-                        __yyfmt__.Printf("error recovery pops state %d\n"u8, yyS[yyp].yys);
-                    }
-                    yyp--;
                 }
+
+                if (yyDebug >= 2) {
+                    __yyfmt__.Printf("error recovery pops state %d\n"u8, yyS[yyp].yys);
+                }
+                yyp--;
+            }
+            goto ret1;
+        }
+        else if (Errflagᴛ1 is 3) { matchᴛ1 = true;
+            if (yyDebug >= 2) {
+                __yyfmt__.Printf("error recovery discards %s\n"u8, yyTokname(yytoken));
+            }
+            if (yytoken == yyEofCode) {
                 goto ret1;
             }
-            else if (Errflagᴛ1 is 3) { matchᴛ1 = true;
-                if (yyDebug >= 2) {
-                    __yyfmt__.Printf("error recovery discards %s\n"u8, yyTokname(yytoken));
-                }
-                if (yytoken == yyEofCode) {
-                    goto ret1;
-                }
-                yyrcvr.@char = -1;
-                yytoken = -1;
-                goto yynewstate;
-            }
-
+            yyrcvr.@char = -1;
+            yytoken = -1;
+            goto yynewstate;
         }
 
-        if (yyDebug >= 2) {
-            __yyfmt__.Printf("reduce %v in:\n\t%v\n"u8, yyn, yyStatname(yystate));
-        }
-
-        nint yynt = yyn;
-        nint yypt = yyp;
-        _ = yypt;
-
-        yyp -= (nint)yyR2[yyn];
-        if (yyp + 1 >= len(yyS)) {
-            var nyys = new slice<yySymType>(len(yyS) * 2);
-            copy(nyys, yyS);
-            yyS = nyys;
-        }
-        yyVAL = yyS[yyp + 1];
-
-        yyn = (nint)yyR1[yyn];
-        nint yyg = (nint)yyPgo[yyn];
-        nint yyj = yyg + yyS[yyp].yys + 1;
-
-        if (yyj >= yyLast) {
-            yystate = (nint)yyAct[yyg];
-        } else {
-            yystate = (nint)yyAct[yyj];
-            if ((nint)yyChk[yystate] != -yyn) {
-                yystate = (nint)yyAct[yyg];
-            }
-        }
-        switch (yynt) {
-        case 1: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                var query = yyDollar[3].value._<ж<Query>>();
-                query.Meta = yyDollar[1].value._<ж<ConstObject>>();
-                query.Imports = yyDollar[2].value._<slice<ж<Import>>>();
-                yylex._<yyLexer, ж<lexer>>().result = query;
-            }
-            break;
-        }
-        case 2: {
-            yyDollar = yyS.slice(yypt - 0, yypt + 1);
-            {
-                yyVAL.value = (ж<ConstObject>)nil;
-            }
-            break;
-        }
-        case 3: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = yyDollar[2].value;
-            }
-            break;
-        }
-        case 4: {
-            yyDollar = yyS.slice(yypt - 0, yypt + 1);
-            {
-                yyVAL.value = slice<ж<Import>>(default);
-            }
-            break;
-        }
-        case 5: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = append(yyDollar[1].value._<slice<ж<Import>>>(), yyDollar[2].value._<ж<Import>>());
-            }
-            break;
-        }
-        case 6: {
-            yyDollar = yyS.slice(yypt - 6, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Import(ImportPath: yyDollar[2].token, ImportAlias: yyDollar[4].token, Meta: yyDollar[5].value._<ж<ConstObject>>()));
-            }
-            break;
-        }
-        case 7: {
-            yyDollar = yyS.slice(yypt - 4, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Import(IncludePath: yyDollar[2].token, Meta: yyDollar[3].value._<ж<ConstObject>>()));
-            }
-            break;
-        }
-        case 8: {
-            yyDollar = yyS.slice(yypt - 0, yypt + 1);
-            {
-                yyVAL.value = (ж<ConstObject>)nil;
-            }
-            break;
-        }
-        case 10: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(FuncDefs: reverseFuncDef(yyDollar[1].value._<slice<ж<FuncDef>>>())));
-            }
-            break;
-        }
-        case 12: {
-            yyDollar = yyS.slice(yypt - 0, yypt + 1);
-            {
-                yyVAL.value = slice<ж<FuncDef>>(default);
-            }
-            break;
-        }
-        case 13: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = append(yyDollar[2].value._<slice<ж<FuncDef>>>(), yyDollar[1].value._<ж<FuncDef>>());
-            }
-            break;
-        }
-        case 14: {
-            yyDollar = yyS.slice(yypt - 5, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new FuncDef(Name: yyDollar[2].token, Body: yyDollar[4].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 15: {
-            yyDollar = yyS.slice(yypt - 8, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new FuncDef(yyDollar[2].token, yyDollar[4].value._<slice<@string>>(), yyDollar[7].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 16: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = slice<@string>([yyDollar[1].token]);
-            }
-            break;
-        }
-        case 17: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = append(yyDollar[1].value._<slice<@string>>(), yyDollar[3].token);
-            }
-            break;
-        }
-        case 20: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                var query = yyDollar[2].value._<ж<Query>>();
-                query.FuncDefs = prependFuncDef(query.FuncDefs, yyDollar[1].value._<ж<FuncDef>>());
-                yyVAL.value = query.OrTypedNil();
-            }
-            break;
-        }
-        case 21: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpPipe, Right: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 22: {
-            yyDollar = yyS.slice(yypt - 5, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpPipe, Right: yyDollar[5].value._<ж<Query>>(), Patterns: yyDollar[3].value._<slice<ж<Pattern>>>()));
-            }
-            break;
-        }
-        case 23: {
-            yyDollar = yyS.slice(yypt - 4, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Term: Ꮡ(new Term(Type: TermTypeLabel, Label: Ꮡ(new Label(yyDollar[2].token, yyDollar[4].value._<ж<Query>>()))))));
-            }
-            break;
-        }
-        case 24: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpComma, Right: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 26: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: yyDollar[2].@operator, Right: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 27: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: yyDollar[2].@operator, Right: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 28: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpOr, Right: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 29: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpAnd, Right: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 30: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: yyDollar[2].@operator, Right: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 31: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpAdd, Right: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 32: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpSub, Right: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 33: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpMul, Right: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 34: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpDiv, Right: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 35: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpMod, Right: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 36: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Term: yyDollar[1].value._<ж<Term>>()));
-            }
-            break;
-        }
-        case 37: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = slice<ж<Pattern>>([yyDollar[1].value._<ж<Pattern>>()]);
-            }
-            break;
-        }
-        case 38: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = append(yyDollar[1].value._<slice<ж<Pattern>>>(), yyDollar[3].value._<ж<Pattern>>());
-            }
-            break;
-        }
-        case 39: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Pattern(Name: yyDollar[1].token));
-            }
-            break;
-        }
-        case 40: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Pattern(Array: yyDollar[2].value._<slice<ж<Pattern>>>()));
-            }
-            break;
-        }
-        case 41: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Pattern(Object: yyDollar[2].value._<slice<ж<PatternObject>>>()));
-            }
-            break;
-        }
-        case 42: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = slice<ж<Pattern>>([yyDollar[1].value._<ж<Pattern>>()]);
-            }
-            break;
-        }
-        case 43: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = append(yyDollar[1].value._<slice<ж<Pattern>>>(), yyDollar[3].value._<ж<Pattern>>());
-            }
-            break;
-        }
-        case 44: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = slice<ж<PatternObject>>([yyDollar[1].value._<ж<PatternObject>>()]);
-            }
-            break;
-        }
-        case 45: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = append(yyDollar[1].value._<slice<ж<PatternObject>>>(), yyDollar[3].value._<ж<PatternObject>>());
-            }
-            break;
-        }
-        case 46: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new PatternObject(Key: yyDollar[1].token, Val: yyDollar[3].value._<ж<Pattern>>()));
-            }
-            break;
-        }
-        case 47: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new PatternObject(KeyString: yyDollar[1].value._<ж<String>>(), Val: yyDollar[3].value._<ж<Pattern>>()));
-            }
-            break;
-        }
-        case 48: {
-            yyDollar = yyS.slice(yypt - 5, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new PatternObject(KeyQuery: yyDollar[2].value._<ж<Query>>(), Val: yyDollar[5].value._<ж<Pattern>>()));
-            }
-            break;
-        }
-        case 49: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new PatternObject(Key: yyDollar[1].token));
-            }
-            break;
-        }
-        case 50: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeIdentity));
-            }
-            break;
-        }
-        case 51: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeRecurse));
-            }
-            break;
-        }
-        case 52: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeIndex, Index: Ꮡ(new Index(Name: yyDollar[1].token))));
-            }
-            break;
-        }
-        case 53: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                var suffix = yyDollar[2].value._<ж<Suffix>>();
-                if (suffix.Iter) {
-                    yyVAL.value = Ꮡ(new Term(Type: TermTypeIdentity, SuffixList: [suffix]));
-                } else {
-                    yyVAL.value = Ꮡ(new Term(Type: TermTypeIndex, Index: suffix.Index));
-                }
-            }
-            break;
-        }
-        case 54: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeIndex, Index: Ꮡ(new Index(Str: yyDollar[2].value._<ж<String>>()))));
-            }
-            break;
-        }
-        case 55: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeNull));
-            }
-            break;
-        }
-        case 56: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeTrue));
-            }
-            break;
-        }
-        case 57: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeFalse));
-            }
-            break;
-        }
-        case 58: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeFunc, Func: Ꮡ(new Func(Name: yyDollar[1].token))));
-            }
-            break;
-        }
-        case 59: {
-            yyDollar = yyS.slice(yypt - 4, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeFunc, Func: Ꮡ(new Func(Name: yyDollar[1].token, Args: yyDollar[3].value._<slice<ж<Query>>>()))));
-            }
-            break;
-        }
-        case 60: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeFunc, Func: Ꮡ(new Func(Name: yyDollar[1].token))));
-            }
-            break;
-        }
-        case 61: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeObject, Object: Ꮡ(new Object())));
-            }
-            break;
-        }
-        case 62: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeObject, Object: Ꮡ(new Object(yyDollar[2].value._<slice<ж<ObjectKeyVal>>>()))));
-            }
-            break;
-        }
-        case 63: {
-            yyDollar = yyS.slice(yypt - 4, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeObject, Object: Ꮡ(new Object(yyDollar[2].value._<slice<ж<ObjectKeyVal>>>()))));
-            }
-            break;
-        }
-        case 64: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeArray, Array: Ꮡ(new Array())));
-            }
-            break;
-        }
-        case 65: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeArray, Array: Ꮡ(new Array(yyDollar[2].value._<ж<Query>>()))));
-            }
-            break;
-        }
-        case 66: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeNumber, Number: yyDollar[1].token));
-            }
-            break;
-        }
-        case 67: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeUnary, Unary: Ꮡ(new Unary(OpAdd, yyDollar[2].value._<ж<Term>>()))));
-            }
-            break;
-        }
-        case 68: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeUnary, Unary: Ꮡ(new Unary(OpSub, yyDollar[2].value._<ж<Term>>()))));
-            }
-            break;
-        }
-        case 69: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeFormat, Format: yyDollar[1].token));
-            }
-            break;
-        }
-        case 70: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeFormat, Format: yyDollar[1].token, Str: yyDollar[2].value._<ж<String>>()));
-            }
-            break;
-        }
-        case 71: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeString, Str: yyDollar[1].value._<ж<String>>()));
-            }
-            break;
-        }
-        case 72: {
-            yyDollar = yyS.slice(yypt - 7, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeIf, If: Ꮡ(new If(yyDollar[2].value._<ж<Query>>(), yyDollar[4].value._<ж<Query>>(), yyDollar[5].value._<slice<ж<IfElif>>>(), yyDollar[6].value._<ж<Query>>()))));
-            }
-            break;
-        }
-        case 73: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeTry, Try: Ꮡ(new Try(yyDollar[2].value._<ж<Query>>(), yyDollar[3].value._<ж<Query>>()))));
-            }
-            break;
-        }
-        case 74: {
-            yyDollar = yyS.slice(yypt - 9, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeReduce, Reduce: Ꮡ(new Reduce(yyDollar[2].value._<ж<Query>>(), yyDollar[4].value._<ж<Pattern>>(), yyDollar[6].value._<ж<Query>>(), yyDollar[8].value._<ж<Query>>()))));
-            }
-            break;
-        }
-        case 75: {
-            yyDollar = yyS.slice(yypt - 9, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeForeach, Foreach: Ꮡ(new Foreach(yyDollar[2].value._<ж<Query>>(), yyDollar[4].value._<ж<Pattern>>(), yyDollar[6].value._<ж<Query>>(), yyDollar[8].value._<ж<Query>>(), nil))));
-            }
-            break;
-        }
-        case 76: {
-            yyDollar = yyS.slice(yypt - 11, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeForeach, Foreach: Ꮡ(new Foreach(yyDollar[2].value._<ж<Query>>(), yyDollar[4].value._<ж<Pattern>>(), yyDollar[6].value._<ж<Query>>(), yyDollar[8].value._<ж<Query>>(), yyDollar[10].value._<ж<Query>>()))));
-            }
-            break;
-        }
-        case 77: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeBreak, Break: yyDollar[2].token));
-            }
-            break;
-        }
-        case 78: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Term(Type: TermTypeQuery, Query: yyDollar[2].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 79: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyDollar[1].value._<ж<Term>>().SuffixList = append(yyDollar[1].value._<ж<Term>>().SuffixList, Ꮡ(new Suffix(Index: Ꮡ(new Index(Name: yyDollar[2].token)))));
-            }
-            break;
-        }
-        case 80: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyDollar[1].value._<ж<Term>>().SuffixList = append(yyDollar[1].value._<ж<Term>>().SuffixList, yyDollar[2].value._<ж<Suffix>>());
-            }
-            break;
-        }
-        case 81: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyDollar[1].value._<ж<Term>>().SuffixList = append(yyDollar[1].value._<ж<Term>>().SuffixList, Ꮡ(new Suffix(Optional: true)));
-            }
-            break;
-        }
-        case 82: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyDollar[1].value._<ж<Term>>().SuffixList = append(yyDollar[1].value._<ж<Term>>().SuffixList, yyDollar[3].value._<ж<Suffix>>());
-            }
-            break;
-        }
-        case 83: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyDollar[1].value._<ж<Term>>().SuffixList = append(yyDollar[1].value._<ж<Term>>().SuffixList, Ꮡ(new Suffix(Index: Ꮡ(new Index(Str: yyDollar[3].value._<ж<String>>())))));
-            }
-            break;
-        }
-        case 84: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new String(Str: yyDollar[1].token));
-            }
-            break;
-        }
-        case 85: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new String(Queries: yyDollar[2].value._<slice<ж<Query>>>()));
-            }
-            break;
-        }
-        case 86: {
-            yyDollar = yyS.slice(yypt - 0, yypt + 1);
-            {
-                yyVAL.value = slice<ж<Query>>([]);
-            }
-            break;
-        }
-        case 87: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = append(yyDollar[1].value._<slice<ж<Query>>>(), Ꮡ(new Query(Term: Ꮡ(new Term(Type: TermTypeString, Str: Ꮡ(new String(Str: yyDollar[2].token)))))));
-            }
-            break;
-        }
-        case 88: {
-            yyDollar = yyS.slice(yypt - 4, yypt + 1);
-            {
-                yylex._<yyLexer, ж<lexer>>().inString = true;
-                yyVAL.value = append(yyDollar[1].value._<slice<ж<Query>>>(), Ꮡ(new Query(Term: Ꮡ(new Term(Type: TermTypeQuery, Query: yyDollar[3].value._<ж<Query>>())))));
-            }
-            break;
-        }
-        case 93: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Suffix(Iter: true));
-            }
-            break;
-        }
-        case 94: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Suffix(Index: Ꮡ(new Index(Start: yyDollar[2].value._<ж<Query>>()))));
-            }
-            break;
-        }
-        case 95: {
-            yyDollar = yyS.slice(yypt - 4, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Suffix(Index: Ꮡ(new Index(Start: yyDollar[2].value._<ж<Query>>(), IsSlice: true))));
-            }
-            break;
-        }
-        case 96: {
-            yyDollar = yyS.slice(yypt - 4, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Suffix(Index: Ꮡ(new Index(End: yyDollar[3].value._<ж<Query>>(), IsSlice: true))));
-            }
-            break;
-        }
-        case 97: {
-            yyDollar = yyS.slice(yypt - 5, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Suffix(Index: Ꮡ(new Index(Start: yyDollar[2].value._<ж<Query>>(), End: yyDollar[4].value._<ж<Query>>(), IsSlice: true))));
-            }
-            break;
-        }
-        case 98: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = slice<ж<Query>>([yyDollar[1].value._<ж<Query>>()]);
-            }
-            break;
-        }
-        case 99: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = append(yyDollar[1].value._<slice<ж<Query>>>(), yyDollar[3].value._<ж<Query>>());
-            }
-            break;
-        }
-        case 100: {
-            yyDollar = yyS.slice(yypt - 0, yypt + 1);
-            {
-                yyVAL.value = slice<ж<IfElif>>(default);
-            }
-            break;
-        }
-        case 101: {
-            yyDollar = yyS.slice(yypt - 5, yypt + 1);
-            {
-                yyVAL.value = append(yyDollar[1].value._<slice<ж<IfElif>>>(), Ꮡ(new IfElif(yyDollar[3].value._<ж<Query>>(), yyDollar[5].value._<ж<Query>>())));
-            }
-            break;
-        }
-        case 102: {
-            yyDollar = yyS.slice(yypt - 0, yypt + 1);
-            {
-                yyVAL.value = (ж<Query>)nil;
-            }
-            break;
-        }
-        case 103: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = yyDollar[2].value;
-            }
-            break;
-        }
-        case 104: {
-            yyDollar = yyS.slice(yypt - 0, yypt + 1);
-            {
-                yyVAL.value = (ж<Query>)nil;
-            }
-            break;
-        }
-        case 105: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = yyDollar[2].value;
-            }
-            break;
-        }
-        case 106: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = slice<ж<ObjectKeyVal>>([yyDollar[1].value._<ж<ObjectKeyVal>>()]);
-            }
-            break;
-        }
-        case 107: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = append(yyDollar[1].value._<slice<ж<ObjectKeyVal>>>(), yyDollar[3].value._<ж<ObjectKeyVal>>());
-            }
-            break;
-        }
-        case 108: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ObjectKeyVal(Key: yyDollar[1].token, Val: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 109: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ObjectKeyVal(KeyString: yyDollar[1].value._<ж<String>>(), Val: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 110: {
-            yyDollar = yyS.slice(yypt - 5, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ObjectKeyVal(KeyQuery: yyDollar[2].value._<ж<Query>>(), Val: yyDollar[5].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 111: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ObjectKeyVal(Key: yyDollar[1].token));
-            }
-            break;
-        }
-        case 112: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ObjectKeyVal(KeyString: yyDollar[1].value._<ж<String>>()));
-            }
-            break;
-        }
-        case 116: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpPipe, Right: yyDollar[3].value._<ж<Query>>()));
-            }
-            break;
-        }
-        case 118: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstTerm(Object: yyDollar[1].value._<ж<ConstObject>>()));
-            }
-            break;
-        }
-        case 119: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstTerm(Array: yyDollar[1].value._<ж<ConstArray>>()));
-            }
-            break;
-        }
-        case 120: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstTerm(Number: yyDollar[1].token));
-            }
-            break;
-        }
-        case 121: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstTerm(Str: yyDollar[1].token));
-            }
-            break;
-        }
-        case 122: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstTerm(Null: true));
-            }
-            break;
-        }
-        case 123: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstTerm(True: true));
-            }
-            break;
-        }
-        case 124: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstTerm(False: true));
-            }
-            break;
-        }
-        case 125: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstObject());
-            }
-            break;
-        }
-        case 126: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstObject(yyDollar[2].value._<slice<ж<ConstObjectKeyVal>>>()));
-            }
-            break;
-        }
-        case 127: {
-            yyDollar = yyS.slice(yypt - 4, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstObject(yyDollar[2].value._<slice<ж<ConstObjectKeyVal>>>()));
-            }
-            break;
-        }
-        case 128: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = slice<ж<ConstObjectKeyVal>>([yyDollar[1].value._<ж<ConstObjectKeyVal>>()]);
-            }
-            break;
-        }
-        case 129: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = append(yyDollar[1].value._<slice<ж<ConstObjectKeyVal>>>(), yyDollar[3].value._<ж<ConstObjectKeyVal>>());
-            }
-            break;
-        }
-        case 130: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstObjectKeyVal(Key: yyDollar[1].token, Val: yyDollar[3].value._<ж<ConstTerm>>()));
-            }
-            break;
-        }
-        case 131: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstObjectKeyVal(Key: yyDollar[1].token, Val: yyDollar[3].value._<ж<ConstTerm>>()));
-            }
-            break;
-        }
-        case 132: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstObjectKeyVal(KeyString: yyDollar[1].token, Val: yyDollar[3].value._<ж<ConstTerm>>()));
-            }
-            break;
-        }
-        case 133: {
-            yyDollar = yyS.slice(yypt - 2, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstArray());
-            }
-            break;
-        }
-        case 134: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = Ꮡ(new ConstArray(yyDollar[2].value._<slice<ж<ConstTerm>>>()));
-            }
-            break;
-        }
-        case 135: {
-            yyDollar = yyS.slice(yypt - 1, yypt + 1);
-            {
-                yyVAL.value = slice<ж<ConstTerm>>([yyDollar[1].value._<ж<ConstTerm>>()]);
-            }
-            break;
-        }
-        case 136: {
-            yyDollar = yyS.slice(yypt - 3, yypt + 1);
-            {
-                yyVAL.value = append(yyDollar[1].value._<slice<ж<ConstTerm>>>(), yyDollar[3].value._<ж<ConstTerm>>());
-            }
-            break;
-        }}
-
-        goto yystack;
     }
-    catch (Exception ᒐex) when (GoFrame.IsPanic(ᒐex, out PanicException? ᒐp)) { GoFrame.Capture(ᒐp); return default; }
-    finally { ᒐ.Run(); }
-}
 
-} // end gojqᴛyyParserImpl
+    if (yyDebug >= 2) {
+        __yyfmt__.Printf("reduce %v in:\n\t%v\n"u8, yyn, yyStatname(yystate));
+    }
+
+    nint yynt = yyn;
+    nint yypt = yyp;
+    _ = yypt;
+
+    yyp -= (nint)yyR2[yyn];
+    if (yyp + 1 >= len(yyS)) {
+        var nyys = new slice<yySymType>(len(yyS) * 2);
+        copy(nyys, yyS);
+        yyS = nyys;
+    }
+    yyVAL = yyS[yyp + 1];
+
+    yyn = (nint)yyR1[yyn];
+    nint yyg = (nint)yyPgo[yyn];
+    nint yyj = yyg + yyS[yyp].yys + 1;
+
+    if (yyj >= yyLast) {
+        yystate = (nint)yyAct[yyg];
+    } else {
+        yystate = (nint)yyAct[yyj];
+        if ((nint)yyChk[yystate] != -yyn) {
+            yystate = (nint)yyAct[yyg];
+        }
+    }
+    switch (yynt) {
+    case 1: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            var query = yyDollar[3].value._<ж<Query>>();
+            query.Meta = yyDollar[1].value._<ж<ConstObject>>();
+            query.Imports = yyDollar[2].value._<slice<ж<Import>>>();
+            yylex._<yyLexer, ж<lexer>>().result = query;
+        }
+        break;
+    }
+    case 2: {
+        yyDollar = yyS.slice(yypt - 0, yypt + 1);
+        {
+            yyVAL.value = (ж<ConstObject>)nil;
+        }
+        break;
+    }
+    case 3: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = yyDollar[2].value;
+        }
+        break;
+    }
+    case 4: {
+        yyDollar = yyS.slice(yypt - 0, yypt + 1);
+        {
+            yyVAL.value = slice<ж<Import>>(default);
+        }
+        break;
+    }
+    case 5: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = append(yyDollar[1].value._<slice<ж<Import>>>(), yyDollar[2].value._<ж<Import>>());
+        }
+        break;
+    }
+    case 6: {
+        yyDollar = yyS.slice(yypt - 6, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Import(ImportPath: yyDollar[2].token, ImportAlias: yyDollar[4].token, Meta: yyDollar[5].value._<ж<ConstObject>>()));
+        }
+        break;
+    }
+    case 7: {
+        yyDollar = yyS.slice(yypt - 4, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Import(IncludePath: yyDollar[2].token, Meta: yyDollar[3].value._<ж<ConstObject>>()));
+        }
+        break;
+    }
+    case 8: {
+        yyDollar = yyS.slice(yypt - 0, yypt + 1);
+        {
+            yyVAL.value = (ж<ConstObject>)nil;
+        }
+        break;
+    }
+    case 10: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(FuncDefs: reverseFuncDef(yyDollar[1].value._<slice<ж<FuncDef>>>())));
+        }
+        break;
+    }
+    case 12: {
+        yyDollar = yyS.slice(yypt - 0, yypt + 1);
+        {
+            yyVAL.value = slice<ж<FuncDef>>(default);
+        }
+        break;
+    }
+    case 13: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = append(yyDollar[2].value._<slice<ж<FuncDef>>>(), yyDollar[1].value._<ж<FuncDef>>());
+        }
+        break;
+    }
+    case 14: {
+        yyDollar = yyS.slice(yypt - 5, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new FuncDef(Name: yyDollar[2].token, Body: yyDollar[4].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 15: {
+        yyDollar = yyS.slice(yypt - 8, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new FuncDef(yyDollar[2].token, yyDollar[4].value._<slice<@string>>(), yyDollar[7].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 16: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = slice<@string>([yyDollar[1].token]);
+        }
+        break;
+    }
+    case 17: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = append(yyDollar[1].value._<slice<@string>>(), yyDollar[3].token);
+        }
+        break;
+    }
+    case 20: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            var query = yyDollar[2].value._<ж<Query>>();
+            query.FuncDefs = prependFuncDef(query.FuncDefs, yyDollar[1].value._<ж<FuncDef>>());
+            yyVAL.value = query.OrTypedNil();
+        }
+        break;
+    }
+    case 21: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpPipe, Right: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 22: {
+        yyDollar = yyS.slice(yypt - 5, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpPipe, Right: yyDollar[5].value._<ж<Query>>(), Patterns: yyDollar[3].value._<slice<ж<Pattern>>>()));
+        }
+        break;
+    }
+    case 23: {
+        yyDollar = yyS.slice(yypt - 4, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Term: Ꮡ(new Term(Type: TermTypeLabel, Label: Ꮡ(new Label(yyDollar[2].token, yyDollar[4].value._<ж<Query>>()))))));
+        }
+        break;
+    }
+    case 24: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpComma, Right: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 26: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: yyDollar[2].@operator, Right: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 27: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: yyDollar[2].@operator, Right: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 28: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpOr, Right: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 29: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpAnd, Right: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 30: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: yyDollar[2].@operator, Right: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 31: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpAdd, Right: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 32: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpSub, Right: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 33: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpMul, Right: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 34: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpDiv, Right: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 35: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpMod, Right: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 36: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Term: yyDollar[1].value._<ж<Term>>()));
+        }
+        break;
+    }
+    case 37: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = slice<ж<Pattern>>([yyDollar[1].value._<ж<Pattern>>()]);
+        }
+        break;
+    }
+    case 38: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = append(yyDollar[1].value._<slice<ж<Pattern>>>(), yyDollar[3].value._<ж<Pattern>>());
+        }
+        break;
+    }
+    case 39: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Pattern(Name: yyDollar[1].token));
+        }
+        break;
+    }
+    case 40: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Pattern(Array: yyDollar[2].value._<slice<ж<Pattern>>>()));
+        }
+        break;
+    }
+    case 41: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Pattern(Object: yyDollar[2].value._<slice<ж<PatternObject>>>()));
+        }
+        break;
+    }
+    case 42: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = slice<ж<Pattern>>([yyDollar[1].value._<ж<Pattern>>()]);
+        }
+        break;
+    }
+    case 43: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = append(yyDollar[1].value._<slice<ж<Pattern>>>(), yyDollar[3].value._<ж<Pattern>>());
+        }
+        break;
+    }
+    case 44: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = slice<ж<PatternObject>>([yyDollar[1].value._<ж<PatternObject>>()]);
+        }
+        break;
+    }
+    case 45: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = append(yyDollar[1].value._<slice<ж<PatternObject>>>(), yyDollar[3].value._<ж<PatternObject>>());
+        }
+        break;
+    }
+    case 46: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new PatternObject(Key: yyDollar[1].token, Val: yyDollar[3].value._<ж<Pattern>>()));
+        }
+        break;
+    }
+    case 47: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new PatternObject(KeyString: yyDollar[1].value._<ж<String>>(), Val: yyDollar[3].value._<ж<Pattern>>()));
+        }
+        break;
+    }
+    case 48: {
+        yyDollar = yyS.slice(yypt - 5, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new PatternObject(KeyQuery: yyDollar[2].value._<ж<Query>>(), Val: yyDollar[5].value._<ж<Pattern>>()));
+        }
+        break;
+    }
+    case 49: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new PatternObject(Key: yyDollar[1].token));
+        }
+        break;
+    }
+    case 50: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeIdentity));
+        }
+        break;
+    }
+    case 51: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeRecurse));
+        }
+        break;
+    }
+    case 52: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeIndex, Index: Ꮡ(new Index(Name: yyDollar[1].token))));
+        }
+        break;
+    }
+    case 53: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            var suffix = yyDollar[2].value._<ж<Suffix>>();
+            if (suffix.Iter) {
+                yyVAL.value = Ꮡ(new Term(Type: TermTypeIdentity, SuffixList: [suffix]));
+            } else {
+                yyVAL.value = Ꮡ(new Term(Type: TermTypeIndex, Index: suffix.Index));
+            }
+        }
+        break;
+    }
+    case 54: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeIndex, Index: Ꮡ(new Index(Str: yyDollar[2].value._<ж<String>>()))));
+        }
+        break;
+    }
+    case 55: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeNull));
+        }
+        break;
+    }
+    case 56: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeTrue));
+        }
+        break;
+    }
+    case 57: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeFalse));
+        }
+        break;
+    }
+    case 58: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeFunc, Func: Ꮡ(new Func(Name: yyDollar[1].token))));
+        }
+        break;
+    }
+    case 59: {
+        yyDollar = yyS.slice(yypt - 4, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeFunc, Func: Ꮡ(new Func(Name: yyDollar[1].token, Args: yyDollar[3].value._<slice<ж<Query>>>()))));
+        }
+        break;
+    }
+    case 60: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeFunc, Func: Ꮡ(new Func(Name: yyDollar[1].token))));
+        }
+        break;
+    }
+    case 61: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeObject, Object: Ꮡ(new Object())));
+        }
+        break;
+    }
+    case 62: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeObject, Object: Ꮡ(new Object(yyDollar[2].value._<slice<ж<ObjectKeyVal>>>()))));
+        }
+        break;
+    }
+    case 63: {
+        yyDollar = yyS.slice(yypt - 4, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeObject, Object: Ꮡ(new Object(yyDollar[2].value._<slice<ж<ObjectKeyVal>>>()))));
+        }
+        break;
+    }
+    case 64: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeArray, Array: Ꮡ(new Array())));
+        }
+        break;
+    }
+    case 65: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeArray, Array: Ꮡ(new Array(yyDollar[2].value._<ж<Query>>()))));
+        }
+        break;
+    }
+    case 66: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeNumber, Number: yyDollar[1].token));
+        }
+        break;
+    }
+    case 67: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeUnary, Unary: Ꮡ(new Unary(OpAdd, yyDollar[2].value._<ж<Term>>()))));
+        }
+        break;
+    }
+    case 68: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeUnary, Unary: Ꮡ(new Unary(OpSub, yyDollar[2].value._<ж<Term>>()))));
+        }
+        break;
+    }
+    case 69: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeFormat, Format: yyDollar[1].token));
+        }
+        break;
+    }
+    case 70: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeFormat, Format: yyDollar[1].token, Str: yyDollar[2].value._<ж<String>>()));
+        }
+        break;
+    }
+    case 71: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeString, Str: yyDollar[1].value._<ж<String>>()));
+        }
+        break;
+    }
+    case 72: {
+        yyDollar = yyS.slice(yypt - 7, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeIf, If: Ꮡ(new If(yyDollar[2].value._<ж<Query>>(), yyDollar[4].value._<ж<Query>>(), yyDollar[5].value._<slice<ж<IfElif>>>(), yyDollar[6].value._<ж<Query>>()))));
+        }
+        break;
+    }
+    case 73: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeTry, Try: Ꮡ(new Try(yyDollar[2].value._<ж<Query>>(), yyDollar[3].value._<ж<Query>>()))));
+        }
+        break;
+    }
+    case 74: {
+        yyDollar = yyS.slice(yypt - 9, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeReduce, Reduce: Ꮡ(new Reduce(yyDollar[2].value._<ж<Query>>(), yyDollar[4].value._<ж<Pattern>>(), yyDollar[6].value._<ж<Query>>(), yyDollar[8].value._<ж<Query>>()))));
+        }
+        break;
+    }
+    case 75: {
+        yyDollar = yyS.slice(yypt - 9, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeForeach, Foreach: Ꮡ(new Foreach(yyDollar[2].value._<ж<Query>>(), yyDollar[4].value._<ж<Pattern>>(), yyDollar[6].value._<ж<Query>>(), yyDollar[8].value._<ж<Query>>(), nil))));
+        }
+        break;
+    }
+    case 76: {
+        yyDollar = yyS.slice(yypt - 11, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeForeach, Foreach: Ꮡ(new Foreach(yyDollar[2].value._<ж<Query>>(), yyDollar[4].value._<ж<Pattern>>(), yyDollar[6].value._<ж<Query>>(), yyDollar[8].value._<ж<Query>>(), yyDollar[10].value._<ж<Query>>()))));
+        }
+        break;
+    }
+    case 77: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeBreak, Break: yyDollar[2].token));
+        }
+        break;
+    }
+    case 78: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Term(Type: TermTypeQuery, Query: yyDollar[2].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 79: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyDollar[1].value._<ж<Term>>().SuffixList = append(yyDollar[1].value._<ж<Term>>().SuffixList, Ꮡ(new Suffix(Index: Ꮡ(new Index(Name: yyDollar[2].token)))));
+        }
+        break;
+    }
+    case 80: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyDollar[1].value._<ж<Term>>().SuffixList = append(yyDollar[1].value._<ж<Term>>().SuffixList, yyDollar[2].value._<ж<Suffix>>());
+        }
+        break;
+    }
+    case 81: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyDollar[1].value._<ж<Term>>().SuffixList = append(yyDollar[1].value._<ж<Term>>().SuffixList, Ꮡ(new Suffix(Optional: true)));
+        }
+        break;
+    }
+    case 82: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyDollar[1].value._<ж<Term>>().SuffixList = append(yyDollar[1].value._<ж<Term>>().SuffixList, yyDollar[3].value._<ж<Suffix>>());
+        }
+        break;
+    }
+    case 83: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyDollar[1].value._<ж<Term>>().SuffixList = append(yyDollar[1].value._<ж<Term>>().SuffixList, Ꮡ(new Suffix(Index: Ꮡ(new Index(Str: yyDollar[3].value._<ж<String>>())))));
+        }
+        break;
+    }
+    case 84: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new String(Str: yyDollar[1].token));
+        }
+        break;
+    }
+    case 85: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new String(Queries: yyDollar[2].value._<slice<ж<Query>>>()));
+        }
+        break;
+    }
+    case 86: {
+        yyDollar = yyS.slice(yypt - 0, yypt + 1);
+        {
+            yyVAL.value = slice<ж<Query>>([]);
+        }
+        break;
+    }
+    case 87: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = append(yyDollar[1].value._<slice<ж<Query>>>(), Ꮡ(new Query(Term: Ꮡ(new Term(Type: TermTypeString, Str: Ꮡ(new String(Str: yyDollar[2].token)))))));
+        }
+        break;
+    }
+    case 88: {
+        yyDollar = yyS.slice(yypt - 4, yypt + 1);
+        {
+            yylex._<yyLexer, ж<lexer>>().inString = true;
+            yyVAL.value = append(yyDollar[1].value._<slice<ж<Query>>>(), Ꮡ(new Query(Term: Ꮡ(new Term(Type: TermTypeQuery, Query: yyDollar[3].value._<ж<Query>>())))));
+        }
+        break;
+    }
+    case 93: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Suffix(Iter: true));
+        }
+        break;
+    }
+    case 94: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Suffix(Index: Ꮡ(new Index(Start: yyDollar[2].value._<ж<Query>>()))));
+        }
+        break;
+    }
+    case 95: {
+        yyDollar = yyS.slice(yypt - 4, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Suffix(Index: Ꮡ(new Index(Start: yyDollar[2].value._<ж<Query>>(), IsSlice: true))));
+        }
+        break;
+    }
+    case 96: {
+        yyDollar = yyS.slice(yypt - 4, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Suffix(Index: Ꮡ(new Index(End: yyDollar[3].value._<ж<Query>>(), IsSlice: true))));
+        }
+        break;
+    }
+    case 97: {
+        yyDollar = yyS.slice(yypt - 5, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Suffix(Index: Ꮡ(new Index(Start: yyDollar[2].value._<ж<Query>>(), End: yyDollar[4].value._<ж<Query>>(), IsSlice: true))));
+        }
+        break;
+    }
+    case 98: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = slice<ж<Query>>([yyDollar[1].value._<ж<Query>>()]);
+        }
+        break;
+    }
+    case 99: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = append(yyDollar[1].value._<slice<ж<Query>>>(), yyDollar[3].value._<ж<Query>>());
+        }
+        break;
+    }
+    case 100: {
+        yyDollar = yyS.slice(yypt - 0, yypt + 1);
+        {
+            yyVAL.value = slice<ж<IfElif>>(default);
+        }
+        break;
+    }
+    case 101: {
+        yyDollar = yyS.slice(yypt - 5, yypt + 1);
+        {
+            yyVAL.value = append(yyDollar[1].value._<slice<ж<IfElif>>>(), Ꮡ(new IfElif(yyDollar[3].value._<ж<Query>>(), yyDollar[5].value._<ж<Query>>())));
+        }
+        break;
+    }
+    case 102: {
+        yyDollar = yyS.slice(yypt - 0, yypt + 1);
+        {
+            yyVAL.value = (ж<Query>)nil;
+        }
+        break;
+    }
+    case 103: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = yyDollar[2].value;
+        }
+        break;
+    }
+    case 104: {
+        yyDollar = yyS.slice(yypt - 0, yypt + 1);
+        {
+            yyVAL.value = (ж<Query>)nil;
+        }
+        break;
+    }
+    case 105: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = yyDollar[2].value;
+        }
+        break;
+    }
+    case 106: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = slice<ж<ObjectKeyVal>>([yyDollar[1].value._<ж<ObjectKeyVal>>()]);
+        }
+        break;
+    }
+    case 107: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = append(yyDollar[1].value._<slice<ж<ObjectKeyVal>>>(), yyDollar[3].value._<ж<ObjectKeyVal>>());
+        }
+        break;
+    }
+    case 108: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ObjectKeyVal(Key: yyDollar[1].token, Val: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 109: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ObjectKeyVal(KeyString: yyDollar[1].value._<ж<String>>(), Val: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 110: {
+        yyDollar = yyS.slice(yypt - 5, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ObjectKeyVal(KeyQuery: yyDollar[2].value._<ж<Query>>(), Val: yyDollar[5].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 111: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ObjectKeyVal(Key: yyDollar[1].token));
+        }
+        break;
+    }
+    case 112: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ObjectKeyVal(KeyString: yyDollar[1].value._<ж<String>>()));
+        }
+        break;
+    }
+    case 116: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new Query(Left: yyDollar[1].value._<ж<Query>>(), Op: OpPipe, Right: yyDollar[3].value._<ж<Query>>()));
+        }
+        break;
+    }
+    case 118: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstTerm(Object: yyDollar[1].value._<ж<ConstObject>>()));
+        }
+        break;
+    }
+    case 119: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstTerm(Array: yyDollar[1].value._<ж<ConstArray>>()));
+        }
+        break;
+    }
+    case 120: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstTerm(Number: yyDollar[1].token));
+        }
+        break;
+    }
+    case 121: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstTerm(Str: yyDollar[1].token));
+        }
+        break;
+    }
+    case 122: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstTerm(Null: true));
+        }
+        break;
+    }
+    case 123: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstTerm(True: true));
+        }
+        break;
+    }
+    case 124: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstTerm(False: true));
+        }
+        break;
+    }
+    case 125: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstObject());
+        }
+        break;
+    }
+    case 126: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstObject(yyDollar[2].value._<slice<ж<ConstObjectKeyVal>>>()));
+        }
+        break;
+    }
+    case 127: {
+        yyDollar = yyS.slice(yypt - 4, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstObject(yyDollar[2].value._<slice<ж<ConstObjectKeyVal>>>()));
+        }
+        break;
+    }
+    case 128: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = slice<ж<ConstObjectKeyVal>>([yyDollar[1].value._<ж<ConstObjectKeyVal>>()]);
+        }
+        break;
+    }
+    case 129: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = append(yyDollar[1].value._<slice<ж<ConstObjectKeyVal>>>(), yyDollar[3].value._<ж<ConstObjectKeyVal>>());
+        }
+        break;
+    }
+    case 130: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstObjectKeyVal(Key: yyDollar[1].token, Val: yyDollar[3].value._<ж<ConstTerm>>()));
+        }
+        break;
+    }
+    case 131: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstObjectKeyVal(Key: yyDollar[1].token, Val: yyDollar[3].value._<ж<ConstTerm>>()));
+        }
+        break;
+    }
+    case 132: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstObjectKeyVal(KeyString: yyDollar[1].token, Val: yyDollar[3].value._<ж<ConstTerm>>()));
+        }
+        break;
+    }
+    case 133: {
+        yyDollar = yyS.slice(yypt - 2, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstArray());
+        }
+        break;
+    }
+    case 134: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = Ꮡ(new ConstArray(yyDollar[2].value._<slice<ж<ConstTerm>>>()));
+        }
+        break;
+    }
+    case 135: {
+        yyDollar = yyS.slice(yypt - 1, yypt + 1);
+        {
+            yyVAL.value = slice<ж<ConstTerm>>([yyDollar[1].value._<ж<ConstTerm>>()]);
+        }
+        break;
+    }
+    case 136: {
+        yyDollar = yyS.slice(yypt - 3, yypt + 1);
+        {
+            yyVAL.value = append(yyDollar[1].value._<slice<ж<ConstTerm>>>(), yyDollar[3].value._<ж<ConstTerm>>());
+        }
+        break;
+    }}
+
+    goto yystack;
+} catch (Exception ᒐe) when (ᒐ.Is(ᒐe)) { ᒐ.Capture(); return default; } finally { ᒐ.Run(); } }
+
+} // end gojq_package

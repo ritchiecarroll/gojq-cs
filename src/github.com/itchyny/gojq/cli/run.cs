@@ -4,7 +4,7 @@ using os = os_package;
 
 partial class cli_package {
 
-public static nint Run() {
+public static partial nint Run() {
     return (Ꮡ(new cli(
         inStream: new os_FileжReader(os.Stdin),
         outStream: new os.FileжWriter(os.Stdout),

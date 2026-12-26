@@ -4,42 +4,42 @@ using fmt = fmt_package;
 
 partial class gojq_package {
 
-// type CompilerOption is a methodless func type — rendered inline as its base delegate
+public delegate void CompilerOption(ж<compiler> _);
 
-public static Action<ж<compiler>> WithModuleLoader(ModuleLoader moduleLoader) {
-    return (ж<compiler> c) => {
+public static CompilerOption WithModuleLoader(ModuleLoader moduleLoader) {
+    return [GoFunc("WithModuleLoader.func1")] (ж<compiler> c) => {
         c.moduleLoader = moduleLoader;
     };
 }
 
-public static Action<ж<compiler>> WithEnvironLoader(Func<slice<@string>> environLoader) {
-    return (ж<compiler> c) => {
+public static CompilerOption WithEnvironLoader(Func<slice<@string>> environLoader) {
+    return [GoFunc("WithEnvironLoader.func1")] (ж<compiler> c) => {
         c.environLoader = environLoader;
     };
 }
 
-public static Action<ж<compiler>> WithVariables(slice<@string> variables) {
+public static CompilerOption WithVariables(slice<@string> variables) {
     var variablesʗ1 = variables;
-    return (ж<compiler> c) => {
+    return [GoFunc("WithVariables.func1")] (ж<compiler> c) => {
         c.variables = variablesʗ1;
     };
 }
 
-public static Action<ж<compiler>> WithFunction(@string name, nint minarity, nint maxarity, Func<any, slice<any>, any> f) {
+public static CompilerOption WithFunction(@string name, nint minarity, nint maxarity, Func<any, slice<any>, any> f) {
     return withFunction(name, minarity, maxarity, false, f);
 }
 
-public static Action<ж<compiler>> WithIterFunction(@string name, nint minarity, nint maxarity, Func<any, slice<any>, Iter> f) {
+public static CompilerOption WithIterFunction(@string name, nint minarity, nint maxarity, Func<any, slice<any>, Iter> f) {
     return withFunction(name, minarity, maxarity, true,
-        (any v, slice<any> args) => f(v, args));
+        [GoFunc("WithIterFunction.func1")] (any v, slice<any> args) => f(v, args));
 }
 
-internal static Action<ж<compiler>> withFunction(@string name, nint minarity, nint maxarity, bool iter, Func<any, slice<any>, any> f) {
+internal static CompilerOption withFunction(@string name, nint minarity, nint maxarity, bool iter, Func<any, slice<any>, any> f) {
     if (!(0 <= minarity && minarity <= maxarity && maxarity <= 30)) {
         throw panic(fmt.Sprintf("invalid arity for %q: %d, %d"u8, name, minarity, maxarity));
     }
     nint argcount = ((nint)1).Lsh((int64)(maxarity + 1)) - ((nint)1).Lsh((int64)(minarity));
-    return (ж<compiler> c) => {
+    return [GoFunc("withFunction.func1")] (ж<compiler> c) => {
         if (c.customFuncs == nil) {
             c.customFuncs = new map<@string, function>();
         }
@@ -52,7 +52,7 @@ internal static Action<ж<compiler>> withFunction(@string name, nint minarity, n
                     var fnʗ1 = fn;
                 c.customFuncs[name] = new function(
                     argcount | fn.argcount, iter,
-                    (any x, slice<any> xs) => {
+                    [GoFunc("withFunction.func1.1")] (any x, slice<any> xs) => {
                         if ((argcount & (((nint)1).Lsh((int64)(len(xs))))) != 0) {
                             return f(x, xs);
                         }
@@ -66,8 +66,8 @@ internal static Action<ж<compiler>> withFunction(@string name, nint minarity, n
     };
 }
 
-public static Action<ж<compiler>> WithInputIter(Iter inputIter) {
-    return (ж<compiler> c) => {
+public static CompilerOption WithInputIter(Iter inputIter) {
+    return [GoFunc("WithInputIter.func1")] (ж<compiler> c) => {
         c.inputIter = inputIter;
     };
 }

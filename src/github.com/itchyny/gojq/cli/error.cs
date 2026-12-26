@@ -15,7 +15,6 @@ using go.github.com.itchyny;
 using go.github.com.itchyny.go_yaml;
 using go.github.com.mattn.go_runewidth;
 using unicode;
-using static cli_package;
 
 partial class cli_package {
 
@@ -23,81 +22,63 @@ partial struct emptyError {
     internal error err;
 }
 
-} partial class cliᴛemptyError {
-
-internal static @string Error(this ref emptyError _) {
+internal static @string Error⁔(/*this*/ ref emptyError _) {
     return "";
 }
 
-internal static void isEmptyError(this ref emptyError _) { }
+internal static void isEmptyError⁔(/*this*/ ref emptyError _) { }
 
-internal static nint ExitCode(this ref emptyError err) {
+internal static partial nint ExitCode⁔(/*this*/ ref emptyError err) {
     var (errΔ1, ok) = err.err._<run_typeᴛ1>(ᐧ); if (ok) {
         return errΔ1.ExitCode();
     }
     return exitCodeDefaultErr;
 }
 
-} partial class cli_package {
-
 partial struct exitCodeError {
     internal nint code;
 }
 
-} partial class cliᴛexitCodeError {
-
-internal static @string Error(this ref exitCodeError err) {
+internal static @string Error⁔(/*this*/ ref exitCodeError err) {
     return "exit code: "u8 + strconv.Itoa(err.code);
 }
 
-internal static void isEmptyError(this ref exitCodeError _) { }
+internal static void isEmptyError⁔(/*this*/ ref exitCodeError _) { }
 
-internal static nint ExitCode(this ref exitCodeError err) {
+internal static nint ExitCode⁔(/*this*/ ref exitCodeError err) {
     return err.code;
 }
-
-} partial class cli_package {
 
 partial struct flagParseError {
     internal error err;
 }
 
-} partial class cliᴛflagParseError {
-
-internal static @string Error(this ref flagParseError err) {
+internal static partial @string Error⁔(/*this*/ ref flagParseError err) {
     return err.err.Error();
 }
 
-internal static nint ExitCode(this ref flagParseError _) {
+internal static nint ExitCode⁔(/*this*/ ref flagParseError _) {
     return exitCodeFlagParseErr;
 }
-
-} partial class cli_package {
 
 partial struct compileError {
     internal error err;
 }
 
-} partial class cliᴛcompileError {
-
-internal static @string Error(this ref compileError err) {
+internal static partial @string Error⁔(/*this*/ ref compileError err) {
     return "compile error: "u8 + err.err.Error();
 }
 
-internal static nint ExitCode(this ref compileError _) {
+internal static nint ExitCode⁔(/*this*/ ref compileError _) {
     return exitCodeCompileErr;
 }
-
-} partial class cli_package {
 
 partial struct queryParseError {
     internal @string fname, contents;
     internal error err;
 }
 
-} partial class cliᴛqueryParseError {
-
-internal static @string Error(this ref queryParseError err) {
+internal static @string Error⁔(/*this*/ ref queryParseError err) {
     nint offset = default;
     ref var e = ref heap<ж<gojq.ParseError>>(out var Ꮡe);
     if (errors.As(err.err, Ꮡe)) {
@@ -105,18 +86,17 @@ internal static @string Error(this ref queryParseError err) {
     }
     var (linestr, line, column) = getLineByOffset(err.contents, offset);
     if (err.fname != "<arg>"u8 || containsNewline(err.contents)) {
+        var evalᴛ1 = formatLineInfo(linestr, line, column);
         return fmt.Sprintf("invalid query: %s:%d\n%s  %s"u8,
-            err.fname, line, formatLineInfo(linestr, line, column), err.err);
+            err.fname, line, evalᴛ1, err.err);
     }
     return fmt.Sprintf("invalid query: %s\n    %s\n    %*c  %s"u8,
         err.contents, linestr, column + 1, (rune)'^', err.err);
 }
 
-internal static nint ExitCode(this ref queryParseError _) {
+internal static nint ExitCode⁔(/*this*/ ref queryParseError _) {
     return exitCodeCompileErr;
 }
-
-} partial class cli_package {
 
 partial struct jsonParseError {
     internal @string fname, contents;
@@ -124,9 +104,7 @@ partial struct jsonParseError {
     internal error err;
 }
 
-} partial class cliᴛjsonParseError {
-
-internal static @string Error(this ref jsonParseError err) {
+internal static @string Error⁔(/*this*/ ref jsonParseError err) {
     nint offset = default;
     if (AreEqual(err.err, io.ErrUnexpectedEOF)) {
         offset = len(err.contents) + 1;
@@ -135,23 +113,20 @@ internal static @string Error(this ref jsonParseError err) {
     }
     var (linestr, line, column) = getLineByOffset(err.contents, offset);
     line += err.line; if (line > 1) {
+        var evalᴛ1 = formatLineInfo(linestr, line, column);
         return fmt.Sprintf("invalid json: %s:%d\n%s  %s"u8,
-            err.fname, line, formatLineInfo(linestr, line, column), err.err);
+            err.fname, line, evalᴛ1, err.err);
     }
     return fmt.Sprintf("invalid json: %s\n    %s\n    %*c  %s"u8,
         err.fname, linestr, column + 1, (rune)'^', err.err);
 }
-
-} partial class cli_package {
 
 partial struct yamlParseError {
     internal @string fname, contents;
     internal error err;
 }
 
-} partial class cliᴛyamlParseError {
-
-internal static @string Error(this ref yamlParseError err) {
+internal static @string Error⁔(/*this*/ ref yamlParseError err) {
     nint index = default;
     @string message = default;
     ref var pe = ref heap<ж<yaml.ParserError>>(out var Ꮡpe);
@@ -162,17 +137,17 @@ internal static @string Error(this ref yamlParseError err) {
         ref var ue = ref heap<ж<yaml.UnmarshalError>>(out var Ꮡue);
         foreach (var (_, e) in range(te.Errors)) {
             if (errors.As(new yaml.UnmarshalErrorжerror(e), Ꮡue)) {
-                (index, message) = (ue.Index, ue.Err.Error());
+                var evalᴛ1 = ue.Err.Error();
+                (index, message) = (ue.Index, evalᴛ1);
                 break;
             }
         }
     }
     var (linestr, line, column) = getLineByOffset(err.contents, index + 1);
+    var evalᴛ2 = formatLineInfo(linestr, line, column);
     return fmt.Sprintf("invalid yaml: %s:%d\n%s  %s"u8,
-        err.fname, line, formatLineInfo(linestr, line, column), message);
+        err.fname, line, evalᴛ2, message);
 }
-
-} partial class cli_package {
 
 internal static (@string linestr, nint line, nint column) getLineByOffset(@string str, nint offset) {
     @string linestr = default;
@@ -233,9 +208,7 @@ partial struct stringScanner {
     internal nint offset;
 }
 
-} partial class cliᴛstringScanner {
-
-internal static (@string line, nint start, bool ok) next(this ref stringScanner ss) {
+internal static (@string line, nint start, bool ok) next⁔(/*this*/ ref stringScanner ss) {
     @string line = default;
     nint start = default;
     bool ok = default;
@@ -257,8 +230,6 @@ internal static (@string line, nint start, bool ok) next(this ref stringScanner 
     ss.offset += i + 1;
     return (line, start, ok);
 }
-
-} partial class cli_package {
 
 internal static bool containsNewline(@string str) {
     return strings.IndexByte(str, (byte)'\n') >= 0 || strings.IndexByte(str, (byte)'\r') >= 0;
