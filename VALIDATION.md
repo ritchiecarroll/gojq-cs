@@ -9,7 +9,7 @@ Both sides of every reading were built with `-tags purego,safe,noasm`; the conve
 
 | Package | Matched | Disclosed | Input digest | Proof |
 |:--|--:|--:|:--|:--|
-| `github.com/itchyny/gojq` | 164 | 0 | `sha256-7e06913d414bc962a300c38cd889bfe1cc64338d69d2ba133035e2d96f7a8fd7` | [index.md](index.md) |
+| `github.com/itchyny/gojq` | 164 | 0 | `sha256-25131d00b011009a4a3a54970be9a870881590f000a4dc3ae6294e07af4dd1b6` | [index.md](index.md) |
 
 **Total: 164 matched · 0 disclosed** across 1 package(s).
 

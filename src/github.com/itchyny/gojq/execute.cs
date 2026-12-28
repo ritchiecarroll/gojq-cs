@@ -354,7 +354,8 @@ loop:
             if (backtrack) {
                 goto break_loop;
             }
-            (pc, env.scopes.index) = env.popscope();
+            var (ᴛ13, ᴛ14) = env.popscope();
+            (pc, env.scopes.index) = (ᴛ13, ᴛ14);
             if (env.scopes.empty()) {
                 return (env.pop(), true);
             }
