@@ -540,7 +540,7 @@ internal static any repeatString(@string s, float64 n) {
     if (lt(n, 0D)) {
         return default;
     }
-    nint c = (nint)min(n, (float64)(math.MaxInt32));
+    nint c = trunc<nint>(min(n, (float64)(math.MaxInt32)));
     if ((uint64)len(s) * (uint64)c >= math.MaxInt32) {
         return Ꮡ(new repeatStringTooLargeError(s, n));
     }

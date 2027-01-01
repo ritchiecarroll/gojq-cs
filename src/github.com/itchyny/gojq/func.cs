@@ -1552,15 +1552,15 @@ internal static float64 funcFmin(float64 l, float64 r) {
 }
 
 internal static float64 funcJn(float64 l, float64 r) {
-    return math.Jn((nint)l, r);
+    return math.Jn(trunc<nint>(l), r);
 }
 
 internal static float64 funcLdexp(float64 l, float64 r) {
-    return math.Ldexp(l, (nint)r);
+    return math.Ldexp(l, trunc<nint>(r));
 }
 
 internal static float64 funcYn(float64 l, float64 r) {
-    return math.Yn((nint)l, r);
+    return math.Yn(trunc<nint>(l), r);
 }
 
 internal static any funcInfinite(any _) {
@@ -2013,7 +2013,7 @@ internal static any funcLocaltime(any v) {
 }
 
 internal static slice<any> epochToArray(float64 v, ж<time.Location> loc) {
-    var t = time.Unix((int64)v, (int64)((v - math.Floor(v)) * 1e9D)).In(loc);
+    var t = time.Unix(trunc<int64>(v), trunc<int64>((v - math.Floor(v)) * 1e9D)).In(loc);
     return slice<any>([
         t.Year(),
         (nint)t.Month() - 1,
@@ -2119,8 +2119,8 @@ internal static (time.Time, error) arrayToTime(slice<any> a, ж<time.Location> l
         }
         if (i == 5) {
             var (v, ok) = toFloat(a[i]); if (ok) {
-                p.Value = (nint)v;
-                nanosecond = (nint)((v - math.Floor(v)) * 1e9D);
+                p.Value = trunc<nint>(v);
+                nanosecond = trunc<nint>((v - math.Floor(v)) * 1e9D);
             } else {
                 return (t, new timeArrayErrorжerror(Ꮡ(new timeArrayError())));
             }
@@ -2306,7 +2306,7 @@ internal static (nint, bool) toIntCeil(any x) {
 
 internal static nint floatToInt(float64 x) {
     if (math.MinInt <= x && x < math.MaxInt) {
-        return (nint)x;
+        return trunc<nint>(x);
     }
     if (x > 0D) {
         return math.MaxInt;

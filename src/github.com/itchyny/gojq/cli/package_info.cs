@@ -228,26 +228,26 @@ public static partial class cli_package
 // the body's frame as the Go method.
 // <MethodForwarders>
 partial class cliᴛcli {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint run(this ж<cli> Ꮡcli, slice<@string> args) => cli_package.run⁔(Ꮡcli, args);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static nint run(this ж<cli> Ꮡcli, slice<@string> args) => cli_package.run⁔(Ꮡcli, args);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error /*err*/ runInternal(this ж<cli> Ꮡcli, slice<@string> args) => cli_package.runInternal⁔(Ꮡcli, args);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static inputIter /*iter*/ createInputIter(this ж<cli> Ꮡcli, slice<@string> args) => cli_package.createInputIter⁔(Ꮡcli, args);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error process(this ref cli cli, inputIter iter, ж<gojq.Code> Ꮡcode) => cli_package.process⁔(ref cli, iter, Ꮡcode);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error printValues(this ref cli cli, gojq.Iter iter) => cli_package.printValues⁔(ref cli, iter);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static marshaler createMarshaler(this ref cli cli) => cli_package.createMarshaler⁔(ref cli);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static any funcDebug(this ref cli cli, any v, slice<any> _Δp2) => cli_package.funcDebug⁔(ref cli, v, _Δp2);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static any funcDebug(this ref cli cli, any v, slice<any> _Δp2) => cli_package.funcDebug⁔(ref cli, v, _Δp2);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static any funcStderr(this ref cli cli, any v, slice<any> _) => cli_package.funcStderr⁔(ref cli, v, _);
 }
 partial class cliᴛcompileError {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref compileError err) => cli_package.Error⁔(ref err);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Error(this ref compileError err) => cli_package.Error⁔(ref err);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint ExitCode(this ref compileError _) => cli_package.ExitCode⁔(ref _);
 }
 partial class cliᴛemptyError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref emptyError _) => cli_package.Error⁔(ref _);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void isEmptyError(this ref emptyError _) => cli_package.isEmptyError⁔(ref _);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint ExitCode(this ref emptyError err) => cli_package.ExitCode⁔(ref err);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static nint ExitCode(this ref emptyError err) => cli_package.ExitCode⁔(ref err);
 }
 partial class cliᴛencoder {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error flush(this ref encoder e) => cli_package.flush⁔(ref e);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error flush(this ref encoder e) => cli_package.flush⁔(ref e);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error marshal(this ref encoder e, any v, io.Writer w) => cli_package.marshal⁔(ref e, v, w);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error encode(this ref encoder e, any v) => cli_package.encode⁔(ref e, v);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void encodeFloat64(this ref encoder e, float64 f) => cli_package.encodeFloat64⁔(ref e, f);
@@ -266,18 +266,18 @@ partial class cliᴛexitCodeError {
 }
 partial class cliᴛfilesInputIter {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ref filesInputIter i) => cli_package.Next⁔(ref i);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref filesInputIter i) => cli_package.Close⁔(ref i);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref filesInputIter i) => cli_package.Name⁔(ref i);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error Close(this ref filesInputIter i) => cli_package.Close⁔(ref i);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Name(this ref filesInputIter i) => cli_package.Name⁔(ref i);
 }
 partial class cliᴛflagParseError {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref flagParseError err) => cli_package.Error⁔(ref err);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Error(this ref flagParseError err) => cli_package.Error⁔(ref err);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static nint ExitCode(this ref flagParseError _) => cli_package.ExitCode⁔(ref _);
 }
 partial class cliᴛinputReader {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string getContents(this ж<inputReader> Ꮡir, ж<int64> Ꮡoffset, ж<nint> Ꮡline) => cli_package.getContents⁔(Ꮡir, Ꮡoffset, Ꮡline);
 }
 partial class cliᴛjsonInputIter {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ж<jsonInputIter> Ꮡi) => cli_package.Next⁔(Ꮡi);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static (any, bool) Next(this ж<jsonInputIter> Ꮡi) => cli_package.Next⁔(Ꮡi);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref jsonInputIter i) => cli_package.Close⁔(ref i);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref jsonInputIter i) => cli_package.Name⁔(ref i);
 }
@@ -303,7 +303,7 @@ partial class cliᴛrawInputIter {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref rawInputIter i) => cli_package.Name⁔(ref i);
 }
 partial class cliᴛrawMarshaler {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error marshal(this ref rawMarshaler m, any v, io.Writer w) => cli_package.marshal⁔(ref m, v, w);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error marshal(this ref rawMarshaler m, any v, io.Writer w) => cli_package.marshal⁔(ref m, v, w);
 }
 partial class cliᴛreadAllIter {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ref readAllIter i) => cli_package.Next⁔(ref i);
@@ -312,13 +312,13 @@ partial class cliᴛreadAllIter {
 }
 partial class cliᴛslurpInputIter {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ref slurpInputIter i) => cli_package.Next⁔(ref i);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref slurpInputIter i) => cli_package.Close⁔(ref i);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref slurpInputIter i) => cli_package.Name⁔(ref i);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error Close(this ref slurpInputIter i) => cli_package.Close⁔(ref i);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Name(this ref slurpInputIter i) => cli_package.Name⁔(ref i);
 }
 partial class cliᴛslurpRawInputIter {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ref slurpRawInputIter i) => cli_package.Next⁔(ref i);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error Close(this ref slurpRawInputIter i) => cli_package.Close⁔(ref i);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Name(this ref slurpRawInputIter i) => cli_package.Name⁔(ref i);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error Close(this ref slurpRawInputIter i) => cli_package.Close⁔(ref i);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Name(this ref slurpRawInputIter i) => cli_package.Name⁔(ref i);
 }
 partial class cliᴛstringScanner {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (@string line, nint start, bool ok) next(this ref stringScanner ss) => cli_package.next⁔(ref ss);

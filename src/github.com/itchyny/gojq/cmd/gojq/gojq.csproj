@@ -34,9 +34,13 @@
     <InterceptorsNamespaces>$(InterceptorsNamespaces);go2cs.Interceptors</InterceptorsNamespaces>
     <WarningsAsErrors>$(WarningsAsErrors);CS8032;CS8034;CS8784;CS8785;CS9057</WarningsAsErrors>
     <!-- What this package's conversion is a function of; nugetgo-pack.ps1 checks its validation proof names the same -->
-    <GoInputDigest>sha256-8c6759aa27921f32d36cf4f528f8c575a9f891ab85686e31c2a8c768c9ace2be</GoInputDigest>
+    <GoInputDigest Condition="'$(GoTargetOS)' == 'windows'">sha256-6ac41f040e43de1c931e43e74fec319f10723245bb6a567fce40595e92577284</GoInputDigest>
+    <GoInputDigest Condition="'$(GoTargetOS)-$(GoTargetArch)' == 'linux-amd64'">sha256-eaca1291ac7fd94ea6c9daaff8076f25cfbd4aac33256c585a8c4cac3419c756</GoInputDigest>
+    <GoInputDigest Condition="'$(GoTargetOS)-$(GoTargetArch)' == 'darwin-amd64'">sha256-a59d88e635fc9c143f89f3912d14a07b1840e3b44e9bff4a9d34f69b0b8b0fe7</GoInputDigest>
+    <GoInputDigest Condition="'$(GoTargetOS)-$(GoTargetArch)' == 'linux-arm64'">sha256-f6bef7b4cbf74a8920bdede3992611790886fc114b28357343161765f7702a8a</GoInputDigest>
+    <GoInputDigest Condition="'$(GoTargetOS)-$(GoTargetArch)' == 'darwin-arm64'">sha256-1f4bba0ddf773411ad67a7544ce84027d734ff04418be7cfb2ac1441dc9c56b1</GoInputDigest>
     <!-- The go2cs release that converted this package; go.lib stops a build against go.* packages it is too old for (GO2CS3005) -->
-    <GoConvertedWith>1.26.12.2</GoConvertedWith>
+    <GoConvertedWith>1.26.12.3</GoConvertedWith>
   </PropertyGroup>
 
   <!-- Build outputs are copied to $(OutDir), so this default must also defer to an explicit
@@ -92,8 +96,24 @@
     </PropertyGroup>
     <ItemGroup>
       <PublishReadyToRunExclude Include="$(AssemblyName).dll" />
+      <_GoOwnAssembly Include="@(ResolvedFileToPublish)" Condition="'%(Filename)%(Extension)'=='$(AssemblyName).dll'" />
       <PublishReadyToRunExclude Include="%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)"
                                 Condition="'%(ResolvedFileToPublish.ReferenceSourceTarget)'=='ProjectReference' AND '%(ResolvedFileToPublish.Extension)'=='.dll' AND !$([System.String]::Copy('%(ResolvedFileToPublish.MSBuildSourceProjectFile)').ToLowerInvariant().StartsWith('$(_GoCoreRoot)'))" />
+    </ItemGroup>
+    <!-- The .NET 10 SDK does not read that list for a composite image: take the assemblies out of the compilation themselves. -->
+    <PropertyGroup>
+      <_GoReadyToRunExclude>;@(PublishReadyToRunExclude);</_GoReadyToRunExclude>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(PublishReadyToRunComposite)'=='true'">
+      <ResolvedFileToPublish Condition="$(_GoReadyToRunExclude.Contains(';%(Filename)%(Extension);'))" PostprocessAssembly="false" />
+    </ItemGroup>
+  </Target>
+
+  <!-- For a composite image some SDKs (11.0) take the main assembly out of the publish, in the image or not: put it back. -->
+  <Target Name="GoKeepOwnAssemblyInPublish" AfterTargets="CreateReadyToRunImages">
+    <ItemGroup>
+      <_GoOwnAssembly Remove="@(ResolvedFileToPublish)" MatchOnMetadata="RelativePath" />
+      <ResolvedFileToPublish Include="@(_GoOwnAssembly)" />
     </ItemGroup>
   </Target>
 
@@ -177,8 +197,14 @@
          correctly contributes nothing. An unguarded item naming an absent file is not a no-op; it
          is CS2001. -->
     <Compile Include="package_info.cs" Condition="Exists('package_info.cs')" />
+    <Compile Include="$(GoTargetOS)/package_info.cs" Condition="Exists('$(GoTargetOS)/package_info.cs')" />
+    <Compile Include="$(GoTargetOS)-$(GoTargetArch)/package_info.cs" Condition="Exists('$(GoTargetOS)-$(GoTargetArch)/package_info.cs')" />
     <!-- Include only .cs files from current folder -->
-    <Compile Include="*.cs" Exclude="package_info.cs" />
+    <!-- The files that differ by system are in a folder for each: windows/, linux/, darwin/, or, where one system's
+         processors differ too, linux-arm64/ and so on. The target's are compiled, and no others. They are named one by
+         one because their order counts: it is the order in which the package's init functions run, as in Go. -->
+    <Compile Include="main.cs" />
+    <Compile Include="$(GoTargetOS)/package_init.cs" Condition="Exists('$(GoTargetOS)/package_init.cs')" />
     <!-- Converted test artifacts share this folder but belong to the colocated
          <name>.tests.csproj, which compiles them. A Go test file is `*_test.go`, so its
          conversion is `*_test.cs`. -->
@@ -203,7 +229,9 @@
 
   <ItemGroup>
     <AssemblyAttribute Include="go.GoModInfoAttribute">
-      <_Parameter1>path&#9;github.com/itchyny/gojq/cmd/gojq&#10;mod&#9;github.com/itchyny/gojq&#9;(devel)&#9;&#10;dep&#9;github.com/clipperhouse/stringish&#9;v0.1.1&#9;h1:+NSqMOr3GR6k1FdRhhnXrLfztGzuG+VuFDfatpWHKCs=&#10;dep&#9;github.com/clipperhouse/uax29/v2&#9;v2.3.0&#9;h1:SNdx9DVUqMoBuBoW3iLOj4FQv3dN5mDtuqwuhIGpJy4=&#10;dep&#9;github.com/itchyny/go-yaml&#9;v0.0.0-20251001235044-fca9a0999f15&#9;h1:m4jKsIK0QS9ihQzOxUN2zJcPdrACwqIWCwvdzv9skMQ=&#10;dep&#9;github.com/itchyny/timefmt-go&#9;v0.1.8&#9;h1:1YEo1JvfXeAHKdjelbYr/uCuhkybaHCeTkH8Bo791OI=&#10;dep&#9;github.com/mattn/go-isatty&#9;v0.0.20&#9;h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=&#10;dep&#9;github.com/mattn/go-runewidth&#9;v0.0.19&#9;h1:v++JhqYnZuu5jSKrk9RbgF5v4CGUjqRfBm05byFGLdw=&#10;dep&#9;golang.org/x/sys&#9;v0.38.0&#9;h1:3yZWxaJjBmCWXqhN1qh02AkOnCQ1poK6oF+a7xWL6Gc=&#10;</_Parameter1>
+      <_Parameter1 Condition="'$(GoTargetOS)' == 'windows'">path&#9;github.com/itchyny/gojq/cmd/gojq&#10;mod&#9;github.com/itchyny/gojq&#9;(devel)&#9;&#10;dep&#9;github.com/clipperhouse/stringish&#9;v0.1.1&#9;h1:+NSqMOr3GR6k1FdRhhnXrLfztGzuG+VuFDfatpWHKCs=&#10;dep&#9;github.com/clipperhouse/uax29/v2&#9;v2.3.0&#9;h1:SNdx9DVUqMoBuBoW3iLOj4FQv3dN5mDtuqwuhIGpJy4=&#10;dep&#9;github.com/itchyny/go-yaml&#9;v0.0.0-20251001235044-fca9a0999f15&#9;h1:m4jKsIK0QS9ihQzOxUN2zJcPdrACwqIWCwvdzv9skMQ=&#10;dep&#9;github.com/itchyny/timefmt-go&#9;v0.1.8&#9;h1:1YEo1JvfXeAHKdjelbYr/uCuhkybaHCeTkH8Bo791OI=&#10;dep&#9;github.com/mattn/go-isatty&#9;v0.0.20&#9;h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=&#10;dep&#9;github.com/mattn/go-runewidth&#9;v0.0.19&#9;h1:v++JhqYnZuu5jSKrk9RbgF5v4CGUjqRfBm05byFGLdw=&#10;</_Parameter1>
+      <_Parameter1 Condition="'$(GoTargetOS)' == 'linux'">path&#9;github.com/itchyny/gojq/cmd/gojq&#10;mod&#9;github.com/itchyny/gojq&#9;(devel)&#9;&#10;dep&#9;github.com/clipperhouse/stringish&#9;v0.1.1&#9;h1:+NSqMOr3GR6k1FdRhhnXrLfztGzuG+VuFDfatpWHKCs=&#10;dep&#9;github.com/clipperhouse/uax29/v2&#9;v2.3.0&#9;h1:SNdx9DVUqMoBuBoW3iLOj4FQv3dN5mDtuqwuhIGpJy4=&#10;dep&#9;github.com/itchyny/go-yaml&#9;v0.0.0-20251001235044-fca9a0999f15&#9;h1:m4jKsIK0QS9ihQzOxUN2zJcPdrACwqIWCwvdzv9skMQ=&#10;dep&#9;github.com/itchyny/timefmt-go&#9;v0.1.8&#9;h1:1YEo1JvfXeAHKdjelbYr/uCuhkybaHCeTkH8Bo791OI=&#10;dep&#9;github.com/mattn/go-isatty&#9;v0.0.20&#9;h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=&#10;dep&#9;github.com/mattn/go-runewidth&#9;v0.0.19&#9;h1:v++JhqYnZuu5jSKrk9RbgF5v4CGUjqRfBm05byFGLdw=&#10;dep&#9;golang.org/x/sys&#9;v0.38.0&#9;h1:3yZWxaJjBmCWXqhN1qh02AkOnCQ1poK6oF+a7xWL6Gc=&#10;</_Parameter1>
+      <_Parameter1 Condition="'$(GoTargetOS)' == 'darwin'">path&#9;github.com/itchyny/gojq/cmd/gojq&#10;mod&#9;github.com/itchyny/gojq&#9;(devel)&#9;&#10;dep&#9;github.com/clipperhouse/stringish&#9;v0.1.1&#9;h1:+NSqMOr3GR6k1FdRhhnXrLfztGzuG+VuFDfatpWHKCs=&#10;dep&#9;github.com/clipperhouse/uax29/v2&#9;v2.3.0&#9;h1:SNdx9DVUqMoBuBoW3iLOj4FQv3dN5mDtuqwuhIGpJy4=&#10;dep&#9;github.com/itchyny/go-yaml&#9;v0.0.0-20251001235044-fca9a0999f15&#9;h1:m4jKsIK0QS9ihQzOxUN2zJcPdrACwqIWCwvdzv9skMQ=&#10;dep&#9;github.com/itchyny/timefmt-go&#9;v0.1.8&#9;h1:1YEo1JvfXeAHKdjelbYr/uCuhkybaHCeTkH8Bo791OI=&#10;dep&#9;github.com/mattn/go-isatty&#9;v0.0.20&#9;h1:xfD0iDuEKnDkl03q4limB+vH+GxLEtL/jb4xVJSWWEY=&#10;dep&#9;github.com/mattn/go-runewidth&#9;v0.0.19&#9;h1:v++JhqYnZuu5jSKrk9RbgF5v4CGUjqRfBm05byFGLdw=&#10;dep&#9;golang.org/x/sys&#9;v0.38.0&#9;h1:3yZWxaJjBmCWXqhN1qh02AkOnCQ1poK6oF+a7xWL6Gc=&#10;</_Parameter1>
     </AssemblyAttribute>
   </ItemGroup>
 

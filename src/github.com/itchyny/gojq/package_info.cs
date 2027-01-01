@@ -141,7 +141,7 @@ using System.Runtime.CompilerServices;
 [assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/module_loader.go", "module_loader.cs", "ABE0goKigqbuooKygpSCgoKUlIKUgoKUkoKUlLaCkoKUgoKUkoKUpqKSgpSCgpSSgoKCgoKCgpSClIKClJSUpoKCgIKCtoKCgIKkgoCCtqaCgoKUgoKCgoKClO6mgpSkgoKUpIKClIKClKQ=", "", "", "", "101:17")]
 [assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/operator.go", "operator.cs", "ACdWgpSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKTagoCSlKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKTYgpSkpKSkpKSkpKSkpKSkpNgAABKAgqSAgqSUlKSktMaUpKS0xpSkpLTGlLTGlLTGlLTWuIKUpKSktLiCgpSmgpSkpKSClLS4gpSClILcgpSClIKCgqaClIKUgoKCpoKUgpS6gpSClILcgoKCgoKmtN6ClIKUgpSCAAcQgoKmgoKmuoKCgqKCgoK4lKaCgpSCgpSmgpSUpKSClMiClKaClIKClKaClIKCgpQABhCClJSkpMiClIKClKaClAAHEoKClKaCpoKmgqaCpoKmgg==", "100-100:1;309-315:1;316-316:2;317-317:3;318-318:4;319-330:5;331-342:6;343-351:7;357-363:1;364-364:2;365-365:3;366-366:4;367-379:5;380-380:6;381-381:7;387-396:1;397-397:2;398-398:3;399-399:4;400-400:5;402-414:6;447-459:1;460-465:2;466-475:3;476-486:4;487-487:5;488-488:6;489-489:7;495-504:1;505-514:2;515-520:3;521-521:4;522-522:5;523-523:6;524-524:7", "", "", "", "122:53,123:9")]
 [assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/option.go", "option.cs", "AAgUgoK+goK8gpIAAxqCAAIQgr6CgpSCgoKUgJKClLaClLgABRSCgg==", "11-13:1;20-22:1;28-30:1;53-55:1;64-84:1;74-79:1.1;93-95:1")]
-[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/parser.go", "parser.cs", "5oKClKaCgoKCADZyAEKGAQAFkQIAEiYATJoBAB9A7gASJgASJgAfQAAfQAAPIAAHEAAJCAAU4QOCpoLKgoKCpqaCgoKmpoKUgqaCgriWloKCgoKUuIKCgqiCgoKUgpSogriCgpSUlKaygoKCgpSCgpSCgoKmgoKCgriCgpSClKaCpqKCgoKClIKCgoKChIKClIKUgpSClISCpoKCgoKUgpSCgoKUgpSCgpSCgoKCgoKClKaEgoKCqIKCgpSUgoKCpoKCpoSkgoKCgpSmloKCgoKCuoKUlqaClIKUgoLKgqaCgpSGgoKClJaCgpSClIKCqJYAAKMEgoKCgsaEgsaAgsaEgsaAgsaEgsaAgsaEgsaGgsaGgsaAgsaEgsaAgsaEgsaAgsaMgoKCxoCCxoCCxoCCxoCCxoaCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoSCxoCCxoSCxoCCxoCCxoSCxoCCxoSCxoCCxoSCxoCCxoCCxoCCxoSCxoCCxoCCxoCCgoKU2ICCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoCCxoSCxoCCxoSCxoCCxoCCgsYAABSCxoCCxoCCxoCCxoCCxoSCxoCCxoSCxoCCxoSCxoCCxoSCxoCCxoSCxoCCxoSCxoCCxoCCxoCCxoCCxo6CxoaCxoCCxoCCxoCCxoCCxoCCxoCCxoSCxoCCxoCCxoSCxoCCxoSCxoCCxoCCxoSCxoCCxoSCxoCCxg==", "168-173:1", "", "", "", "582:57,583:9")]
+[assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/parser.go", "parser.cs", "AAYYgoKUpoKCgoIANnIAQoYBAAUWABImAEyaAQAfQO4AEiYAEiYAH0AAH0AADyAABxAACQgAFECCpoLKgoKCpqaCgoKmpoKUgqaCgriWloKCgoKUuIKCgqiCgoKUgpSogriCgpSUlKaygoKCgpSCgpSCgoKmgoKCgriCgpSClKaCpqKCgoKClIKCgoKChIKClIKUgpSClISCpoKCgoKUgpSCgoKUgpSCgpSCgoKCgoKClKaEgoKCqIKCgpSUgoKCpoKCpoSkgoKCgpSmloKCgoKCuoKUlqaClIKUgoLKgqaCgpSGgoKClJaCgpSClIKCqJaGgoKCgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgoKCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCgoKU2IaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCxoaCgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsaGgsY=", "598-603:1", "", "", "", "582:57,583:9", "1=0:1,5=1:2,11=1:2,28=1:19,155=1:669,158=2:1,431=3:1,765=1:58,775=1:67,782=1:71,789=1:77,796=1:81,803=1:87,810=1:91,817=1:97,824=1:104,831=1:111,838=1:115,845=1:121,852=1:125,859=1:131,866=1:135,873=1:145,882=1:151,889=1:155,896=1:159,903=1:163,910=1:170,917=1:174,924=1:178,931=1:182,938=1:186,945=1:190,952=1:194,959=1:198,966=1:202,973=1:206,980=1:210,987=1:216,994=1:220,1001=1:226,1008=1:230,1015=1:234,1022=1:240,1029=1:244,1036=1:250,1043=1:254,1050=1:260,1057=1:264,1064=1:268,1071=1:272,1078=1:278,1085=1:282,1092=1:286,1099=1:290,1111=1:299,1118=1:303,1125=1:307,1132=1:311,1139=1:315,1146=1:319,1153=1:323,1160=1:327,1167=1:331,1174=1:335,1181=1:339,1188=1:343,1195=1:347,1202=1:351,1209=1:355,1216=1:359,1223=1:363,1230=1:367,1237=1:371,1244=1:375,1251=1:379,1258=1:383,1265=1:387,1272=1:391,1279=1:395,1286=1:399,1293=1:403,1300=1:407,1307=1:411,1314=1:415,1321=1:421,1328=1:425,1335=1:431,1342=1:435,1349=1:439,1357=1:454,1364=1:458,1371=1:462,1378=1:466,1385=1:470,1392=1:476,1399=1:480,1406=1:486,1413=1:490,1420=1:496,1427=1:500,1434=1:506,1441=1:510,1448=1:516,1455=1:520,1462=1:526,1469=1:530,1476=1:534,1483=1:538,1490=1:542,1497=1:553,1504=1:560,1511=1:564,1518=1:568,1525=1:572,1532=1:576,1539=1:580,1546=1:584,1553=1:590,1560=1:594,1567=1:598,1574=1:604,1581=1:608,1588=1:614,1595=1:618,1602=1:622,1609=1:628,1616=1:632,1623=1:638,1630=1:642\nparser.go.y\nyacctab\nyaccpar")]
 [assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/preview.go", "preview.cs", "AAcagoKCgpS0tLS0goKUlKaCgpKClIIABhCCgoKUpoKCgpSmgoKClKaC", "38-41:1", "", "", "", "42:54,43:9")]
 [assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/query.go", "query.cs", "AAccgoKClAANJIKogoKClKaCgoKmgoKCgpSClIKClIKCgoKClIKClJSClIKCuIKClKaCgpQACRaCgoKmgoKCgoKUgpSCgpQACBSCgoKmgoKCgoKCgpSUlIKCABYwgoKCpoKUtLS0tLS0tLS0tLSCgoLGtLS0tLS0grSCgrSCuIKUpKSClKTIgpSCxoLGpIKCpqaCgpQABxKCgoKmgoKmgoKClAAIFIKCgqaCgoKCgoKClJSCgoKCgpSUAAoYgoKCpoKCgoKCgoKClIKCAAsagoKCpqKEgqaCpoKCgoKUgoKClIKCppS4goKCgoKUgpSCgoKClIKClIKmpoKClAAHEoKCgqaCgoKCgoKUlAAIFIKCgqaCgoKUgoKCgpSCpgAGEIKCgqaCgoKUgoKClJQACRaCgoKmgoKCgoKCgoKUgoIABxKCgoKmgoKClAAIFIKCgqaCgoKUlIKCgriCgoKClLiCgpQACRaCgoKmgoKCgoKCgpSCgpQABxKCgoKmgoKCggAHEoKCgqaCgoKCggAKGIKCgqaCgoKCgoKCgoIAChiCgoKmgoKCgoKCgoKCgoKUAAcSgoKCpoKCgoIADByCgoKmgoKCgoKCgoKCgoKClLiCgoKCgoKCgoKCgoKUuIKElAAGEIKCgqaCgoKUgoKClJSoooKUgoKCgpSUAAgUgoKCpoKClJSCAAYQgoKCpoKCgoKUlKaCgoKU")]
 [assembly: GoPositionMap("github.com/itchyny/gojq@v0.12.19/release.go", "release.cs", "/pSUlJQ=")]
@@ -247,7 +247,7 @@ public static partial class gojq_package
     internal partial struct zeroDivisionError {}
     internal partial struct zeroModuloError {}
     public partial interface Iter {}
-    [GoLocalName("ModuleLoader")] public partial interface ModuleLoaderᴅ {}
+    [GoLocalName("ModuleLoader", Stored = typeof(object))] public partial interface ModuleLoaderᴅ {}
     public partial interface ValueError {}
     public partial struct Array {}
     public partial struct Code {}
@@ -577,7 +577,7 @@ partial class gojqᴛbreakError {
 }
 partial class gojqᴛcompiler {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error compile(this ж<compiler> Ꮡc, ж<Query> Ꮡq) => gojq_package.compile⁔(Ꮡc, Ꮡq);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error compileImport(this ж<compiler> Ꮡc, ж<Import> Ꮡi) => gojq_package.compileImport⁔(Ꮡc, Ꮡi);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error compileImport(this ж<compiler> Ꮡc, ж<Import> Ꮡi) => gojq_package.compileImport⁔(Ꮡc, Ꮡi);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error compileModule(this ж<compiler> Ꮡc, ж<Query> Ꮡq, @string alias) => gojq_package.compileModule⁔(Ꮡc, Ꮡq, alias);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static /*[2]*/ array<nint> newVariable(this ref compiler c) => gojq_package.newVariable⁔(ref c);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static /*[2]*/ array<nint> pushVariable(this ref compiler c, @string name) => gojq_package.pushVariable⁔(ref c, name);
@@ -608,11 +608,11 @@ partial class gojqᴛcompiler {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void compileModify(this ж<compiler> Ꮡc) => gojq_package.compileModify⁔(Ꮡc);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void compileLast(this ж<compiler> Ꮡc) => gojq_package.compileLast⁔(Ꮡc);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static any funcBuiltins(this ref compiler c, any _Δp1, slice<any> _Δp2) => gojq_package.funcBuiltins⁔(ref c, _Δp1, _Δp2);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static any funcInput(this ref compiler c, any _Δp1, slice<any> _Δp2) => gojq_package.funcInput⁔(ref c, _Δp1, _Δp2);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static any funcModulemeta(this ref compiler c, any v, slice<any> _) => gojq_package.funcModulemeta⁔(ref c, v, _);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static any funcInput(this ref compiler c, any _Δp1, slice<any> _Δp2) => gojq_package.funcInput⁔(ref c, _Δp1, _Δp2);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static any funcModulemeta(this ref compiler c, any v, slice<any> _) => gojq_package.funcModulemeta⁔(ref c, v, _);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static any funcMatch(this ж<compiler> Ꮡc, any v, slice<any> args) => gojq_package.funcMatch⁔(Ꮡc, v, args);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error compileObject(this ж<compiler> Ꮡc, ж<Object> Ꮡe) => gojq_package.compileObject⁔(Ꮡc, Ꮡe);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error compileObjectKeyVal(this ж<compiler> Ꮡc, /*[2]*/ array<nint> v, ж<ObjectKeyVal> Ꮡkv) => gojq_package.compileObjectKeyVal⁔(Ꮡc, v, Ꮡkv);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static error compileObjectKeyVal(this ж<compiler> Ꮡc, /*[2]*/ array<nint> v, ж<ObjectKeyVal> Ꮡkv) => gojq_package.compileObjectKeyVal⁔(Ꮡc, v, Ꮡkv);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error compileArray(this ж<compiler> Ꮡc, ж<Array> Ꮡe) => gojq_package.compileArray⁔(Ꮡc, Ꮡe);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error compileUnary(this ж<compiler> Ꮡc, ж<Unary> Ꮡe) => gojq_package.compileUnary⁔(Ꮡc, Ꮡe);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static error compileFormat(this ж<compiler> Ꮡc, @string format, ж<String> Ꮡstr) => gojq_package.compileFormat⁔(Ꮡc, format, Ꮡstr);
@@ -634,7 +634,7 @@ partial class gojqᴛemptyIter {
 }
 partial class gojqᴛencoder {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void encode(this ref encoder e, any v) => gojq_package.encode⁔(ref e, v);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void encodeFloat64(this ref encoder e, float64 f) => gojq_package.encodeFloat64⁔(ref e, f);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static void encodeFloat64(this ref encoder e, float64 f) => gojq_package.encodeFloat64⁔(ref e, f);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void encodeString(this ref encoder e, @string s) => gojq_package.encodeString⁔(ref e, s);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void encodeArray(this ref encoder e, slice<any> vs) => gojq_package.encodeArray⁔(ref e, vs);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void encodeObject(this ref encoder e, map<@string, any> vs) => gojq_package.encodeObject⁔(ref e, vs);
@@ -684,19 +684,19 @@ partial class gojqᴛfunc0TypeError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref func0TypeError err) => gojq_package.Error⁔(ref err);
 }
 partial class gojqᴛfunc0WrapError {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref func0WrapError err) => gojq_package.Error⁔(ref err);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Error(this ref func0WrapError err) => gojq_package.Error⁔(ref err);
 }
 partial class gojqᴛfunc1TypeError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref func1TypeError err) => gojq_package.Error⁔(ref err);
 }
 partial class gojqᴛfunc1WrapError {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref func1WrapError err) => gojq_package.Error⁔(ref err);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Error(this ref func1WrapError err) => gojq_package.Error⁔(ref err);
 }
 partial class gojqᴛfunc2TypeError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref func2TypeError err) => gojq_package.Error⁔(ref err);
 }
 partial class gojqᴛfunc2WrapError {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref func2WrapError err) => gojq_package.Error⁔(ref err);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Error(this ref func2WrapError err) => gojq_package.Error⁔(ref err);
 }
 partial class gojqᴛfuncNotFoundError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref funcNotFoundError err) => gojq_package.Error⁔(ref err);
@@ -718,7 +718,7 @@ partial class gojqᴛiteratorError {
 }
 partial class gojqᴛjsonParseError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (@string, @string, error) JSONParseError(this ref jsonParseError err) => gojq_package.JSONParseError⁔(ref err);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref jsonParseError err) => gojq_package.Error⁔(ref err);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Error(this ref jsonParseError err) => gojq_package.Error⁔(ref err);
 }
 partial class gojqᴛlengthMismatchError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref lengthMismatchError _) => gojq_package.Error⁔(ref _);
@@ -756,7 +756,7 @@ partial class gojqᴛopcode {
 }
 partial class gojqᴛqueryParseError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (@string, @string, error) QueryParseError(this ref queryParseError err) => gojq_package.QueryParseError⁔(ref err);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref queryParseError err) => gojq_package.Error⁔(ref err);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Error(this ref queryParseError err) => gojq_package.Error⁔(ref err);
 }
 partial class gojqᴛrangeIter {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static (any, bool) Next(this ref rangeIter iter) => gojq_package.Next⁔(ref iter);
@@ -792,7 +792,7 @@ partial class gojqᴛtooManyVariableValuesError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref tooManyVariableValuesError _) => gojq_package.Error⁔(ref _);
 }
 partial class gojqᴛtryEndError {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref tryEndError err) => gojq_package.Error⁔(ref err);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static @string Error(this ref tryEndError err) => gojq_package.Error⁔(ref err);
 }
 partial class gojqᴛunaryTypeError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ref unaryTypeError err) => gojq_package.Error⁔(ref err);

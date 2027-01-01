@@ -318,7 +318,7 @@ internal static Action appendBuiltin⁔(/*this*/ ж<compiler> Ꮡc, @string name
     var setjumpʗ1 = setjump;
     return [GoFunc("(*compiler).appendBuiltin.func2")] () => {
         setjumpʗ1();
-        Ꮡc.Value.appendCodeInfo("end of " + name);
+        Ꮡc.appendCodeInfo("end of " + name);
     };
 }
 
@@ -575,7 +575,7 @@ internal static error compileQueryUpdate⁔(/*this*/ ж<compiler> Ꮡc, ж<Query
 internal static error compileBind⁔(/*this*/ ж<compiler> Ꮡc, ж<Query> l, ж<Query> r, slice<ж<Pattern>> patterns) { GoFrame ᒐ = default; try {
     ref var c = ref Ꮡc.DerefOrNull();
 
-    defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+    defer(Ꮡc.newScopeDepth(), ref ᒐ);
     c.append(Ꮡ(new code(op: opdup)));
     c.append(Ꮡ(new code(op: opexpbegin)));
     {
@@ -730,7 +730,7 @@ internal static error compileIf⁔(/*this*/ ж<compiler> Ꮡc, ж<If> Ꮡe) { Go
         return Ꮡc.compileIf(Ꮡ(new If(e.Elif[0].Cond, e.Elif[0].Then, e.Elif[1..], e.Else)));
     }
     if (e.Else != nil) {
-        defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+        defer(Ꮡc.newScopeDepth(), ref ᒐ);
         defer([GoFunc("(*compiler).compileIf.func3")] () => {
             if (pcc + 4 == len(Ꮡc.Value.codes) && Ꮡc.Value.codes[pcc + 1] != nil && Ꮡc.Value.codes[pcc + 1].op == opconst && Ꮡc.Value.codes[pcc + 3] != nil && Ꮡc.Value.codes[pcc + 3].op == opconst) {
                 Ꮡc.Value.codes[pc - 2].op = opnop;
@@ -758,7 +758,7 @@ internal static error compileTry⁔(/*this*/ ж<compiler> Ꮡc, ж<Try> Ꮡe) { 
     defer(Ꮡc.lazy([GoFunc("(*compiler).compileTry.func2")] () => Ꮡ(new code(op: opjump, v: len(Ꮡc.Value.codes)))), ref ᒐ);
     setforktrybegin();
     if (e.Catch != nil) {
-        defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+        defer(Ꮡc.newScopeDepth(), ref ᒐ);
         return Ꮡc.compileQuery(e.Catch);
     }
     c.append(Ꮡ(new code(op: opbacktrack)));
@@ -770,7 +770,7 @@ internal static error compileReduce⁔(/*this*/ ж<compiler> Ꮡc, ж<Reduce> �
     ref var e = ref Ꮡe.DerefOrNull();
 
     c.appendCodeInfo(Ꮡe.OrTypedNil());
-    defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+    defer(Ꮡc.newScopeDepth(), ref ᒐ);
     c.append(Ꮡ(new code(op: opdup)));
     ref var v = ref heap<array<nint>>(c.newVariable(), out var Ꮡv);
     var f = c.newScopeDepth();
@@ -813,7 +813,7 @@ internal static error compileForeach⁔(/*this*/ ж<compiler> Ꮡc, ж<Foreach> 
     ref var e = ref Ꮡe.DerefOrNull();
 
     c.appendCodeInfo(Ꮡe.OrTypedNil());
-    defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+    defer(Ꮡc.newScopeDepth(), ref ᒐ);
     c.append(Ꮡ(new code(op: opdup)));
     ref var v = ref heap<array<nint>>(c.newVariable(), out var Ꮡv);
     var f = c.newScopeDepth();
@@ -845,7 +845,7 @@ internal static error compileForeach⁔(/*this*/ ж<compiler> Ꮡc, ж<Foreach> 
     c.append(Ꮡ(new code(op: opdup)));
     c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
     if (e.Extract != nil) {
-        defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+        defer(Ꮡc.newScopeDepth(), ref ᒐ);
         return Ꮡc.compileQuery(e.Extract);
     }
     return default;
@@ -953,7 +953,7 @@ internal static error compileTerm⁔(/*this*/ ж<compiler> Ꮡc, ж<Term> Ꮡe) 
         return c.compileBreak(e.Break);
     }
     case var ᴛ when ᴛ == TermTypeQuery: {
-        defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+        defer(Ꮡc.newScopeDepth(), ref ᒐ);
         return Ꮡc.compileQuery(e.Query);
     }
     default: {
@@ -1465,7 +1465,7 @@ internal static error compileObject⁔(/*this*/ ж<compiler> Ꮡc, ж<Object> �
         c.append(Ꮡ(new code(op: opconst, v: new map<@string, any>{})));
         return default;
     }
-    defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+    defer(Ꮡc.newScopeDepth(), ref ᒐ);
     ref var v = ref heap<array<nint>>(c.newVariable(), out var Ꮡv);
     c.append(Ꮡ(new code(op: opstore, v: v.Clone())));
     nint pc = len(c.codes);
@@ -1564,7 +1564,7 @@ internal static error compileArray⁔(/*this*/ ж<compiler> Ꮡc, ж<Array> Ꮡe
     c.append(Ꮡ(new code(op: opstore, v: arr.Clone())));
     nint pc = len(c.codes);
     var setfork = Ꮡc.lazy([GoFunc("(*compiler).compileArray.func1")] () => Ꮡ(new code(op: opfork, v: len(Ꮡc.Value.codes))));
-    defer(Ꮡc.Value.newScopeDepth(), ref ᒐ);
+    defer(Ꮡc.newScopeDepth(), ref ᒐ);
     var err = Ꮡc.compileQuery(e.Query); if (err != nil) {
         return err;
     }
